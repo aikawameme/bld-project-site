@@ -601,8 +601,9 @@ def tag_chips(ep, link_prefix=""):
     for kind, value in episode_tags(ep):
         label = f"#{value}" if kind == "tag" else value
         if link_prefix:
+            param = "story" if kind == "story" else "tag"
             chips.append(
-                f'<a class="ep-tag tag-{kind}" href="{link_prefix}script.html?tag={esc(value)}">'
+                f'<a class="ep-tag tag-{kind}" href="{link_prefix}script.html?{param}={esc(value)}">'
                 f"{esc(label)}</a>"
             )
         else:
@@ -612,11 +613,47 @@ def tag_chips(ep, link_prefix=""):
     return '<span class="ep-tags">' + "".join(chips) + "</span>"
 
 
+STORY_DESCRIPTIONS = {
+    "メインストーリー": "本編の物語。ト書きとナレーションが多く、読み物に近い構成です。",
+    "サブストーリー": "日常や幕間の物語。セリフ中心で、演じるのに向いた構成です。",
+}
+
+
+def render_story_tabs(episodes):
+    """メイン／サブのタブ（説明付き）。使われているストーリー種別だけ出す。"""
+    values = list(STORY_DESCRIPTIONS)
+    for ep in episodes:
+        story = ep["meta"].get("story", "")
+        if story and story not in values:
+            values.append(story)
+    tabs = ['<button type="button" class="story-tab" data-story-tab="" aria-pressed="false">'
+            "全て</button>"]
+    descs = ['<p class="story-desc" data-story-desc="" hidden>'
+             "メインストーリーとサブストーリーをまとめて表示します。</p>"]
+    for i, value in enumerate(values):
+        active = " active" if i == 0 else ""
+        pressed = "true" if i == 0 else "false"
+        tabs.append(
+            f'<button type="button" class="story-tab{active}" data-story-tab="{esc(value)}" '
+            f'aria-pressed="{pressed}">{esc(value)}</button>'
+        )
+        desc = STORY_DESCRIPTIONS.get(value, "")
+        hidden = "" if i == 0 else " hidden"
+        if desc:
+            descs.append(
+                f'<p class="story-desc" data-story-desc="{esc(value)}"{hidden}>{esc(desc)}</p>'
+            )
+    return (
+        '<div class="story-tabs" role="tablist">' + "".join(tabs) + "</div>"
+        + "".join(descs)
+    )
+
+
 def render_tag_filters(episodes):
     """話数選択画面のタグ絞り込みボタン（実際に使われているタグだけ）。"""
-    labels = {"story": "ストーリー", "group": "登場グループ", "tag": "タグ"}
+    labels = {"group": "登場グループ", "tag": "タグ"}
     rows = []
-    for kind in ("story", "group", "tag"):
+    for kind in ("group", "tag"):
         values = []
         for ep in episodes:
             for k, v in episode_tags(ep):
@@ -655,7 +692,8 @@ def render_episode_cards(episodes):
         )
         cards.append(
             f'<a class="episode-card" href="scripts/{esc(ep["slug"])}.html" '
-            f'data-people="{stats["people"]}" data-tags="{esc(tag_values)}" '
+            f'data-people="{stats["people"]}" data-story="{esc(meta.get("story", ""))}" '
+            f'data-tags="{esc(tag_values)}" '
             f'data-search="{esc(search_text)}">'
             f'<span class="ep-no">{esc(meta["episode"])}</span>'
             f'<span class="ep-main"><span class="ep-title">{esc(meta["title"])}'
@@ -889,6 +927,7 @@ def build():
             "__DESCRIPTION__": "BLD Project本編のボイスドラマ台本。話数を選んで読めます。",
             "__CSS_HREF__": "assets/site.css",
             "__ROOT__": "",
+            "<!-- STORY_TABS -->": render_story_tabs(episodes),
             "<!-- TAG_FILTERS -->": render_tag_filters(episodes),
             "<!-- EPISODES -->": render_episode_cards(episodes),
         },
