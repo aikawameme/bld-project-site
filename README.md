@@ -12,7 +12,7 @@
 - キャラクター一覧ページ（チームタブ、検索、並び替え、カード／リスト切替）
 - キャラクター1人ごとの独立ページ（`characters/NN-名前.html`）
 - バックボーンは、開くまで隠れるスポイラー表示
-- 本編ボイスドラマ台本の閲覧（話数切り替え、文字サイズ、ト書き・演出の表示切替）
+- 本編ボイスドラマ台本の閲覧（話数選択ページ `script.html` から各話ページへ遷移、文字サイズ、ト書き・演出の表示切替）
 - 二次創作ガイドライン
 
 ## キャラクター設定の書き換え方
@@ -81,6 +81,8 @@ python3 build.py
 | `template.html` | トップページのテンプレート |
 | `template_characters.html` | キャラクター一覧ページのテンプレート |
 | `template_character.html` | キャラクター詳細ページのテンプレート |
+| `template_script.html` | 台本の話数選択ページのテンプレート |
+| `template_episode.html` | 台本の各話ページのテンプレート |
 | `assets/site.css` | 全ページ共通の見た目 |
 | `assets/characters.js` | 一覧ページのタブ・検索・ソート・表示切替 |
 | `assets/script-reader.js` | 台本リーダーの操作 |
@@ -88,6 +90,8 @@ python3 build.py
 | `index.html` | 生成済みトップページ |
 | `characters.html` | 生成済みキャラクター一覧ページ |
 | `characters/*.html` | 生成済みキャラクター詳細ページ（1人1ページ） |
+| `script.html` | 生成済み台本の話数選択ページ |
+| `scripts/*.html` | 生成済み台本の各話ページ（1話1ページ） |
 
 ## 使い方
 

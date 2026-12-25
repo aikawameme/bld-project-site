@@ -3,7 +3,7 @@
 ::selection{background:#e3b93e;color:#111}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:10px clamp(14px,4vw,44px);background:rgba(7,8,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:10px clamp(14px,4vw,44px);background:rgba(7,8,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
 .brand{font-family:Cinzel,serif;font-weight:900;letter-spacing:.14em;text-decoration:none;white-space:nowrap}.brand small{display:block;font-family:"Zen Kaku Gothic New";font-size:9px;letter-spacing:.3em;color:var(--muted);font-weight:700}
 .nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
 .nav-links a{text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;padding:10px 9px;color:var(--muted)}
@@ -85,7 +85,7 @@ h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(58px,13vw,148px);lin
 .org-card p:last-child{color:#c6ccd6;margin:12px 0 0;font-size:15px}
 /* characters: ソシャゲ風キャラクタータブ */
 .char-section{background:radial-gradient(900px 480px at 85% -5%,rgba(201,206,214,.10),transparent 60%),radial-gradient(700px 420px at 0% 30%,rgba(227,185,62,.06),transparent 60%)}
-.controls{position:sticky;top:62px;z-index:20;background:rgba(7,8,10,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:36px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.controls{position:sticky;top:57px;z-index:20;background:rgba(7,8,10,.92);backdrop-filter:blur(14px);padding:14px 0 12px;margin-bottom:8px}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .filter{flex:1 0 auto;min-width:118px;min-height:56px;border:1px solid var(--line);border-bottom:4px solid var(--tc,#c9ced6);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 12px;font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
 .filter span{font-family:"Zen Kaku Gothic New";font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em}
@@ -102,7 +102,7 @@ h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(58px,13vw,148px);lin
 .view-toggle button.active{background:#ece9e2;color:#111}
 #count{color:var(--muted);font-size:13px;font-weight:700}
 .team-block{margin-bottom:56px}
-.team-head{position:relative;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:2px solid var(--tc);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap;overflow:hidden}
+.team-head{position:relative;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;padding-bottom:4px;margin-bottom:18px;flex-wrap:wrap;overflow:hidden}
 .team-head:before{content:attr(data-code);position:absolute;right:0;top:-18px;font-family:Cinzel,serif;font-weight:900;font-size:96px;letter-spacing:.06em;color:var(--tc);opacity:.13;line-height:1;pointer-events:none}
 .team-code{font-family:Cinzel,serif;letter-spacing:.4em;color:var(--tc);margin:0;font-weight:900;font-size:13px}
 .team-head h3{font-family:Cinzel,"Shippori Mincho",serif;font-size:clamp(26px,4.6vw,44px);margin:4px 0;line-height:1.15;word-break:break-word}
@@ -139,7 +139,7 @@ h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(58px,13vw,148px);lin
 .grid.list .card-summary{-webkit-line-clamp:2}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){
- .controls{top:54px;padding:10px}
+ .controls{position:sticky;top:57px;z-index:20;background:rgba(7,8,10,.92);backdrop-filter:blur(14px);padding:14px 0 12px;margin-bottom:8px}
  .filter{min-width:96px;min-height:52px}
  .grid{gap:12px}
  .card-art{min-height:118px}
@@ -160,7 +160,7 @@ h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(58px,13vw,148px);lin
 /* guidelines (本文は content/fan-guidelines.md) */
 .guidelines{max-width:820px;margin:clamp(28px,5vw,48px) auto 0;text-align:left;background:rgba(10,12,16,.55);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px)}
 .guidelines h3{font-family:"Shippori Mincho",serif;font-size:clamp(20px,3.4vw,28px);margin:0 0 18px;text-align:center}
-.guidelines h4{font-family:"Shippori Mincho",serif;font-size:19px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#fff}
+.guidelines h4{font-family:"Shippori Mincho",serif;font-size:19px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.05);color:#fff}
 .guidelines h5{font-size:15px;margin:20px 0 8px;color:var(--gold)}
 .guidelines p{max-width:none;margin:0 0 12px;color:#cfd4dd;line-height:1.9}
 .guidelines ul{margin:0 0 14px;padding-left:1.4em;color:#cfd4dd;line-height:1.9}
@@ -206,7 +206,7 @@ details.spoiler:not([open]) .hint-close{display:none}
 .script-reader[data-size="small"]{font-size:14px}
 .script-reader[data-size="large"]{font-size:19px}
 .script-reader.hide-directions .script-direction,.script-reader.hide-directions .script-stage{display:none}
-.script-panel header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+.script-panel header{text-align:center;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:26px;margin-bottom:34px}
 .script-episode{font-family:Cinzel,serif;letter-spacing:.4em;color:var(--gold);font-size:12px;margin:0 0 8px}
 .script-panel h3{font-family:"Shippori Mincho",serif;font-size:clamp(24px,4.4vw,36px);margin:0;line-height:1.4}
 .script-summary{color:var(--muted);margin:14px auto 0;max-width:620px}
@@ -228,7 +228,7 @@ details.spoiler:not([open]) .hint-close{display:none}
  .hero{padding-top:104px}.d1{width:84px;height:108px;right:4%}
  .hero-stats{grid-template-columns:repeat(2,1fr)}
  .grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px;min-height:258px}.monogram{font-size:44px}.card-name{font-size:16px}.card-motto{color:#fff;font-family:"Shippori Mincho",serif;font-size:14.5px;line-height:1.7;margin-top:12px}
- .controls{top:54px}.filter span{display:none}.filter{padding:8px 13px}
+ .controls{position:sticky;top:57px;z-index:20;background:rgba(7,8,10,.92);backdrop-filter:blur(14px);padding:14px 0 12px;margin-bottom:8px}.filter span{display:none}.filter{padding:8px 13px}
  .timeline:before{left:21px}.hist-no{width:43px;height:43px;flex-basis:43px;font-size:13px}.timeline li{gap:14px}
  .area-stats{grid-template-columns:1fr 1fr 1fr}.area-stats dd{font-size:13.5px}
  .profile-grid{grid-template-columns:1fr 1fr}
@@ -287,11 +287,24 @@ details.spoiler:not([open]) .hint-close{display:none}
 .field-list{margin:2px 0 0;padding-left:1.15em;line-height:1.7}
 .field-list li{margin:2px 0}
 /* foldable long sections */
-details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:6px 0}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(227,185,62,.10),var(--panel2) 45%,var(--panel));transition:border-color .18s,transform .18s}
+details.fold>summary:hover{border-color:var(--gold);transform:translateY(-2px)}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold .fold-en{font-family:Cinzel,serif;letter-spacing:.34em;font-size:12px;color:var(--gold);font-weight:700}
+details.fold .fold-main{display:flex;flex-direction:column;gap:2px}
 details.fold .fold-title{font-family:"Shippori Mincho",serif;font-size:clamp(26px,4.6vw,42px);font-weight:700;line-height:1.25}
-details.fold .fold-hint{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.14em;border:1px solid var(--line);border-radius:999px;padding:7px 16px;white-space:nowrap}
+details.fold .fold-desc{color:var(--muted);font-size:14.5px}
+details.fold .fold-hint{margin-left:auto;color:#111;background:linear-gradient(160deg,#f2d67c,var(--gold));font-size:13px;font-weight:900;letter-spacing:.14em;border-radius:999px;padding:10px 20px;white-space:nowrap}
 details.fold .fold-hint:after{content:" ＋"}
 details.fold[open ] .fold-hint:after{content:" －"}
-details.fold .fold-body{margin-top:30px}
+details.fold .fold-body{margin-top:34px}
+/* episode selection */
+.episode-list{display:grid;gap:16px;max-width:860px}
+.episode-card{display:flex;align-items:center;gap:22px;text-decoration:none;background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px 28px;transition:transform .18s,border-color .18s}
+.episode-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.episode-card .ep-no{font-family:Cinzel,serif;font-weight:900;letter-spacing:.2em;color:var(--gold);font-size:14px;white-space:nowrap}
+.episode-card .ep-main{display:flex;flex-direction:column;gap:4px}
+.episode-card .ep-title{font-family:"Shippori Mincho",serif;font-size:23px;font-weight:700;color:#fff}
+.episode-card .ep-summary{color:var(--muted);font-size:14px;line-height:1.7}
+.episode-card .ep-more{margin-left:auto;font-family:Cinzel,serif;font-size:11.5px;font-weight:900;letter-spacing:.28em;color:var(--gold);white-space:nowrap}
+@media(max-width:560px){.episode-card{flex-wrap:wrap;gap:10px}.episode-card .ep-more{margin-left:0}}

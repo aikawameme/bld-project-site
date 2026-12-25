@@ -23,6 +23,8 @@ GUIDELINES_PATH = ROOT / "content" / "fan-guidelines.md"
 TEMPLATE_PATH = ROOT / "template.html"
 CHARACTERS_TEMPLATE_PATH = ROOT / "template_characters.html"
 CHARACTER_TEMPLATE_PATH = ROOT / "template_character.html"
+SCRIPT_TEMPLATE_PATH = ROOT / "template_script.html"
+EPISODE_TEMPLATE_PATH = ROOT / "template_episode.html"
 CHARACTERS_PAGE_PATH = ROOT / "characters.html"
 CHARACTER_PAGES_DIR = ROOT / "characters"
 
@@ -475,41 +477,66 @@ def render_script_block(block, colors):
     )
 
 
-def render_scripts(episodes, colors):
+def episode_badge(meta):
+    if meta["status"] not in ("公開", ""):
+        return f'<span class="script-badge">{esc(meta["status"])}</span>'
+    return ""
+
+
+def render_episode_cards(episodes):
+    """話数選択画面のカード一覧。"""
     if not episodes:
         return '<p class="script-empty">台本はまだ公開されていません。</p>'
-    tabs, panels = [], []
-    for i, ep in enumerate(episodes):
+    cards = []
+    for ep in episodes:
         meta = ep["meta"]
-        active = " active" if i == 0 else ""
-        badge = (
-            f'<span class="script-badge">{esc(meta["status"])}</span>'
-            if meta["status"] not in ("公開", "")
-            else ""
-        )
-        tabs.append(
-            f'<button type="button" class="script-tab{active}" data-script-tab="{esc(ep["slug"])}" '
-            f'aria-selected="{"true" if i == 0 else "false"}">'
-            f'<small>{esc(meta["episode"])}</small>{esc(meta["title"])}{badge}</button>'
-        )
-        body = "\n".join(render_script_block(b, colors) for b in ep["blocks"])
         summary = (
-            f'<p class="script-summary">{esc(meta["summary"])}</p>' if meta["summary"] else ""
+            f'<span class="ep-summary">{esc(meta["summary"])}</span>'
+            if meta["summary"] else ""
         )
-        hidden = "" if i == 0 else " hidden"
-        panels.append(
-            f'<article class="script-panel" data-script-panel="{esc(ep["slug"])}"{hidden}>'
-            f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
-            f"<h3>{esc(meta['title'])}</h3>{summary}</header>{body}</article>"
+        cards.append(
+            f'<a class="episode-card" href="scripts/{esc(ep["slug"])}.html">'
+            f'<span class="ep-no">{esc(meta["episode"])}</span>'
+            f'<span class="ep-main"><span class="ep-title">{esc(meta["title"])}'
+            f'{episode_badge(meta)}</span>{summary}</span>'
+            f'<span class="ep-more">READ →</span></a>'
         )
-    return (
-        '<div class="script-tabs" role="tablist" aria-label="台本の話数">'
-        + "".join(tabs)
-        + "</div>"
-        + '<div class="script-reader" id="script-reader">'
-        + "".join(panels)
-        + "</div>"
+    return "\n".join(cards)
+
+
+def render_episode(ep, colors):
+    meta = ep["meta"]
+    body = "\n".join(render_script_block(b, colors) for b in ep["blocks"])
+    summary = (
+        f'<p class="script-summary">{esc(meta["summary"])}</p>' if meta["summary"] else ""
     )
+    return (
+        f'<article class="script-panel">'
+        f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
+        f"<h3>{esc(meta['title'])}</h3>{summary}</header>{body}</article>"
+    )
+
+
+def render_episode_nav(index, episodes):
+    parts = []
+    if index > 0:
+        prev_ep = episodes[index - 1]
+        parts.append(
+            f'<a class="prev" href="{esc(prev_ep["slug"])}.html">'
+            f'<small>← PREV</small>{esc(prev_ep["meta"]["episode"])} {esc(prev_ep["meta"]["title"])}</a>'
+        )
+    else:
+        parts.append("<span></span>")
+    parts.append('<a class="back" href="../script.html">話数一覧へ戻る</a>')
+    if index < len(episodes) - 1:
+        next_ep = episodes[index + 1]
+        parts.append(
+            f'<a class="next" href="{esc(next_ep["slug"])}.html">'
+            f'<small>NEXT →</small>{esc(next_ep["meta"]["episode"])} {esc(next_ep["meta"]["title"])}</a>'
+        )
+    else:
+        parts.append("<span></span>")
+    return "\n".join(parts)
 
 
 def md_inline(text):
@@ -614,9 +641,6 @@ def build():
         TEMPLATE_PATH.read_text(encoding="utf-8"),
         {
             "<!-- TEAM_CARDS -->": render_team_cards(teams, chars),
-            "<!-- SCRIPT -->": render_scripts(
-                episodes, speaker_colors(teams, chars)
-            ),
             "<!-- GUIDELINES -->": guidelines_html,
             "__TOTAL_CHARS__": str(len(chars)),
         },
@@ -660,6 +684,36 @@ def build():
             "template_character.html",
         )
 
+    colors = speaker_colors(teams, chars)
+    outputs["script.html"] = fill(
+        SCRIPT_TEMPLATE_PATH.read_text(encoding="utf-8"),
+        {
+            "__TITLE__": "ボイスドラマ台本 | BLD Project 公式サイト",
+            "__DESCRIPTION__": "BLD Project本編のボイスドラマ台本。話数を選んで読めます。",
+            "__CSS_HREF__": "assets/site.css",
+            "__ROOT__": "",
+            "<!-- EPISODES -->": render_episode_cards(episodes),
+        },
+        "template_script.html",
+    )
+    episode_template = EPISODE_TEMPLATE_PATH.read_text(encoding="utf-8")
+    for i, ep in enumerate(episodes):
+        meta = ep["meta"]
+        outputs[f"scripts/{ep['slug']}.html"] = fill(
+            episode_template,
+            {
+                "__TITLE__": f"{meta['episode']} {meta['title']} | BLD Project 公式サイト",
+                "__DESCRIPTION__": meta["summary"]
+                or f"BLD Projectボイスドラマ台本 {meta['episode']}「{meta['title']}」。",
+                "__CSS_HREF__": "../assets/site.css",
+                "__ROOT__": "../",
+                "__EPISODE_LABEL__": esc(f"{meta['episode']} {meta['title']}"),
+                "<!-- EPISODE -->": render_episode(ep, colors),
+                "<!-- EPISODE_NAV -->": render_episode_nav(i, episodes),
+            },
+            "template_episode.html",
+        )
+
     return outputs, len(teams), len(chars), len(episodes), drafts
 
 
@@ -693,11 +747,12 @@ def main():
             path.write_text(content, encoding="utf-8")
             changed.append(rel_path)
     # データから消えたキャラクターの生成ページを掃除する
-    if CHARACTER_PAGES_DIR.is_dir():
-        for path in CHARACTER_PAGES_DIR.glob("*.html"):
-            if f"characters/{path.name}" not in outputs:
-                path.unlink()
-                changed.append(f"characters/{path.name}（削除）")
+    for pages_dir, prefix in [(CHARACTER_PAGES_DIR, "characters"), (SCRIPTS_DIR, "scripts")]:
+        if pages_dir.is_dir():
+            for path in pages_dir.glob("*.html"):
+                if f"{prefix}/{path.name}" not in outputs:
+                    path.unlink()
+                    changed.append(f"{prefix}/{path.name}（削除）")
     if changed:
         print(f"生成しました（{len(changed)}ファイル）: {summary}")
     else:

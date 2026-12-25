@@ -1,17 +1,6 @@
-/* voice drama script */
+/* ボイスドラマ台本リーダー: 文字サイズ・ト書き表示切替 */
 (function(){
   var reader=document.getElementById('script-reader');
-  document.querySelectorAll('[data-script-tab]').forEach(function(tab){
-    tab.addEventListener('click',function(){
-      document.querySelectorAll('[data-script-tab]').forEach(function(t){
-        t.classList.toggle('active',t===tab);
-        t.setAttribute('aria-selected',t===tab?'true':'false');
-      });
-      document.querySelectorAll('[data-script-panel]').forEach(function(panel){
-        panel.hidden=panel.getAttribute('data-script-panel')!==tab.getAttribute('data-script-tab');
-      });
-    });
-  });
   if(!reader)return;
   document.querySelectorAll('[data-script-size]').forEach(function(btn){
     btn.addEventListener('click',function(){
