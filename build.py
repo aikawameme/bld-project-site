@@ -9,6 +9,7 @@ Python 3.11 以降（標準ライブラリのみ）で動きます。
 """
 
 import argparse
+import hashlib
 import html
 import re
 import sys
@@ -854,7 +855,17 @@ def load_guidelines():
     return render_markdown(text)
 
 
+def asset_version():
+    """CSS/JS/テンプレートが変わったら変わる短いハッシュ（キャッシュ対策）。"""
+    h = hashlib.sha256()
+    for path in sorted((ROOT / "assets").glob("*")) + sorted(ROOT.glob("template*.html")):
+        if path.is_file():
+            h.update(path.read_bytes())
+    return h.hexdigest()[:8]
+
+
 def fill(template, replacements, name):
+    replacements = {**replacements, "__ASSET_VER__": asset_version()}
     output = template
     for placeholder, value in replacements.items():
         output = output.replace(placeholder, value)
