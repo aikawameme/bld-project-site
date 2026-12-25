@@ -196,14 +196,12 @@ footer .f-brand{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--silver)
 .script-reader{background:linear-gradient(180deg,#10131a,#0b0d12);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,5vw,56px);max-width:860px;margin:0 auto;font-size:16px}
 .script-reader[data-size="small"]{font-size:14px}
 .script-reader[data-size="large"]{font-size:19px}
-.script-reader.hide-directions .script-direction,.script-reader.hide-directions .script-stage{display:none}
+.script-reader.hide-directions .script-stage{display:none}
 .script-panel header{text-align:center;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:26px;margin-bottom:34px}
 .script-episode{font-family:Cinzel,serif;letter-spacing:.4em;color:var(--gold);font-size:12px;margin:0 0 8px}
 .script-panel h3{font-family:"Shippori Mincho",serif;font-size:clamp(24px,4.4vw,36px);margin:0;line-height:1.4}
 .script-summary{color:var(--muted);margin:14px auto 0;max-width:620px}
 .script-scene{font-family:"Shippori Mincho",serif;font-size:1.25em;margin:42px 0 20px;padding-left:14px;border-left:3px solid var(--gold);line-height:1.5}
-.script-direction{display:flex;gap:12px;align-items:baseline;color:var(--muted);margin:10px 0;font-size:.92em}
-.script-direction span{flex:0 0 auto;font-size:.72em;font-weight:900;letter-spacing:.18em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .script-stage{color:#b9bfca;background:rgba(255,255,255,.03);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
 .script-narration{font-family:"Shippori Mincho",serif;text-align:center;color:#e6e1d2;margin:26px auto;max-width:640px;line-height:2}
 .script-line{display:grid;grid-template-columns:150px 1fr;gap:18px;margin:18px 0;align-items:start}
@@ -318,3 +316,12 @@ details.fold .fold-body{margin-top:34px}
 .warn-actions button{border-radius:999px;padding:12px 26px;font-weight:900;min-height:48px;letter-spacing:.08em}
 .warn-cancel{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .warn-open{background:linear-gradient(160deg,#f2d67c,var(--gold));color:#111;border:0}
+
+.episode-card .ep-stats{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.04em}
+.cast-box{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);padding:18px 22px;margin:22px 0 8px}
+.cast-box h4{margin:0;font-family:Cinzel,serif;letter-spacing:.24em;font-size:13px;color:var(--gold)}
+.cast-note{color:var(--muted);font-size:13.5px;margin:8px 0 14px}
+.cast-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 22px}
+.cast-list li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(255,255,255,.06);padding:6px 0;font-size:14.5px}
+.cast-name{font-weight:900;color:var(--tc)}
+.cast-amount{color:var(--muted);white-space:nowrap}

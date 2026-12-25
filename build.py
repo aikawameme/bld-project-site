@@ -433,9 +433,11 @@ def parse_script(path):
             continue
         m = re.match(r"^@([^:：]+)[:：]\s*(.*)$", line)
         if m:
-            blocks.append(
-                {"type": "direction", "label": m.group(1).strip(), "text": m.group(2).strip()}
-            )
+            # BGM・SEなどの演出指示は使わない。場所・時間だけト書きとして残す
+            if m.group(1).strip() in ("場所", "時間"):
+                blocks.append(
+                    {"type": "stage", "text": f"{m.group(1).strip()}：{m.group(2).strip()}"}
+                )
             continue
         if line.startswith("[") and line.endswith("]"):
             blocks.append({"type": "stage", "text": line[1:-1].strip()})
@@ -493,14 +495,6 @@ def render_script_block(block, colors):
         return f'<h4 class="script-scene">{esc(block["text"])}</h4>'
     if kind == "break":
         return '<hr class="script-break">'
-    if kind == "direction":
-        return (
-            '<p class="script-direction"><span>'
-            + esc(block["label"])
-            + "</span>"
-            + esc(block["text"])
-            + "</p>"
-        )
     if kind == "stage":
         return '<p class="script-stage">' + esc(block["text"]).replace("\n", "<br>") + "</p>"
     if kind == "narration":
@@ -530,6 +524,48 @@ def episode_badge(meta):
     return ""
 
 
+CHARS_PER_MINUTE = 330  # 予測所要時間の目安（1分あたりのセリフ文字数）
+
+
+def episode_stats(ep):
+    """演者向けの目安: セリフ文字数・予測所要時間・登場人数・役ごとの分量。"""
+    cast = {}
+    total_chars = 0
+    total_lines = 0
+    for block in ep["blocks"]:
+        if block["type"] == "dialogue":
+            speaker = block["speaker"]
+        elif block["type"] == "narration":
+            speaker = "ナレーション"
+        else:
+            continue
+        chars = len(re.sub(r"\s", "", block["text"]))
+        total_chars += chars
+        total_lines += 1
+        entry = cast.setdefault(speaker, {"lines": 0, "chars": 0})
+        entry["lines"] += 1
+        entry["chars"] += chars
+    minutes = total_chars / CHARS_PER_MINUTE
+    if minutes < 1:
+        duration = f"約{max(10, round(minutes * 60 / 10) * 10)}秒"
+    else:
+        duration = f"約{round(minutes)}分"
+    return {
+        "chars": total_chars,
+        "lines": total_lines,
+        "cast": cast,
+        "people": len(cast),
+        "duration": duration,
+    }
+
+
+def stats_line(stats):
+    return (
+        f"予測所要時間 {stats['duration']} ／ 登場 {stats['people']}人 ／ "
+        f"セリフ {stats['lines']}件・{stats['chars']:,}字"
+    )
+
+
 def render_episode_cards(episodes):
     """話数選択画面のカード一覧。"""
     if not episodes:
@@ -545,7 +581,8 @@ def render_episode_cards(episodes):
             f'<a class="episode-card" href="scripts/{esc(ep["slug"])}.html">'
             f'<span class="ep-no">{esc(meta["episode"])}</span>'
             f'<span class="ep-main"><span class="ep-title">{esc(meta["title"])}'
-            f'{episode_badge(meta)}</span>{summary}</span>'
+            f'{episode_badge(meta)}</span>{summary}'
+            f'<span class="ep-stats">{esc(stats_line(episode_stats(ep)))}</span></span>'
             f'<span class="ep-more">READ →</span></a>'
         )
     return "\n".join(cards)
@@ -553,14 +590,27 @@ def render_episode_cards(episodes):
 
 def render_episode(ep, colors):
     meta = ep["meta"]
+    stats = episode_stats(ep)
     body = "\n".join(render_script_block(b, colors) for b in ep["blocks"])
     summary = (
         f'<p class="script-summary">{esc(meta["summary"])}</p>' if meta["summary"] else ""
     )
+    cast_rows = "".join(
+        f'<li><span class="cast-name" style="--tc:{esc(colors.get(name, "#c9ced6"))}">'
+        f"{esc(name)}</span>"
+        f'<span class="cast-amount">セリフ{entry["lines"]}件 ／ {entry["chars"]:,}字</span></li>'
+        for name, entry in stats["cast"].items()
+    )
+    cast_html = (
+        '<div class="cast-box"><h4>登場人物と分量</h4>'
+        f'<p class="cast-note">{esc(stats_line(stats))}'
+        f'（所要時間は1分{CHARS_PER_MINUTE}字の目安）</p>'
+        f'<ul class="cast-list">{cast_rows}</ul></div>'
+    )
     return (
         f'<article class="script-panel">'
         f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
-        f"<h3>{esc(meta['title'])}</h3>{summary}</header>{body}</article>"
+        f"<h3>{esc(meta['title'])}</h3>{summary}{cast_html}</header>{body}</article>"
     )
 
 
