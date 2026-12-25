@@ -2,8 +2,8 @@
 #
 # このファイルを書き換えたら、リポジトリのルートで次を実行してください。
 #   python3 build.py
-# index.html が再生成されます。GitHub上でこのファイルだけを編集した場合は、
-# GitHub Actions が自動で index.html を再生成します。
+# index.html が再生成されます。GitHub上で編集した場合は、ローカルで
+# build.py を実行して index.html もあわせてコミットするか、Museに再生成を頼んでください。
 #
 # - [[teams]] がチーム、[[characters]] がキャラクターです。
 # - キャラクターの team には、チームの id を書いてください。

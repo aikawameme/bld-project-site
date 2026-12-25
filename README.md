@@ -19,8 +19,9 @@
 
 ### GitHub上で編集する場合
 
-1. GitHubで `data/characters.toml` を開いて編集し、コミットします。
-2. GitHub Actions が自動で `index.html` を再生成してコミットします。
+GitHubで `data/characters.toml` を編集してコミットしたあと、ローカルで
+`python3 build.py` を実行して `index.html` もコミットしてください。
+Museに「TOMLを更新したので再生成して」と頼んでもらっても大丈夫です。
 
 ### ローカルで編集する場合
 
