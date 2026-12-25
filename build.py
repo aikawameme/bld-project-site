@@ -381,24 +381,36 @@ def render_character_page(index, char, team, teams, chars):
   </div>"""
 
 
+def speaker_names(char):
+    """台本で使える話者名の表記ゆれ（英語名・日本語名・あだ名）。"""
+    names = [char["name"], char["name_ja"]]
+    nickname = char["fields"].get("あだ名", "")
+    if isinstance(nickname, str) and nickname:
+        names.append(nickname)
+        names.append(nickname.split("(")[0].strip())
+        m = re.search(r"\(([^)]+)\)", nickname)
+        if m:
+            names.append(m.group(1).strip())
+    return [n for n in names if n]
+
+
 def speaker_colors(teams, chars):
-    """話者名（英語名・日本語名・あだ名）からチームカラーを引ける辞書を作る。"""
+    """話者名からチームカラーを引ける辞書を作る。"""
     team_color = {t["id"]: t["color"] for t in teams}
     colors = {}
     for char in chars:
-        color = team_color[char["team"]]
-        names = [char["name"], char["name_ja"]]
-        nickname = char["fields"].get("あだ名", "")
-        if nickname:
-            names.append(nickname)
-            names.append(nickname.split("(")[0].strip())
-            m = re.search(r"\(([^)]+)\)", nickname)
-            if m:
-                names.append(m.group(1).strip())
-        for name in names:
-            if name:
-                colors[name] = color
+        for name in speaker_names(char):
+            colors[name] = team_color[char["team"]]
     return colors
+
+
+def speaker_profiles(chars):
+    """話者名からキャラクターページ（slugと正式名）を引ける辞書を作る。"""
+    profiles = {}
+    for char in chars:
+        for name in speaker_names(char):
+            profiles[name] = (char["slug"], char["name_ja"])
+    return profiles
 
 
 def parse_script(path):
@@ -588,19 +600,34 @@ def render_episode_cards(episodes):
     return "\n".join(cards)
 
 
-def render_episode(ep, colors):
+def render_episode(ep, colors, profiles):
     meta = ep["meta"]
     stats = episode_stats(ep)
     body = "\n".join(render_script_block(b, colors) for b in ep["blocks"])
     summary = (
         f'<p class="script-summary">{esc(meta["summary"])}</p>' if meta["summary"] else ""
     )
-    cast_rows = "".join(
-        f'<li><span class="cast-name" style="--tc:{esc(colors.get(name, "#c9ced6"))}">'
-        f"{esc(name)}</span>"
-        f'<span class="cast-amount">セリフ{entry["lines"]}件 ／ {entry["chars"]:,}字</span></li>'
-        for name, entry in stats["cast"].items()
-    )
+    max_chars = max((e["chars"] for e in stats["cast"].values()), default=1)
+    cast_items = []
+    for name, entry in stats["cast"].items():
+        color = colors.get(name, "#c9ced6")
+        bar = round(entry["chars"] / max_chars * 100)
+        profile = profiles.get(name)
+        if profile:
+            slug, full_name = profile
+            name_html = (
+                f'<a class="cast-name" href="../characters/{esc(slug)}.html">'
+                f"{esc(name)}<small>{esc(full_name)}のプロフィール →</small></a>"
+            )
+        else:
+            name_html = f'<span class="cast-name">{esc(name)}</span>'
+        cast_items.append(
+            f'<li style="--tc:{esc(color)}">{name_html}'
+            f'<span class="cast-amount"><b>{entry["lines"]}</b>件'
+            f'<small>{entry["chars"]:,}字</small></span>'
+            f'<span class="cast-bar"><i style="width:{bar}%"></i></span></li>'
+        )
+    cast_rows = "".join(cast_items)
     cast_html = (
         '<div class="cast-box"><h4>登場人物と分量</h4>'
         f'<p class="cast-note">{esc(stats_line(stats))}'
@@ -805,7 +832,7 @@ def build():
                 "__CSS_HREF__": "../assets/site.css",
                 "__ROOT__": "../",
                 "__EPISODE_LABEL__": esc(f"{meta['episode']} {meta['title']}"),
-                "<!-- EPISODE -->": render_episode(ep, colors),
+                "<!-- EPISODE -->": render_episode(ep, colors, speaker_profiles(chars)),
                 "<!-- EPISODE_NAV -->": render_episode_nav(i, episodes),
             },
             "template_episode.html",
