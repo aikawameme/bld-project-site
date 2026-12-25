@@ -269,6 +269,14 @@ def main():
 
             splitter = QSplitter(Qt.Horizontal)
             outer.addWidget(splitter, 1)
+            bottom_bar = QHBoxLayout()
+            self.stats_label = QLabel("")
+            bottom_bar.addWidget(self.stats_label)
+            bottom_bar.addStretch(1)
+            self.cast_label = QLabel("")
+            self.cast_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            bottom_bar.addWidget(self.cast_label)
+            outer.addLayout(bottom_bar)
 
             # 左: メタ情報
             left = QWidget(); lv = QVBoxLayout(left)
@@ -377,12 +385,7 @@ def main():
                     col = 0
                     row += 1
             rv.addLayout(char_grid)
-            rv.addWidget(QLabel("<b>分量</b>"))
-            self.stats_label = QLabel("")
-            self.stats_label.setWordWrap(True)
-            rv.addWidget(self.stats_label)
-            self.cast_list = QListWidget()
-            rv.addWidget(self.cast_list, 1)
+            rv.addStretch(1)
             splitter.addWidget(right)
             splitter.setSizes([280, 700, 300])
 
@@ -480,11 +483,14 @@ def main():
         def refresh(self):
             stats = body_stats(self.body.toPlainText())
             self.stats_label.setText(
-                f"予測所要時間 {stats['duration']}（1分{CHARS_PER_MINUTE}字）\n"
-                f"登場 {stats['people']}人 ／ セリフ {stats['lines']}件・{stats['chars']:,}字")
-            self.cast_list.clear()
-            for name, e in stats["cast"].items():
-                self.cast_list.addItem(f"{name}　{e['lines']}件 / {e['chars']:,}字")
+                f"予測所要時間 {stats['duration']}（1分{CHARS_PER_MINUTE}字）　"
+                f"登場 {stats['people']}人　セリフ {stats['lines']}件・{stats['chars']:,}字")
+            self.cast_label.setText("　".join(
+                f"{name} {e['lines']}件/{e['chars']:,}字"
+                for name, e in stats["cast"].items()))
+            self.cast_label.setToolTip("\n".join(
+                f"{name}　{e['lines']}件 / {e['chars']:,}字"
+                for name, e in stats["cast"].items()))
 
         # --- ファイル ---
         def load_text(self, text, path):
@@ -506,10 +512,7 @@ def main():
         def new_file(self):
             if not self.confirm_discard():
                 return
-            self.load_text(
-                "title: \nepisode: EPISODE 01\nsummary: \nstatus: 下書き\n"
-                "story: メインストーリー\ngroups: \ntags: \n---\n\n# シーン1「」\n\n[]\n",
-                None)
+            self.load_text("", None)
 
         def open_file(self):
             if not self.confirm_discard():
