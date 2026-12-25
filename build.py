@@ -94,16 +94,17 @@ def initials(name):
     return "".join(w[0] for w in words[:2]).upper()
 
 
-def render_filters(teams, total):
+def render_filters(teams, chars):
     parts = [
-        f'<button type="button" class="filter active" data-filter="all">'
-        f"ALL<span>全{total}名</span></button>"
+        '<button type="button" class="filter active" data-filter="all" role="tab" aria-selected="true">'
+        f"ALL<span>全キャラクター</span><b>{len(chars)}名</b></button>"
     ]
     for team in teams:
+        count = sum(1 for c in chars if c["team"] == team["id"])
         parts.append(
-            f'<button type="button" class="filter" data-filter="{esc(team["id"])}" '
+            f'<button type="button" class="filter" data-filter="{esc(team["id"])}" role="tab" aria-selected="false" '
             f'style="--tc:{esc(team["color"])}">{esc(team["code"])}'
-            f"<span>{esc(team['label_ja'])}</span></button>"
+            f"<span>{esc(team['label_ja'])}</span><b>{count}名</b></button>"
         )
     return "".join(parts)
 
@@ -111,12 +112,16 @@ def render_filters(teams, total):
 def render_card(index, char, team):
     f = char["fields"]
     position = f.get("ポジション") or team["label_ja"]
-    age = f.get("年齢", "").replace("歳", "")
-    height = f.get("身長", "")
-    if height and "cm" not in height:
-        height += "cm"
-    meta = " ／ ".join(
-        x for x in [f"{age}歳" if age else "", height, f.get("職業", "")] if x
+    age = re.sub(r"[^0-9]", "", f.get("年齢", ""))
+    height_num = re.sub(r"[^0-9.]", "", f.get("身長", ""))
+    chips = "".join(
+        f"<i>{esc(x)}</i>"
+        for x in [
+            f"{age}歳" if age else "",
+            f"{height_num}cm" if height_num else "",
+            f.get("職業", ""),
+        ]
+        if x
     )
     nickname = f.get("あだ名", "")
     search = " ".join(
@@ -125,6 +130,8 @@ def render_card(index, char, team):
             char["name_ja"],
             nickname,
             f.get("二つ名", ""),
+            f.get("職業", ""),
+            position,
             team["name"],
             team["code"],
         ]
@@ -133,16 +140,17 @@ def render_card(index, char, team):
     if nickname:
         jp += f"<small>{esc(nickname)}</small>"
     motto = f.get("座右の銘", "")
-    return f"""        <button class="card" type="button" data-open="{index}" data-search="{esc(search)}" style="--tc:{esc(team['color'])}" aria-haspopup="dialog">
-          <span class="card-top"><span class="pos">{esc(position)}</span><span class="card-code">{esc(team['code'])}</span></span>
-          <span class="monogram" aria-hidden="true">{esc(initials(char['name']))}</span>
-          <span class="card-title">{esc(f.get('二つ名', ''))}</span>
-          <span class="card-name">{esc(char['name'])}</span>
-          <span class="card-jp">{jp}</span>
-          <span class="card-meta">{esc(meta)}</span>
-          <span class="card-summary">{esc(f.get('概要', ''))}</span>
-          <span class="card-motto">{esc('「' + motto + '」') if motto else ''}</span>
-          <span class="card-more">PROFILE →</span>
+    return f"""        <button class="card" type="button" data-open="{index}" data-search="{esc(search)}" data-age="{esc(age or 0)}" data-height="{esc(height_num or 0)}" data-name="{esc(char['name'])}" style="--tc:{esc(team['color'])}" aria-haspopup="dialog" aria-label="{esc(char['name_ja'])}のプロフィールを開く">
+          <span class="card-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span><span class="monogram" aria-hidden="true">{esc(initials(char['name']))}</span><span class="card-pos">{esc(position)}</span></span>
+          <span class="card-main">
+            <span class="card-title">{esc(f.get('二つ名', ''))}</span>
+            <span class="card-jp">{jp}</span>
+            <span class="card-name">{esc(char['name'])}</span>
+            <span class="card-chips">{chips}</span>
+            <span class="card-summary">{esc(f.get('概要', ''))}</span>
+            <span class="card-motto">{esc('「' + motto + '」') if motto else ''}</span>
+            <span class="card-more">PROFILE →</span>
+          </span>
         </button>"""
 
 
@@ -157,7 +165,7 @@ def render_team_blocks(teams, chars):
         )
         blocks.append(
             f"""    <div class="team-block" data-team="{esc(team['id'])}" style="--tc:{esc(team['color'])}">
-      <div class="team-head">
+      <div class="team-head" data-code="{esc(team['code'])}">
         <div><p class="team-code">{esc(team['code'])} ／ {len(members)}名</p><h3>{esc(team['name'])}</h3><p class="team-en">{esc(team['en'])}</p></div>
         <p class="team-image">{esc(team['image'])}</p>
       </div>
@@ -452,7 +460,7 @@ def build():
     ).replace("</", "<\\/")
 
     output = (
-        template.replace("<!-- FILTERS -->", render_filters(teams, len(chars)))
+        template.replace("<!-- FILTERS -->", render_filters(teams, chars))
         .replace("<!-- TEAM_BLOCKS -->", render_team_blocks(teams, chars))
         .replace("<!-- SCRIPT -->", render_scripts(episodes, speaker_colors(teams, chars)))
         .replace("<!-- GUIDELINES -->", guidelines_html)
