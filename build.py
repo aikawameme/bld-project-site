@@ -34,6 +34,17 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def field_list(value):
+    """配列で書かれた項目をリストに、文字列を1件のリストにする。"""
+    if isinstance(value, list):
+        return value
+    return [value] if value else []
+
+
+def field_text(value):
+    return "、".join(field_list(value))
+
+
 def load_data():
     """data/teams.toml と data/characters/*.toml（1人1ファイル）を読み込む。"""
     if not TEAMS_PATH.is_file():
@@ -85,7 +96,12 @@ def load_data():
             raise ValueError(f"キャラクター名が重複しています: {char['name']}（{src}）")
         seen_names.add(char["name"])
         # 数値で書かれた年齢なども表示できるよう文字列にそろえ、前後の空白を除く
-        char["fields"] = {str(k): str(v).strip() for k, v in char["fields"].items()}
+        # 職業などの複数項目は TOML の配列 ["A", "B"] でも書ける
+        char["fields"] = {
+            str(k): ([str(x).strip() for x in v if str(x).strip()]
+                     if isinstance(v, list) else str(v).strip())
+            for k, v in char["fields"].items()
+        }
         char["name"] = str(char["name"]).strip()
         char["name_ja"] = str(char["name_ja"]).strip()
 
@@ -122,7 +138,7 @@ def render_card(index, char, team):
         for x in [
             f"{age}歳" if age else "",
             f"{height_num}cm" if height_num else "",
-            f.get("職業", ""),
+            *field_list(f.get("職業", "")),
         ]
         if x
     )
@@ -133,7 +149,7 @@ def render_card(index, char, team):
             char["name_ja"],
             nickname,
             f.get("二つ名", ""),
-            f.get("職業", ""),
+            field_text(f.get("職業", "")),
             position,
             team["name"],
             team["code"],
@@ -211,6 +227,14 @@ APPEARANCE_ORDER = [
 LONG_FIELDS = {"座右の銘", "概要", "参戦理由", "バックボーン"}
 
 
+def profile_dd(key, value):
+    items = field_list(value)
+    if len(items) > 1:
+        lis = "".join(f"<li>{esc(x)}</li>" for x in items)
+        return f'<ul class="field-list">{lis}</ul>'
+    return esc(profile_value(key, items[0] if items else ""))
+
+
 def profile_value(key, value):
     if key == "年齢" and value:
         return value.replace("歳", "") + "歳"
@@ -231,12 +255,12 @@ def render_character_page(index, char, team, teams, chars):
             value = position
         if value:
             rows.append(
-                f"<div><dt>{esc(key)}</dt><dd>{esc(profile_value(key, value))}</dd></div>"
+                f"<div><dt>{esc(key)}</dt><dd>{profile_dd(key, value)}</dd></div>"
             )
             shown.add(key)
     for key, value in f.items():
         if key not in shown and key not in APPEARANCE_ORDER and key not in LONG_FIELDS and value:
-            rows.append(f"<div><dt>{esc(key)}</dt><dd>{esc(value)}</dd></div>")
+            rows.append(f"<div><dt>{esc(key)}</dt><dd>{profile_dd(key, value)}</dd></div>")
     profile = '<dl class="profile-grid">' + "".join(rows) + "</dl>"
 
     appearance = "".join(
