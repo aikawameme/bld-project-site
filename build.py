@@ -534,6 +534,11 @@ def render_script_block(block, colors):
     )
 
 
+def episode_label(meta):
+    """「EPISODE 01 タイトル」。話数が無ければタイトルだけ（サブストーリー用）。"""
+    return " ".join(x for x in [meta.get("episode", "").strip(), meta["title"]] if x)
+
+
 def episode_badge(meta):
     if meta["status"] not in ("公開", ""):
         return f'<span class="script-badge">{esc(meta["status"])}</span>'
@@ -696,8 +701,8 @@ def render_episode_cards(episodes):
             f'data-people="{stats["people"]}" data-story="{esc(meta.get("story", ""))}" '
             f'data-tags="{esc(tag_values)}" '
             f'data-search="{esc(search_text)}">'
-            f'<span class="ep-no">{esc(meta["episode"])}</span>'
-            f'<span class="ep-main"><span class="ep-title">{esc(meta["title"])}'
+            + (f'<span class="ep-no">{esc(meta["episode"])}</span>' if meta["episode"] else "")
+            + f'<span class="ep-main"><span class="ep-title">{esc(meta["title"])}'
             f'{episode_badge(meta)}</span>{summary}'
             f'<span class="ep-stats">{esc(stats_line(stats))}</span>'
             f'{tag_chips(ep)}</span>'
@@ -748,8 +753,9 @@ def render_episode(ep, colors, profiles):
     )
     return (
         f'<article class="script-panel">'
-        f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
-        f"<h3>{esc(meta['title'])}</h3>{summary}{tag_chips(ep, '../')}{cast_html}</header>{body}</article>"
+        + (f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
+           if meta["episode"] else "<header>")
+        + f"<h3>{esc(meta['title'])}</h3>{summary}{tag_chips(ep, '../')}{cast_html}</header>{body}</article>"
     )
 
 
@@ -759,7 +765,7 @@ def render_episode_nav(index, episodes):
         prev_ep = episodes[index - 1]
         parts.append(
             f'<a class="prev" href="{esc(prev_ep["slug"])}.html">'
-            f'<small>← PREV</small>{esc(prev_ep["meta"]["episode"])} {esc(prev_ep["meta"]["title"])}</a>'
+            f'<small>← PREV</small>{esc(episode_label(prev_ep["meta"]))}</a>'
         )
     else:
         parts.append("<span></span>")
@@ -768,7 +774,7 @@ def render_episode_nav(index, episodes):
         next_ep = episodes[index + 1]
         parts.append(
             f'<a class="next" href="{esc(next_ep["slug"])}.html">'
-            f'<small>NEXT →</small>{esc(next_ep["meta"]["episode"])} {esc(next_ep["meta"]["title"])}</a>'
+            f'<small>NEXT →</small>{esc(episode_label(next_ep["meta"]))}</a>'
         )
     else:
         parts.append("<span></span>")
@@ -950,12 +956,12 @@ def build():
         outputs[f"scripts/{ep['slug']}.html"] = fill(
             episode_template,
             {
-                "__TITLE__": f"{meta['episode']} {meta['title']} | BLD Project 公式サイト",
+                "__TITLE__": f"{episode_label(meta)} | BLD Project 公式サイト",
                 "__DESCRIPTION__": meta["summary"]
-                or f"BLD Projectボイスドラマ台本 {meta['episode']}「{meta['title']}」。",
+                or f"BLD Projectボイスドラマ台本「{meta['title']}」。",
                 "__CSS_HREF__": "../assets/site.css",
                 "__ROOT__": "../",
-                "__EPISODE_LABEL__": esc(f"{meta['episode']} {meta['title']}"),
+                "__EPISODE_LABEL__": esc(episode_label(meta)),
                 "<!-- EPISODE -->": render_episode(ep, colors, speaker_profiles(chars)),
                 "<!-- EPISODE_NAV -->": render_episode_nav(i, episodes),
             },
