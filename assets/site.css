@@ -336,3 +336,17 @@ a.cast-name:hover{text-decoration:underline;text-underline-offset:3px}
 .cast-full small{color:var(--muted);font-size:11.5px;white-space:nowrap}
 a.cast-full:hover{color:#fff}
 a.cast-full:hover small{color:var(--gold)}
+/* episode tags + search */
+.ep-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ep-tag{font-size:11.5px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:3px 11px;border:1px solid var(--line);color:#d8dce3;text-decoration:none}
+.ep-tag.tag-story{background:linear-gradient(160deg,#f2d67c,var(--gold));color:#111;border-color:transparent}
+.ep-tag.tag-group{border-color:var(--gold);color:var(--gold)}
+a.ep-tag:hover{filter:brightness(1.15)}
+.script-panel header .ep-tags{margin:14px 0 2px}
+.script-search{max-width:860px;margin-bottom:26px}
+.script-search .toolbar{margin-bottom:12px}
+.tag-filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tag-filter-row .label{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700;min-width:92px}
+.tag-filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 16px;min-height:38px;font-weight:700;font-size:13.5px}
+.tag-filter:hover{color:#fff;border-color:var(--gold)}
+.tag-filter.active{background:linear-gradient(160deg,#f2d67c,var(--gold));color:#111;border-color:transparent}

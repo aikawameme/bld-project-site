@@ -480,6 +480,9 @@ def parse_script(path):
     meta.setdefault("episode", "")
     meta.setdefault("summary", "")
     meta.setdefault("status", "公開")
+    meta.setdefault("story", "")
+    meta.setdefault("groups", "")
+    meta.setdefault("tags", "")
     if not blocks:
         raise ValueError(f"{path.name}: 本文がありません")
     slug = re.sub(r"[^A-Za-z0-9_-]+", "-", path.stem).strip("-") or "episode"
@@ -578,6 +581,60 @@ def stats_line(stats):
     )
 
 
+def split_meta_list(value):
+    return [x.strip() for x in re.split(r"[,、/／]", value or "") if x.strip()]
+
+
+def episode_tags(ep):
+    """(種別, 値) のタグ一覧: ストーリー種別・登場グループ・自由タグ。"""
+    meta = ep["meta"]
+    tags = []
+    if meta.get("story"):
+        tags.append(("story", meta["story"]))
+    tags += [("group", g) for g in split_meta_list(meta.get("groups", ""))]
+    tags += [("tag", t) for t in split_meta_list(meta.get("tags", ""))]
+    return tags
+
+
+def tag_chips(ep, link_prefix=""):
+    chips = []
+    for kind, value in episode_tags(ep):
+        label = f"#{value}" if kind == "tag" else value
+        if link_prefix:
+            chips.append(
+                f'<a class="ep-tag tag-{kind}" href="{link_prefix}script.html?tag={esc(value)}">'
+                f"{esc(label)}</a>"
+            )
+        else:
+            chips.append(f'<span class="ep-tag tag-{kind}">{esc(label)}</span>')
+    if not chips:
+        return ""
+    return '<span class="ep-tags">' + "".join(chips) + "</span>"
+
+
+def render_tag_filters(episodes):
+    """話数選択画面のタグ絞り込みボタン（実際に使われているタグだけ）。"""
+    labels = {"story": "ストーリー", "group": "登場グループ", "tag": "タグ"}
+    rows = []
+    for kind in ("story", "group", "tag"):
+        values = []
+        for ep in episodes:
+            for k, v in episode_tags(ep):
+                if k == kind and v not in values:
+                    values.append(v)
+        if not values:
+            continue
+        buttons = "".join(
+            f'<button type="button" class="tag-filter tag-{kind}" '
+            f'data-tag-filter="{esc(v)}" aria-pressed="false">{esc(v)}</button>'
+            for v in values
+        )
+        rows.append(
+            f'<div class="tag-filter-row"><span class="label">{labels[kind]}</span>{buttons}</div>'
+        )
+    return "\n".join(rows)
+
+
 def render_episode_cards(episodes):
     """話数選択画面のカード一覧。"""
     if not episodes:
@@ -589,12 +646,22 @@ def render_episode_cards(episodes):
             f'<span class="ep-summary">{esc(meta["summary"])}</span>'
             if meta["summary"] else ""
         )
+        stats = episode_stats(ep)
+        tag_values = "|".join(v for _, v in episode_tags(ep))
+        search_text = " ".join(
+            [meta["episode"], meta["title"], meta["summary"],
+             " ".join(v for _, v in episode_tags(ep)),
+             " ".join(stats["cast"].keys())]
+        )
         cards.append(
-            f'<a class="episode-card" href="scripts/{esc(ep["slug"])}.html">'
+            f'<a class="episode-card" href="scripts/{esc(ep["slug"])}.html" '
+            f'data-people="{stats["people"]}" data-tags="{esc(tag_values)}" '
+            f'data-search="{esc(search_text)}">'
             f'<span class="ep-no">{esc(meta["episode"])}</span>'
             f'<span class="ep-main"><span class="ep-title">{esc(meta["title"])}'
             f'{episode_badge(meta)}</span>{summary}'
-            f'<span class="ep-stats">{esc(stats_line(episode_stats(ep)))}</span></span>'
+            f'<span class="ep-stats">{esc(stats_line(stats))}</span>'
+            f'{tag_chips(ep)}</span>'
             f'<span class="ep-more">READ →</span></a>'
         )
     return "\n".join(cards)
@@ -643,7 +710,7 @@ def render_episode(ep, colors, profiles):
     return (
         f'<article class="script-panel">'
         f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
-        f"<h3>{esc(meta['title'])}</h3>{summary}{cast_html}</header>{body}</article>"
+        f"<h3>{esc(meta['title'])}</h3>{summary}{tag_chips(ep, '../')}{cast_html}</header>{body}</article>"
     )
 
 
@@ -822,6 +889,7 @@ def build():
             "__DESCRIPTION__": "BLD Project本編のボイスドラマ台本。話数を選んで読めます。",
             "__CSS_HREF__": "assets/site.css",
             "__ROOT__": "",
+            "<!-- TAG_FILTERS -->": render_tag_filters(episodes),
             "<!-- EPISODES -->": render_episode_cards(episodes),
         },
         "template_script.html",

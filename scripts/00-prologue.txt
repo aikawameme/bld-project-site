@@ -4,6 +4,9 @@ title: プロローグ「水銀の王冠」
 episode: PROLOGUE
 summary: 表示確認用のサンプルです。水銀の双王が、後継者を決める戦い「BLD」の開催を告げる。
 status: サンプル
+story: メインストーリー
+groups: LIB, LADS
+tags: 導入, シリアス
 ---
 
 # シーン1「長い一晩の始まり」
