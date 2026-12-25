@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""data/characters.toml と template.html から index.html を生成する。
+"""data/characters.toml、scripts/ の台本、template.html から index.html を生成する。
 
 使い方:
     python3 build.py          # index.html を再生成
@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "characters.toml"
+SCRIPTS_DIR = ROOT / "scripts"
 TEMPLATE_PATH = ROOT / "template.html"
 OUTPUT_PATH = ROOT / "index.html"
 
@@ -141,8 +142,189 @@ def render_team_blocks(teams, chars):
     return "\n".join(blocks)
 
 
+def speaker_colors(teams, chars):
+    """話者名（英語名・日本語名・あだ名）からチームカラーを引ける辞書を作る。"""
+    team_color = {t["id"]: t["color"] for t in teams}
+    colors = {}
+    for char in chars:
+        color = team_color[char["team"]]
+        names = [char["name"], char["name_ja"]]
+        nickname = char["fields"].get("あだ名", "")
+        if nickname:
+            names.append(nickname)
+            names.append(nickname.split("(")[0].strip())
+            m = re.search(r"\(([^)]+)\)", nickname)
+            if m:
+                names.append(m.group(1).strip())
+        for name in names:
+            if name:
+                colors[name] = color
+    return colors
+
+
+def parse_script(path):
+    """台本テキストをメタ情報とブロックのリストに変換する。
+
+    書式は scripts/README.md を参照。
+    """
+    lines = path.read_text(encoding="utf-8").splitlines()
+    meta = {}
+    blocks = []
+    in_meta = True
+    for lineno, raw in enumerate(lines, 1):
+        line = raw.strip()
+        if in_meta:
+            if line == "---":
+                in_meta = False
+                continue
+            if not line or line.startswith("//"):
+                continue
+            m = re.match(r"^([A-Za-z_]+)\s*:\s*(.*)$", line)
+            if m:
+                meta[m.group(1)] = m.group(2).strip()
+                continue
+            in_meta = False  # メタ情報なしで本文が始まった
+        if not line or line.startswith("//"):
+            continue
+        if line == "---":
+            blocks.append({"type": "break"})
+            continue
+        if line.startswith("#"):
+            blocks.append({"type": "scene", "text": line.lstrip("#").strip()})
+            continue
+        m = re.match(r"^@([^:：]+)[:：]\s*(.*)$", line)
+        if m:
+            blocks.append(
+                {"type": "direction", "label": m.group(1).strip(), "text": m.group(2).strip()}
+            )
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            blocks.append({"type": "stage", "text": line[1:-1].strip()})
+            continue
+        m = re.match(r"^ナレーション[:：]\s*(.*)$", line)
+        if m:
+            blocks.append({"type": "narration", "text": m.group(1).strip()})
+            continue
+        m = re.match(r"^([^「（]+)(?:（([^）]*)）)?「(.*)」$", line)
+        if m:
+            blocks.append(
+                {
+                    "type": "dialogue",
+                    "speaker": m.group(1).strip(),
+                    "acting": (m.group(2) or "").strip(),
+                    "text": m.group(3).strip(),
+                }
+            )
+            continue
+        # それ以外の行は、直前のブロックの続きとして扱う
+        if blocks and blocks[-1]["type"] in ("dialogue", "narration", "stage"):
+            blocks[-1]["text"] += "\n" + line.rstrip("」")
+            continue
+        blocks.append({"type": "narration", "text": line})
+
+    if not meta.get("title"):
+        meta["title"] = path.stem
+    meta.setdefault("episode", "")
+    meta.setdefault("summary", "")
+    meta.setdefault("status", "公開")
+    if not blocks:
+        raise ValueError(f"{path.name}: 本文がありません")
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "-", path.stem).strip("-") or "episode"
+    return {"slug": slug, "meta": meta, "blocks": blocks, "file": path.name}
+
+
+def load_scripts():
+    if not SCRIPTS_DIR.is_dir():
+        return [], 0
+    episodes, drafts = [], 0
+    for path in sorted(SCRIPTS_DIR.glob("*.txt")):
+        if path.name.startswith("_"):
+            continue
+        episode = parse_script(path)
+        if episode["meta"]["status"] in ("下書き", "draft"):
+            drafts += 1
+            continue
+        episodes.append(episode)
+    return episodes, drafts
+
+
+def render_script_block(block, colors):
+    kind = block["type"]
+    if kind == "scene":
+        return f'<h4 class="script-scene">{esc(block["text"])}</h4>'
+    if kind == "break":
+        return '<hr class="script-break">'
+    if kind == "direction":
+        return (
+            '<p class="script-direction"><span>'
+            + esc(block["label"])
+            + "</span>"
+            + esc(block["text"])
+            + "</p>"
+        )
+    if kind == "stage":
+        return '<p class="script-stage">' + esc(block["text"]).replace("\n", "<br>") + "</p>"
+    if kind == "narration":
+        return (
+            '<p class="script-narration">'
+            + esc(block["text"]).replace("\n", "<br>")
+            + "</p>"
+        )
+    # dialogue
+    color = colors.get(block["speaker"], "#c9ced6")
+    acting = (
+        f'<small class="script-acting">（{esc(block["acting"])}）</small>'
+        if block["acting"]
+        else ""
+    )
+    return (
+        f'<div class="script-line" style="--tc:{esc(color)}">'
+        f'<p class="script-speaker">{esc(block["speaker"])}{acting}</p>'
+        f'<p class="script-text">「{esc(block["text"]).replace(chr(10), "<br>")}」</p>'
+        "</div>"
+    )
+
+
+def render_scripts(episodes, colors):
+    if not episodes:
+        return '<p class="script-empty">台本はまだ公開されていません。</p>'
+    tabs, panels = [], []
+    for i, ep in enumerate(episodes):
+        meta = ep["meta"]
+        active = " active" if i == 0 else ""
+        badge = (
+            f'<span class="script-badge">{esc(meta["status"])}</span>'
+            if meta["status"] not in ("公開", "")
+            else ""
+        )
+        tabs.append(
+            f'<button type="button" class="script-tab{active}" data-script-tab="{esc(ep["slug"])}" '
+            f'aria-selected="{"true" if i == 0 else "false"}">'
+            f'<small>{esc(meta["episode"])}</small>{esc(meta["title"])}{badge}</button>'
+        )
+        body = "\n".join(render_script_block(b, colors) for b in ep["blocks"])
+        summary = (
+            f'<p class="script-summary">{esc(meta["summary"])}</p>' if meta["summary"] else ""
+        )
+        hidden = "" if i == 0 else " hidden"
+        panels.append(
+            f'<article class="script-panel" data-script-panel="{esc(ep["slug"])}"{hidden}>'
+            f'<header><p class="script-episode">{esc(meta["episode"])}</p>'
+            f"<h3>{esc(meta['title'])}</h3>{summary}</header>{body}</article>"
+        )
+    return (
+        '<div class="script-tabs" role="tablist" aria-label="台本の話数">'
+        + "".join(tabs)
+        + "</div>"
+        + '<div class="script-reader" id="script-reader">'
+        + "".join(panels)
+        + "</div>"
+    )
+
+
 def build():
     teams, chars = load_data()
+    episodes, drafts = load_scripts()
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     data_json = json.dumps(
@@ -164,13 +346,20 @@ def build():
     output = (
         template.replace("<!-- FILTERS -->", render_filters(teams, len(chars)))
         .replace("<!-- TEAM_BLOCKS -->", render_team_blocks(teams, chars))
+        .replace("<!-- SCRIPT -->", render_scripts(episodes, speaker_colors(teams, chars)))
         .replace("__TOTAL_CHARS__", str(len(chars)))
         .replace("__DATA_JSON__", data_json)
     )
-    for placeholder in ["<!-- FILTERS -->", "<!-- TEAM_BLOCKS -->", "__DATA_JSON__", "__TOTAL_CHARS__"]:
+    for placeholder in [
+        "<!-- FILTERS -->",
+        "<!-- TEAM_BLOCKS -->",
+        "<!-- SCRIPT -->",
+        "__DATA_JSON__",
+        "__TOTAL_CHARS__",
+    ]:
         if placeholder in output:
             raise ValueError(f"template.html の {placeholder} が置換できませんでした")
-    return output, len(teams), len(chars)
+    return output, len(teams), len(chars), len(episodes), drafts
 
 
 def main():
@@ -179,21 +368,24 @@ def main():
     args = parser.parse_args()
 
     try:
-        output, team_count, char_count = build()
+        output, team_count, char_count, episode_count, draft_count = build()
     except (OSError, ValueError, tomllib.TOMLDecodeError) as e:
         print(f"エラー: {e}", file=sys.stderr)
         return 1
 
+    summary = f"{team_count}チーム / {char_count}キャラクター / 台本{episode_count}話"
+    if draft_count:
+        summary += f"（下書き{draft_count}話を除外）"
     if args.check:
-        print(f"OK: {team_count}チーム / {char_count}キャラクター")
+        print(f"OK: {summary}")
         return 0
 
     old = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else None
     if old == output:
-        print(f"変更なし: {team_count}チーム / {char_count}キャラクター")
+        print(f"変更なし: {summary}")
     else:
         OUTPUT_PATH.write_text(output, encoding="utf-8")
-        print(f"index.html を生成しました: {team_count}チーム / {char_count}キャラクター")
+        print(f"index.html を生成しました: {summary}")
     return 0
 
 

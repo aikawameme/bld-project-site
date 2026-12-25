@@ -165,6 +165,36 @@ details.spoiler[open ] summary .hint-open{display:none}
 details.spoiler:not([open]) .hint-close{display:none}
 .spoiler-body{padding:0 20px 20px}
 .spoiler-body p{color:#e2dcc9}
+/* script */
+.script-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.script-controls .label{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+.script-controls button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700}
+.script-controls button.active{color:#0b0d11;background:linear-gradient(160deg,#f2f4f8,#aab2c0);border-color:transparent}
+.script-controls label{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-weight:700;min-height:40px}
+.script-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.script-tab{text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:900;line-height:1.45}
+.script-tab small{display:block;font-family:Cinzel,serif;font-size:10px;letter-spacing:.28em;color:var(--gold)}
+.script-tab.active{border-color:var(--gold);background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.script-badge{display:inline-block;margin-left:10px;background:var(--gold);color:#111;font-size:10px;padding:2px 9px;border-radius:999px;letter-spacing:.14em;vertical-align:2px}
+.script-reader{background:linear-gradient(180deg,#10131a,#0b0d12);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,5vw,56px);max-width:860px;margin:0 auto;font-size:16px}
+.script-reader[data-size="small"]{font-size:14px}
+.script-reader[data-size="large"]{font-size:19px}
+.script-reader.hide-directions .script-direction,.script-reader.hide-directions .script-stage{display:none}
+.script-panel header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+.script-episode{font-family:Cinzel,serif;letter-spacing:.4em;color:var(--gold);font-size:12px;margin:0 0 8px}
+.script-panel h3{font-family:"Shippori Mincho",serif;font-size:clamp(24px,4.4vw,36px);margin:0;line-height:1.4}
+.script-summary{color:var(--muted);margin:14px auto 0;max-width:620px}
+.script-scene{font-family:"Shippori Mincho",serif;font-size:1.25em;margin:42px 0 20px;padding-left:14px;border-left:3px solid var(--gold);line-height:1.5}
+.script-direction{display:flex;gap:12px;align-items:baseline;color:var(--muted);margin:10px 0;font-size:.92em}
+.script-direction span{flex:0 0 auto;font-size:.72em;font-weight:900;letter-spacing:.18em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.script-stage{color:#b9bfca;background:rgba(255,255,255,.03);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
+.script-narration{font-family:"Shippori Mincho",serif;text-align:center;color:#e6e1d2;margin:26px auto;max-width:640px;line-height:2}
+.script-line{display:grid;grid-template-columns:150px 1fr;gap:18px;margin:18px 0;align-items:start}
+.script-speaker{margin:0;font-weight:900;color:var(--tc);text-align:right;line-height:1.5;overflow-wrap:anywhere}
+.script-acting{display:block;color:var(--muted);font-weight:500;font-size:.82em}
+.script-text{margin:0;border-left:3px solid var(--tc);padding:2px 0 2px 16px;line-height:1.95}
+.script-break{border:0;border-top:1px solid var(--line);margin:38px auto;max-width:220px}
+.script-empty{color:var(--muted);text-align:center;padding:40px 0}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.story-grid,.area-grid,.org-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){
  nav{gap:8px;padding:8px 12px}.brand{font-size:15px}.brand small{display:none}
@@ -177,6 +207,8 @@ details.spoiler:not([open]) .hint-close{display:none}
  .area-stats{grid-template-columns:1fr 1fr 1fr}.area-stats dd{font-size:13.5px}
  .profile-grid{grid-template-columns:1fr 1fr}
  .modal-head .monogram{display:none}
+ .script-line{grid-template-columns:92px 1fr;gap:12px}
+ .script-tab{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
@@ -186,7 +218,7 @@ details.spoiler:not([open]) .hint-close{display:none}
   <a class="brand" href="#top">BLD PROJECT<small>OFFICIAL SITE</small></a>
   <div class="nav-links">
     <a href="#story">STORY</a><a href="#world">WORLD</a><a href="#area">AREA</a>
-    <a href="#org">ORGS</a><a href="#teams">TEAMS</a><a href="#fan">FAN</a>
+    <a href="#org">ORGS</a><a href="#teams">TEAMS</a><a href="#script">SCRIPT</a><a href="#fan">FAN</a>
   </div>
 </nav>
 
@@ -648,6 +680,45 @@ details.spoiler:not([open]) .hint-close{display:none}
   <p class="empty" id="empty">該当するキャラクターがいません。検索条件を変えてみてください。</p>
 </div></section>
 
+<section id="script"><div class="wrap">
+  <div class="sec-head"><p class="sec-en">VOICE DRAMA SCRIPT</p><h2>ボイスドラマ台本</h2>
+  <p class="lead">本編をボイスドラマ台本として読めます。話数を選んで、長い一晩の物語を追ってください。</p><div class="rule"></div></div>
+  <div class="script-controls">
+    <span class="label">文字サイズ</span>
+    <button type="button" data-script-size="small">小</button>
+    <button type="button" data-script-size="normal" class="active">標準</button>
+    <button type="button" data-script-size="large">大</button>
+    <label><input type="checkbox" id="script-directions" checked> ト書き・演出を表示</label>
+  </div>
+<div class="script-tabs" role="tablist" aria-label="台本の話数"><button type="button" class="script-tab active" data-script-tab="00-prologue" aria-selected="true"><small>PROLOGUE</small>プロローグ「水銀の王冠」<span class="script-badge">サンプル</span></button></div><div class="script-reader" id="script-reader"><article class="script-panel" data-script-panel="00-prologue"><header><p class="script-episode">PROLOGUE</p><h3>プロローグ「水銀の王冠」</h3><p class="script-summary">表示確認用のサンプルです。水銀の双王が、後継者を決める戦い「BLD」の開催を告げる。</p></header><h4 class="script-scene">シーン1「長い一晩の始まり」</h4>
+<p class="script-direction"><span>場所</span>A区・キャッスル・グラウンズ</p>
+<p class="script-direction"><span>時間</span>深夜</p>
+<p class="script-direction"><span>BGM</span>低い弦の持続音</p>
+<p class="script-direction"><span>SE</span>遠雷、雨音</p>
+<p class="script-stage">雨に濡れた石畳。街灯の光が水たまりに揺れている。</p>
+<p class="script-narration">別世界の2026年、日本。貧富の差は極端に開き、この国は実質的にマフィアが統治していた。</p>
+<p class="script-direction"><span>SE</span>ライターの火を付ける音</p>
+<div class="script-line" style="--tc:#c9ced6"><p class="script-speaker">ザック</p><p class="script-text">「さて、と。集まったかね、諸君」</p></div>
+<div class="script-line" style="--tc:#c9ced6"><p class="script-speaker">ユーリ</p><p class="script-text">「……全員、揃っている」</p></div>
+<p class="script-stage">暗闇の中に、六つのチームの影が浮かび上がる。</p>
+<div class="script-line" style="--tc:#c9ced6"><p class="script-speaker">ザック<small class="script-acting">（楽しそうに）</small></p><p class="script-text">「いい夜だ。死んでも生き返る夜ってのは、なかなか味わえない」</p></div>
+<div class="script-line" style="--tc:#c9ced6"><p class="script-speaker">ユーリ</p><p class="script-text">「ルールは一つ。最後まで立っていたチームが勝つ」</p></div>
+<h4 class="script-scene">シーン2「DopeDive」</h4>
+<p class="script-direction"><span>場所</span>接続ルーム</p>
+<p class="script-direction"><span>BGM</span>電子音が少しずつ重なっていく</p>
+<p class="script-direction"><span>SE</span>機器の起動音</p>
+<p class="script-narration">戦場は、禁止VR機器DeepDiveの機構を再現し、改造を加えたDopeDiveの世界。</p>
+<div class="script-line" style="--tc:#e63b47"><p class="script-speaker">マックス</p><p class="script-text">「兄弟たち、行くぞ！　勝って、みんなで帰る！」</p></div>
+<div class="script-line" style="--tc:#e63b47"><p class="script-speaker">ニック</p><p class="script-text">「……ああ」</p></div>
+<div class="script-line" style="--tc:#e63b47"><p class="script-speaker">パブロ</p><p class="script-text">「祭りの始まりだー！」</p></div>
+<div class="script-line" style="--tc:#e63b47"><p class="script-speaker">オリー<small class="script-acting">（小声で）</small></p><p class="script-text">「お願いだから、無茶だけはしないでよ……」</p></div>
+<p class="script-stage">接続開始のアラーム。視界が白く染まっていく。</p>
+<div class="script-line" style="--tc:#c9ced6"><p class="script-speaker">ザック</p><p class="script-text">「勝者には、水銀の王冠と大金を」</p></div>
+<div class="script-line" style="--tc:#c9ced6"><p class="script-speaker">ユーリ</p><p class="script-text">「敗者に、用はない」</p></div>
+<hr class="script-break">
+<p class="script-narration">圧縮された長い一晩の争いが、今、始まる。</p></article></div>
+</div></section>
+
 <section id="fan" class="alt"><div class="wrap">
   <div class="fan">
     <p class="crown" aria-hidden="true">♛</p>
@@ -761,6 +832,34 @@ document.getElementById('q').addEventListener('input',function(e){
   query=e.target.value.trim().toLowerCase(); apply();
 });
 apply();
+/* voice drama script */
+(function(){
+  var reader=document.getElementById('script-reader');
+  document.querySelectorAll('[data-script-tab]').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('[data-script-tab]').forEach(function(t){
+        t.classList.toggle('active',t===tab);
+        t.setAttribute('aria-selected',t===tab?'true':'false');
+      });
+      document.querySelectorAll('[data-script-panel]').forEach(function(panel){
+        panel.hidden=panel.getAttribute('data-script-panel')!==tab.getAttribute('data-script-tab');
+      });
+    });
+  });
+  if(!reader)return;
+  document.querySelectorAll('[data-script-size]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('[data-script-size]').forEach(function(b){
+        b.classList.toggle('active',b===btn);
+      });
+      reader.setAttribute('data-size',btn.getAttribute('data-script-size'));
+    });
+  });
+  var toggle=document.getElementById('script-directions');
+  if(toggle)toggle.addEventListener('change',function(){
+    reader.classList.toggle('hide-directions',!toggle.checked);
+  });
+})();
 </script>
 </body>
 </html>
