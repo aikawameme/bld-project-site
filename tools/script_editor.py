@@ -122,6 +122,40 @@ def body_stats(body):
             "people": len(cast), "duration": duration}
 
 
+
+def git_publish(root, script_path, message):
+    """台本と生成HTMLをコミットしてプッシュする。(成功?, ログ) を返す。
+
+    ステージするのは対象台本と、再生成で変わるHTML（script.html と
+    scripts/*.html の削除・変更を含む）だけ。他の作業中の変更は巻き込まない。
+    """
+    def run(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+
+    if run("rev-parse", "--is-inside-work-tree").returncode != 0:
+        return False, "gitリポジトリではありません。"
+    build = subprocess.run([sys.executable, "build.py"], cwd=root,
+                           capture_output=True, text=True)
+    log = (build.stdout + build.stderr).strip()
+    if build.returncode != 0:
+        return False, log
+    rel = script_path.resolve().relative_to(root.resolve())
+    add = run("add", "-A", "--", str(rel), "script.html", "scripts")
+    if add.returncode != 0:
+        return False, log + "\n" + add.stderr.strip()
+    if run("diff", "--cached", "--quiet").returncode == 0:
+        return True, log + "\n変更がないので、コミットはしませんでした。"
+    commit = run("commit", "-m", message)
+    log += "\n" + (commit.stdout + commit.stderr).strip()
+    if commit.returncode != 0:
+        return False, log
+    push = run("push")
+    log += "\n" + (push.stdout + push.stderr).strip()
+    if push.returncode != 0:
+        return False, log + "\nプッシュに失敗しました。先に git pull が必要な可能性があります。"
+    return True, log + "\nプッシュしました。少し待つとサイトに反映されます。"
+
+
 def main():
     try:
         from PySide6.QtCore import Qt
@@ -173,7 +207,8 @@ def main():
             for label, cmd in [("新規", self.new_file), ("開く", self.open_file),
                                ("保存", lambda: self.save_file()),
                                ("名前を付けて保存", lambda: self.save_file(True)),
-                               ("保存してサイト再生成", self.rebuild)]:
+                               ("保存してサイト再生成", self.rebuild),
+                               ("コミット＆プッシュ", self.publish)]:
                 btn = QPushButton(label); btn.clicked.connect(cmd); bar.addWidget(btn)
             bar.addStretch(1)
             outer.addLayout(bar)
@@ -369,6 +404,19 @@ def main():
                                     capture_output=True, text=True)
             QMessageBox.information(self, "サイト再生成",
                                     (result.stdout + result.stderr).strip() or "完了しました")
+
+        def publish(self):
+            self.save_file()
+            if self.dirty or self.path is None:
+                return
+            meta = self.current_meta()
+            label = " ".join(x for x in [meta["episode"].strip(), meta["title"].strip()] if x)
+            message = f"台本: {label}" if label else f"台本: {self.path.name}"
+            ok, log = git_publish(root_dir, self.path, message)
+            if ok:
+                QMessageBox.information(self, "コミット＆プッシュ", log)
+            else:
+                QMessageBox.warning(self, "コミット＆プッシュ", log)
 
     app = QApplication(sys.argv)
     editor = Editor()
