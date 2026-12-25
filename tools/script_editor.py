@@ -14,6 +14,7 @@ Arch Linux: sudo pacman -S pyside6
 - 「サイト再生成」でリポジトリ直下の build.py を実行する
 """
 
+import os
 import re
 import subprocess
 import sys
@@ -177,12 +178,30 @@ def git_publish(root, script_path, message, progress=lambda _msg: None):
     ステージするのは対象台本と、再生成で変わるHTML（script.html と
     scripts/*.html の削除・変更を含む）だけ。他の作業中の変更は巻き込まない。
     """
+    # 認証プロンプトで止まらないよう、対話入力を一切禁止する。
+    # SSHのパスフレーズやHTTPSのパスワード入力待ちが「ネットワーク待ち」の正体。
+    env = {**os.environ,
+           "GIT_TERMINAL_PROMPT": "0",
+           "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=10"}
+
     def run(*args, timeout=30):
         return subprocess.run(["git", *args], cwd=root, capture_output=True,
-                              text=True, timeout=timeout)
+                              text=True, timeout=timeout, env=env,
+                              stdin=subprocess.DEVNULL)
 
     if run("rev-parse", "--is-inside-work-tree").returncode != 0:
         return False, "gitリポジトリではありません。"
+    progress("GitHubへの接続と認証を確認しています…")
+    check = run("ls-remote", "origin", "HEAD", timeout=20)
+    if check.returncode != 0:
+        remote = run("remote", "get-url", "origin").stdout.strip()
+        return False, (
+            "GitHubに接続・認証できませんでした。\n"
+            f"リモート: {remote}\n"
+            + check.stderr.strip()
+            + "\n\n対処: ターミナルで一度 `git push` して認証を通すか、"
+              "SSH鍵を設定してください（ssh -T git@github.com で確認できます）。"
+              "コミットはまだ作っていません。")
     progress("サイトを再生成しています…")
     build = subprocess.run([sys.executable, "build.py"], cwd=root,
                            capture_output=True, text=True, timeout=60)
@@ -201,7 +220,7 @@ def git_publish(root, script_path, message, progress=lambda _msg: None):
     if commit.returncode != 0:
         return False, log
     progress("プッシュしています…（ネットワーク待ち）")
-    push = run("push", timeout=120)
+    push = run("push", timeout=60)
     log += "\n" + (push.stdout + push.stderr).strip()
     if push.returncode != 0:
         return False, log + "\nプッシュに失敗しました。先に git pull が必要な可能性があります。"
