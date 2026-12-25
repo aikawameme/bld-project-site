@@ -171,19 +171,21 @@ def body_stats(body):
 
 
 
-def git_publish(root, script_path, message):
+def git_publish(root, script_path, message, progress=lambda _msg: None):
     """台本と生成HTMLをコミットしてプッシュする。(成功?, ログ) を返す。
 
     ステージするのは対象台本と、再生成で変わるHTML（script.html と
     scripts/*.html の削除・変更を含む）だけ。他の作業中の変更は巻き込まない。
     """
-    def run(*args):
-        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    def run(*args, timeout=30):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True,
+                              text=True, timeout=timeout)
 
     if run("rev-parse", "--is-inside-work-tree").returncode != 0:
         return False, "gitリポジトリではありません。"
+    progress("サイトを再生成しています…")
     build = subprocess.run([sys.executable, "build.py"], cwd=root,
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, timeout=60)
     log = (build.stdout + build.stderr).strip()
     if build.returncode != 0:
         return False, log
@@ -193,11 +195,13 @@ def git_publish(root, script_path, message):
         return False, log + "\n" + add.stderr.strip()
     if run("diff", "--cached", "--quiet").returncode == 0:
         return True, log + "\n変更がないので、コミットはしませんでした。"
+    progress("コミットしています…")
     commit = run("commit", "-m", message)
     log += "\n" + (commit.stdout + commit.stderr).strip()
     if commit.returncode != 0:
         return False, log
-    push = run("push")
+    progress("プッシュしています…（ネットワーク待ち）")
+    push = run("push", timeout=120)
     log += "\n" + (push.stdout + push.stderr).strip()
     if push.returncode != 0:
         return False, log + "\nプッシュに失敗しました。先に git pull が必要な可能性があります。"
@@ -206,12 +210,13 @@ def git_publish(root, script_path, message):
 
 def main():
     try:
-        from PySide6.QtCore import Qt
+        from PySide6.QtCore import Qt, QThread, Signal
         from PySide6.QtGui import QColor, QFont, QShortcut, QKeySequence, QSyntaxHighlighter, QTextCharFormat
         from PySide6.QtWidgets import (
             QApplication, QComboBox, QFileDialog, QGridLayout, QHBoxLayout,
             QLabel, QLineEdit, QListWidget, QMainWindow, QMessageBox,
-            QInputDialog, QPlainTextEdit, QPushButton, QSpinBox, QSplitter,
+            QButtonGroup, QInputDialog, QPlainTextEdit, QProgressDialog,
+            QPushButton, QSpinBox, QSplitter,
             QVBoxLayout, QWidget,
         )
     except ImportError:
@@ -312,39 +317,24 @@ def main():
             lv.addStretch(1)
             splitter.addWidget(left)
 
-            # 中央: 本文
+            # 中央: 本文（上部にセリフ/指示付きトグルと挿入ボタン）
             center = QWidget(); cv = QVBoxLayout(center)
-            # 話者一覧: チームごとに色分けしたボタン。押すとセリフを挿入
             self.speaker_name = characters[0][2] if characters else ""
-            char_grid = QGridLayout()
-            char_grid.setSpacing(4)
-            row = 0
-            current_code = None
-            col = 0
-            for code, color, name in characters:
-                if code != current_code:
-                    if current_code is not None:
-                        row += 1
-                    current_code = code
-                    col = 0
-                    team_label = QLabel(code)
-                    team_label.setStyleSheet(f"color:{color};font-weight:bold")
-                    char_grid.addWidget(team_label, row, col)
-                    col += 1
-                b = QPushButton(name)
-                b.setStyleSheet(f"border-left:4px solid {color};padding:4px 8px")
-                b.clicked.connect(lambda _=False, n=name: self.insert_dialogue(n))
-                char_grid.addWidget(b, row, col)
-                col += 1
-            cv.addLayout(char_grid)
             insert_bar = QHBoxLayout()
+            self.mode_group = QButtonGroup(self)
+            self.mode_group.setExclusive(True)
+            for i, label in enumerate(["セリフ", "指示付き"]):
+                b = QPushButton(label); b.setCheckable(True)
+                if i == 0:
+                    b.setChecked(True)
+                self.mode_group.addButton(b, i)
+                insert_bar.addWidget(b)
             self.speaker = QLineEdit()
             self.speaker.setPlaceholderText("モブ・ゲスト名")
+            self.speaker.setMaximumWidth(150)
             insert_bar.addWidget(self.speaker)
             for label, fn in [
-                ("セリフ", lambda: self.insert_dialogue(self.speaker.text().strip())),
-                ("演技指示付き", lambda: self.insert(
-                    f"\n{self.speaker_name}（）「」", 3)),
+                ("挿入", lambda: self.insert_dialogue(self.speaker.text().strip())),
                 ("ナレーション", lambda: self.insert("\nナレーション: ")),
                 ("ト書き", lambda: self.insert("\n[]", 1)),
                 ("シーン見出し", lambda: self.insert("\n# シーン「」", 1)),
@@ -360,16 +350,41 @@ def main():
             cv.addWidget(self.body, 1)
             splitter.addWidget(center)
 
-            # 右: 分量
+            # 右: 登場人物の選択と分量
             right = QWidget(); rv = QVBoxLayout(right)
-            rv.addWidget(QLabel("<b>登場人物と分量</b>"))
+            rv.addWidget(QLabel("<b>登場人物</b>（押すとセリフ挿入）"))
+            char_grid = QGridLayout()
+            char_grid.setSpacing(4)
+            row = 0
+            current_code = None
+            col = 0
+            for code, color, name in characters:
+                if code != current_code:
+                    if current_code is not None:
+                        row += 1
+                    current_code = code
+                    col = 0
+                    team_label = QLabel(code)
+                    team_label.setStyleSheet(f"color:{color};font-weight:bold")
+                    char_grid.addWidget(team_label, row, 0, 1, 2)
+                    row += 1
+                b = QPushButton(name)
+                b.setStyleSheet(f"border-left:4px solid {color};padding:4px 6px")
+                b.clicked.connect(lambda _=False, n=name: self.insert_dialogue(n))
+                char_grid.addWidget(b, row, col)
+                col += 1
+                if col >= 2:
+                    col = 0
+                    row += 1
+            rv.addLayout(char_grid)
+            rv.addWidget(QLabel("<b>分量</b>"))
             self.stats_label = QLabel("")
             self.stats_label.setWordWrap(True)
             rv.addWidget(self.stats_label)
             self.cast_list = QListWidget()
             rv.addWidget(self.cast_list, 1)
             splitter.addWidget(right)
-            splitter.setSizes([300, 680, 300])
+            splitter.setSizes([280, 700, 300])
 
             QShortcut(QKeySequence("Ctrl+S"), self, lambda: self.save_file())
             QShortcut(QKeySequence("Ctrl+O"), self, self.open_file)
@@ -420,7 +435,10 @@ def main():
             if not name:
                 return
             self.speaker_name = name
-            self.insert(f"\n{name}「」", 1)
+            if self.mode_group.checkedId() == 1:  # 指示付き
+                self.insert(f"\n{name}（）「」", 3)
+            else:
+                self.insert(f"\n{name}「」", 1)
 
         def rebuild_tag_buttons(self):
             while self.tag_grid.count():
@@ -514,14 +532,57 @@ def main():
             self.path = path
             self.set_dirty(False)
 
+        def run_async(self, title, work):
+            """work(progress) を別スレッドで実行し、進捗ダイアログを出す。"""
+            if getattr(self, "_worker", None) is not None and self._worker.isRunning():
+                QMessageBox.information(self, title, "前の処理がまだ実行中です。")
+                return
+            dialog = QProgressDialog("開始しています…", None, 0, 0, self)
+            dialog.setWindowTitle(title)
+            dialog.setWindowModality(Qt.WindowModal)
+            dialog.setMinimumDuration(0)
+            dialog.show()
+
+            class Worker(QThread):
+                progress = Signal(str)
+                done = Signal(bool, str)
+
+                def run(self):
+                    try:
+                        ok, log = work(self.progress.emit)
+                    except subprocess.TimeoutExpired:
+                        ok, log = False, "タイムアウトしました。ネットワークや認証を確認してください。"
+                    except Exception as e:  # noqa: BLE001 - ダイアログで見せる
+                        ok, log = False, f"エラー: {e}"
+                    self.done.emit(ok, log)
+
+            worker = Worker(self)
+            self._worker = worker
+            worker.progress.connect(dialog.setLabelText)
+
+            def finish(ok, log):
+                dialog.close()
+                if ok:
+                    QMessageBox.information(self, title, log)
+                else:
+                    QMessageBox.warning(self, title, log)
+
+            worker.done.connect(finish)
+            worker.start()
+
         def rebuild(self):
             self.save_file()
             if self.dirty:
                 return
-            result = subprocess.run([sys.executable, "build.py"], cwd=root_dir,
-                                    capture_output=True, text=True)
-            QMessageBox.information(self, "サイト再生成",
-                                    (result.stdout + result.stderr).strip() or "完了しました")
+
+            def work(progress):
+                progress("サイトを再生成しています…")
+                result = subprocess.run([sys.executable, "build.py"], cwd=root_dir,
+                                        capture_output=True, text=True, timeout=60)
+                log = (result.stdout + result.stderr).strip() or "完了しました"
+                return result.returncode == 0, log
+
+            self.run_async("サイト再生成", work)
 
         def publish(self):
             self.save_file()
@@ -530,11 +591,9 @@ def main():
             meta = self.current_meta()
             label = " ".join(x for x in [meta["episode"].strip(), meta["title"].strip()] if x)
             message = f"台本: {label}" if label else f"台本: {self.path.name}"
-            ok, log = git_publish(root_dir, self.path, message)
-            if ok:
-                QMessageBox.information(self, "コミット＆プッシュ", log)
-            else:
-                QMessageBox.warning(self, "コミット＆プッシュ", log)
+            path = self.path
+            self.run_async("コミット＆プッシュ",
+                           lambda progress: git_publish(root_dir, path, message, progress))
 
     app = QApplication(sys.argv)
     editor = Editor()
