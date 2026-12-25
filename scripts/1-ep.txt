@@ -1,0 +1,10 @@
+title: エピローグ
+episode: EPISODE 01
+summary: 
+status: サンプル
+story: メインストーリー
+groups: LIB
+tags: シリアス, 導入
+---
+
+# シーン1「テスト」
