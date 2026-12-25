@@ -6,12 +6,12 @@
 
 [[teams]]
 id = "kings"
-name = "水銀の双王"
-en = "THE MERCURY KINGS"
-code = "KINGS"
-label_ja = "水銀の双王"
+name = "L'IDRA BICEFALA"
+en = "リドラ・ビチェファラ"
+code = "LIB"
+label_ja = "L'IDRA BICEFALA 代表"
 color = "#c9ced6"
-image = "鉛の心臓と、水銀の血液。A区の頂点に同時に立つ二人のボス。"
+image = "BLDの主催者にして、A区最大のマフィアL'IDRA BICEFALA（LIB）の代表として立つ水銀の双王。鉛の心臓と、水銀の血液。頂点に同時に立つ二人のボス。"
 
 [[teams]]
 id = "lads"

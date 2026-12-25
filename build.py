@@ -245,6 +245,45 @@ def profile_value(key, value):
     return value
 
 
+def render_backbone(text):
+    """バックボーンをDiscord式スポイラーで描画する。
+
+    ||...|| で囲んだ部分だけを黒塗りにする。囲みが無い場合は、
+    段落の冒頭の文だけを見せて残りを自動で隠す。
+    """
+    if not text:
+        return ""
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    if not paragraphs:
+        paragraphs = [text.strip()]
+    has_markup = "||" in text
+    out = []
+    for para in paragraphs:
+        if has_markup:
+            parts = re.split(r"\|\|(.+?)\|\|", para, flags=re.S)
+            html = "".join(
+                f'<span class="mask" aria-hidden="true">{esc(part)}</span>'
+                if i % 2 == 1 else esc(part)
+                for i, part in enumerate(parts)
+            )
+            out.append(f"<p>{html}</p>")
+        else:
+            sentences = [
+                c.strip() + "。"
+                for c in re.split(r"。(?=[^」』）])", para)
+                if c.strip()
+            ]
+            if len(sentences) <= 1:
+                out.append(f"<p>{esc(para)}</p>")
+            else:
+                visible = esc(sentences[0])
+                hidden = esc("".join(sentences[1:]))
+                out.append(
+                    f'<p>{visible}<span class="mask" aria-hidden="true">{hidden}</span></p>'
+                )
+    return "".join(out)
+
+
 def render_character_page(index, char, team, teams, chars):
     """キャラクター1人分の独立ページ本文を生成する。"""
     f = char["fields"]
@@ -270,14 +309,7 @@ def render_character_page(index, char, team, teams, chars):
         for key in APPEARANCE_ORDER
         if f.get(key)
     )
-    backbone_paras = []
-    for chunk in re.split(r"。(?=[^」』）])", f.get("バックボーン", "")):
-        if chunk.strip():
-            backbone_paras.append(chunk.strip() + "。")
-    backbone = "".join(
-        "<p>" + esc("".join(backbone_paras[i:i + 3])) + "</p>"
-        for i in range(0, len(backbone_paras), 3)
-    )
+    backbone = render_backbone(f.get("バックボーン", ""))
 
     teammates = "".join(
         f'<a href="{esc(c["slug"])}.html"'
@@ -322,8 +354,21 @@ def render_character_page(index, char, team, teams, chars):
     <p>{esc(f.get('概要', ''))}</p>
     {appearance_html}
     {reason}
-    <details class="spoiler"><summary><span class="tag">ネタバレ</span>BACKBONE ／ バックボーン<span class="hint hint-open">タップ／Enterで開く</span><span class="hint hint-close">タップ／Enterで閉じる</span></summary>
-    <div class="spoiler-body">{backbone}</div></details>
+    <h2>BACKBONE<small>バックボーン（ネタバレ注意）</small></h2>
+    <div class="backbone" data-backbone>
+      {backbone}
+      <p class="backbone-actions"><button type="button" class="reveal-btn" data-reveal>全て見る</button></p>
+    </div>
+    <dialog class="warn-dialog" data-warn aria-labelledby="warn-title">
+      <p class="warn-mark" aria-hidden="true">⚠</p>
+      <h3 id="warn-title">ネタバレ警告</h3>
+      <p>ここから先は、{esc(char['name_ja'])}の過去と秘密に触れる内容です。<br>本編の展開を先に知ってしまう可能性があります。</p>
+      <p class="warn-q">それでも開きますか？</p>
+      <div class="warn-actions">
+        <button type="button" class="warn-cancel" data-warn-cancel>やめておく</button>
+        <button type="button" class="warn-open" data-warn-open>覚悟して開く</button>
+      </div>
+    </dialog>
     <h2>TEAM<small>{esc(team['name'])}のメンバー</small></h2>
     <p class="teammates">{teammates}</p>
     <nav class="char-nav" aria-label="キャラクター移動">
