@@ -40,3 +40,7 @@
   登録されていない話者（モブなど）は銀色で表示されます。
 - `status: 下書き` と書いた話はサイトに表示されません。
 - ファイル名が `_` で始まるファイル（`_template.txt` など）も表示されません。
+
+## GUIエディタ
+
+Linux用の台本エディタがあります: `python3 tools/script_editor.py`（詳しくは `tools/README.md`）。
