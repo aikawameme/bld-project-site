@@ -15,6 +15,7 @@ Arch Linux: sudo pacman -S pyside6
 """
 
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -178,11 +179,24 @@ def git_publish(root, script_path, message, progress=lambda _msg: None):
     ステージするのは対象台本と、再生成で変わるHTML（script.html と
     scripts/*.html の削除・変更を含む）だけ。他の作業中の変更は巻き込まない。
     """
-    # 認証プロンプトで止まらないよう、対話入力を一切禁止する。
-    # SSHのパスフレーズやHTTPSのパスワード入力待ちが「ネットワーク待ち」の正体。
-    env = {**os.environ,
-           "GIT_TERMINAL_PROMPT": "0",
-           "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=10"}
+    # 認証はGUIダイアログ（askpass）で受ける。polkitは特権操作用なので、
+    # git/sshの認証にはSSH_ASKPASS / GIT_ASKPASS の仕組みを使う。
+    # 既存の環境変数があれば尊重し、無ければ定番のaskpassを探す。
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    askpass = env.get("SSH_ASKPASS") or env.get("GIT_ASKPASS")
+    if not askpass:
+        for candidate in ("ksshaskpass", "lxqt-openssh-askpass",
+                          "gnome-ssh-askpass", "ssh-askpass", "x11-ssh-askpass"):
+            askpass = shutil.which(candidate)
+            if askpass:
+                break
+    if askpass:
+        env["SSH_ASKPASS"] = askpass
+        env["GIT_ASKPASS"] = askpass
+        env["SSH_ASKPASS_REQUIRE"] = "force"
+        env["GIT_SSH_COMMAND"] = "ssh -o ConnectTimeout=10"
+    else:
+        env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes -o ConnectTimeout=10"
 
     def run(*args, timeout=30):
         return subprocess.run(["git", *args], cwd=root, capture_output=True,
@@ -199,8 +213,9 @@ def git_publish(root, script_path, message, progress=lambda _msg: None):
             "GitHubに接続・認証できませんでした。\n"
             f"リモート: {remote}\n"
             + check.stderr.strip()
-            + "\n\n対処: ターミナルで一度 `git push` して認証を通すか、"
-              "SSH鍵を設定してください（ssh -T git@github.com で確認できます）。"
+            + "\n\n対処: GUI認証ダイアログ用のaskpassを入れてください"
+              "（Arch: sudo pacman -S ksshaskpass または lxqt-openssh-askpass）。"
+              "またはターミナルで一度 `git push` して認証を通してください。"
               "コミットはまだ作っていません。")
     progress("サイトを再生成しています…")
     build = subprocess.run([sys.executable, "build.py"], cwd=root,

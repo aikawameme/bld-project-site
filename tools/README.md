@@ -51,3 +51,7 @@ sh tools/install-desktop.sh
 
 保存形式は `scripts/README.md` の台本フォーマットそのままなので、
 このソフトで書いた台本はそのままサイトに反映できます。
+
+プッシュ時の認証はGUIダイアログ（askpass）で受けます。
+入っていない場合は `sudo pacman -S ksshaskpass`（KDE系）または
+`sudo pacman -S lxqt-openssh-askpass` を入れてください。
