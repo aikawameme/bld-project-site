@@ -617,14 +617,20 @@ def render_episode(ep, colors, profiles):
             slug, full_name = profile
             name_html = (
                 f'<a class="cast-name" href="../characters/{esc(slug)}.html">'
-                f"{esc(name)}<small>{esc(full_name)}のプロフィール →</small></a>"
+                f"{esc(name)}</a>"
+            )
+            full_html = (
+                f'<a class="cast-full" href="../characters/{esc(slug)}.html">'
+                f"<span>{esc(full_name)}</span><small>プロフィール →</small></a>"
             )
         else:
             name_html = f'<span class="cast-name">{esc(name)}</span>'
+            full_html = ""
         cast_items.append(
             f'<li style="--tc:{esc(color)}">{name_html}'
             f'<span class="cast-amount"><b>{entry["lines"]}</b>件'
             f'<small>{entry["chars"]:,}字</small></span>'
+            f"{full_html}"
             f'<span class="cast-bar"><i style="width:{bar}%"></i></span></li>'
         )
     cast_rows = "".join(cast_items)
