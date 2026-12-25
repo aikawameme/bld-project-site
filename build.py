@@ -10,7 +10,6 @@ Python 3.11 以降（標準ライブラリのみ）で動きます。
 
 import argparse
 import html
-import json
 import re
 import sys
 import tomllib
@@ -22,7 +21,10 @@ CHARACTERS_DIR = ROOT / "data" / "characters"
 SCRIPTS_DIR = ROOT / "scripts"
 GUIDELINES_PATH = ROOT / "content" / "fan-guidelines.md"
 TEMPLATE_PATH = ROOT / "template.html"
-OUTPUT_PATH = ROOT / "index.html"
+CHARACTERS_TEMPLATE_PATH = ROOT / "template_characters.html"
+CHARACTER_TEMPLATE_PATH = ROOT / "template_character.html"
+CHARACTERS_PAGE_PATH = ROOT / "characters.html"
+CHARACTER_PAGES_DIR = ROOT / "characters"
 
 TEAM_REQUIRED = ["id", "name", "en", "code", "label_ja", "color", "image"]
 CHAR_REQUIRED = ["team", "name", "name_ja", "fields"]
@@ -50,6 +52,7 @@ def load_data():
         with path.open("rb") as f:
             char = tomllib.load(f)
         char["_file"] = f"data/characters/{path.name}"
+        char["slug"] = path.stem
         chars.append(char)
     if not chars:
         raise ValueError("data/characters/ にキャラクターファイルがありません")
@@ -140,7 +143,7 @@ def render_card(index, char, team):
     if nickname:
         jp += f"<small>{esc(nickname)}</small>"
     motto = f.get("座右の銘", "")
-    return f"""        <button class="card" type="button" data-open="{index}" data-search="{esc(search)}" data-age="{esc(age or 0)}" data-height="{esc(height_num or 0)}" data-name="{esc(char['name'])}" style="--tc:{esc(team['color'])}" aria-haspopup="dialog" aria-label="{esc(char['name_ja'])}のプロフィールを開く">
+    return f"""        <a class="card" href="characters/{esc(char['slug'])}.html" data-open="{index}" data-search="{esc(search)}" data-age="{esc(age or 0)}" data-height="{esc(height_num or 0)}" data-name="{esc(char['name'])}" style="--tc:{esc(team['color'])}" aria-label="{esc(char['name_ja'])}のページを開く">
           <span class="card-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span><span class="monogram" aria-hidden="true">{esc(initials(char['name']))}</span><span class="card-pos">{esc(position)}</span></span>
           <span class="card-main">
             <span class="card-title">{esc(f.get('二つ名', ''))}</span>
@@ -151,7 +154,7 @@ def render_card(index, char, team):
             <span class="card-motto">{esc('「' + motto + '」') if motto else ''}</span>
             <span class="card-more">PROFILE →</span>
           </span>
-        </button>"""
+        </a>"""
 
 
 def render_team_blocks(teams, chars):
@@ -175,6 +178,134 @@ def render_team_blocks(teams, chars):
     </div>"""
         )
     return "\n".join(blocks)
+
+
+
+def render_team_cards(teams, chars):
+    """トップページ用: チームごとの入口カード（一覧ページのタブへ遷移）。"""
+    cards = []
+    for team in teams:
+        members = [c for c in chars if c["team"] == team["id"]]
+        names = " ／ ".join(c["name_ja"] for c in members)
+        cards.append(
+            f"""    <a class="team-card" href="characters.html#{esc(team['id'])}" style="--tc:{esc(team['color'])}">
+      <p class="tc-code">{esc(team['code'])} ／ {len(members)}名</p>
+      <h3>{esc(team['name'])}</h3>
+      <p class="tc-en">{esc(team['en'])}</p>
+      <p class="tc-members">{esc(names)}</p>
+      <p class="tc-more">MEMBERS →</p>
+    </a>"""
+        )
+    return "\n".join(cards)
+
+
+PROFILE_ORDER = [
+    "ポジション", "二つ名", "あだ名", "年齢", "身長", "職業", "好きなもの",
+    "嫌いなもの", "趣味", "特技", "人種", "国籍", "使用言語", "最終学歴",
+    "部活", "酒", "タバコ",
+]
+APPEARANCE_ORDER = [
+    "髪型", "顔", "身体的特徴", "服装", "アクセサリー", "ピアス", "タトゥー",
+    "使用アイテム",
+]
+LONG_FIELDS = {"座右の銘", "概要", "参戦理由", "バックボーン"}
+
+
+def profile_value(key, value):
+    if key == "年齢" and value:
+        return value.replace("歳", "") + "歳"
+    if key == "身長" and value and "cm" not in value:
+        return value + "cm"
+    return value
+
+
+def render_character_page(index, char, team, teams, chars):
+    """キャラクター1人分の独立ページ本文を生成する。"""
+    f = char["fields"]
+    position = f.get("ポジション") or team["label_ja"]
+    rows = []
+    shown = set()
+    for key in PROFILE_ORDER:
+        value = f.get(key, "")
+        if key == "ポジション" and not value:
+            value = position
+        if value:
+            rows.append(
+                f"<div><dt>{esc(key)}</dt><dd>{esc(profile_value(key, value))}</dd></div>"
+            )
+            shown.add(key)
+    for key, value in f.items():
+        if key not in shown and key not in APPEARANCE_ORDER and key not in LONG_FIELDS and value:
+            rows.append(f"<div><dt>{esc(key)}</dt><dd>{esc(value)}</dd></div>")
+    profile = '<dl class="profile-grid">' + "".join(rows) + "</dl>"
+
+    appearance = "".join(
+        f"<li><b>{esc(key)}</b>{esc(f[key].lstrip('* '))}</li>"
+        for key in APPEARANCE_ORDER
+        if f.get(key)
+    )
+    backbone_paras = []
+    for chunk in re.split(r"。(?=[^」』）])", f.get("バックボーン", "")):
+        if chunk.strip():
+            backbone_paras.append(chunk.strip() + "。")
+    backbone = "".join(
+        "<p>" + esc("".join(backbone_paras[i:i + 3])) + "</p>"
+        for i in range(0, len(backbone_paras), 3)
+    )
+
+    teammates = "".join(
+        f'<a href="{esc(c["slug"])}.html"'
+        + (' aria-current="page"' if c is char else "")
+        + f">{esc(c['fields'].get('二つ名', ''))} {esc(c['name_ja'])}</a>"
+        for c in chars
+        if c["team"] == team["id"]
+    )
+    prev_char = chars[(index - 1) % len(chars)]
+    next_char = chars[(index + 1) % len(chars)]
+    motto = (
+        f'<p class="motto">「{esc(f["座右の銘"])}」</p>' if f.get("座右の銘") else ""
+    )
+    nickname = (
+        f'<p class="nickname">あだ名：{esc(f["あだ名"])}</p>' if f.get("あだ名") else ""
+    )
+    reason = (
+        f"<h2>REASON<small>参戦理由</small></h2><p>{esc(f['参戦理由'])}</p>"
+        if f.get("参戦理由")
+        else ""
+    )
+    appearance_html = (
+        f'<h2>APPEARANCE<small>外見・服装</small></h2><ul class="appearance">{appearance}</ul>'
+        if appearance
+        else ""
+    )
+    return f"""  <div class="char-hero" style="--tc:{esc(team['color'])}">
+    <div class="char-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span><span class="monogram" aria-hidden="true">{esc(initials(char['name']))}</span><span class="card-pos">{esc(position)}</span></div>
+    <div class="char-info">
+      <span class="card-title">{esc(f.get('二つ名', ''))}</span>
+      <h1>{esc(char['name_ja'])}</h1>
+      <p class="en-name">{esc(char['name'])}</p>
+      {nickname}
+      <p class="team-line"><a href="../characters.html#{esc(team['id'])}">{esc(team['name'])}（{esc(team['code'])}）</a> ／ {esc(position)}</p>
+      {motto}
+    </div>
+  </div>
+  <div class="char-body" style="--tc:{esc(team['color'])}">
+    <h2>PROFILE<small>プロフィール</small></h2>
+    {profile}
+    <h2>ABOUT<small>概要</small></h2>
+    <p>{esc(f.get('概要', ''))}</p>
+    {appearance_html}
+    {reason}
+    <details class="spoiler"><summary><span class="tag">ネタバレ</span>BACKBONE ／ バックボーン<span class="hint hint-open">タップ／Enterで開く</span><span class="hint hint-close">タップ／Enterで閉じる</span></summary>
+    <div class="spoiler-body">{backbone}</div></details>
+    <h2>TEAM<small>{esc(team['name'])}のメンバー</small></h2>
+    <p class="teammates">{teammates}</p>
+    <nav class="char-nav" aria-label="キャラクター移動">
+      <a class="prev" href="{esc(prev_char['slug'])}.html"><small>← PREV</small>{esc(prev_char['name_ja'])}</a>
+      <a class="back" href="../characters.html#{esc(team['id'])}">一覧へ戻る</a>
+      <a class="next" href="{esc(next_char['slug'])}.html"><small>NEXT →</small>{esc(next_char['name_ja'])}</a>
+    </nav>
+  </div>"""
 
 
 def speaker_colors(teams, chars):
@@ -437,47 +568,75 @@ def load_guidelines():
     return render_markdown(text)
 
 
+def fill(template, replacements, name):
+    output = template
+    for placeholder, value in replacements.items():
+        output = output.replace(placeholder, value)
+    for placeholder in replacements:
+        if placeholder in output:
+            raise ValueError(f"{name} の {placeholder} が置換できませんでした")
+    return output
+
+
 def build():
+    """生成する全ページを {相対パス: HTML} で返す。"""
     teams, chars = load_data()
     episodes, drafts = load_scripts()
     guidelines_html = load_guidelines()
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    team_by_id = {t["id"]: t for t in teams}
+    outputs = {}
 
-    data_json = json.dumps(
+    outputs["index.html"] = fill(
+        TEMPLATE_PATH.read_text(encoding="utf-8"),
         {
-            "teams": {t["id"]: t for t in teams},
-            "chars": [
-                {
-                    "team": c["team"],
-                    "name": c["name"],
-                    "jp": c["name_ja"],
-                    "fields": c["fields"],
-                }
-                for c in chars
-            ],
+            "<!-- TEAM_CARDS -->": render_team_cards(teams, chars),
+            "<!-- SCRIPT -->": render_scripts(
+                episodes, speaker_colors(teams, chars)
+            ),
+            "<!-- GUIDELINES -->": guidelines_html,
+            "__TOTAL_CHARS__": str(len(chars)),
         },
-        ensure_ascii=False,
-    ).replace("</", "<\\/")
-
-    output = (
-        template.replace("<!-- FILTERS -->", render_filters(teams, chars))
-        .replace("<!-- TEAM_BLOCKS -->", render_team_blocks(teams, chars))
-        .replace("<!-- SCRIPT -->", render_scripts(episodes, speaker_colors(teams, chars)))
-        .replace("<!-- GUIDELINES -->", guidelines_html)
-        .replace("__TOTAL_CHARS__", str(len(chars)))
-        .replace("__DATA_JSON__", data_json)
+        "template.html",
     )
-    for placeholder in [
-        "<!-- FILTERS -->",
-        "<!-- TEAM_BLOCKS -->",
-        "<!-- SCRIPT -->",
-        "<!-- GUIDELINES -->",
-        "__DATA_JSON__",
-        "__TOTAL_CHARS__",
-    ]:
-        if placeholder in output:
-            raise ValueError(f"template.html の {placeholder} が置換できませんでした")
-    return output, len(teams), len(chars), len(episodes), drafts
+
+    outputs["characters.html"] = fill(
+        CHARACTERS_TEMPLATE_PATH.read_text(encoding="utf-8"),
+        {
+            "__TITLE__": "キャラクター | BLD Project 公式サイト",
+            "__DESCRIPTION__": "BLD Projectの全キャラクター一覧。水銀の双王と6チーム、全"
+            + str(len(chars))
+            + "名。",
+            "__CSS_HREF__": "assets/site.css",
+            "__ROOT__": "",
+            "<!-- FILTERS -->": render_filters(teams, chars),
+            "<!-- TEAM_BLOCKS -->": render_team_blocks(teams, chars),
+            "__TOTAL_CHARS__": str(len(chars)),
+        },
+        "template_characters.html",
+    )
+
+    character_template = CHARACTER_TEMPLATE_PATH.read_text(encoding="utf-8")
+    for i, char in enumerate(chars):
+        team = team_by_id[char["team"]]
+        outputs[f"characters/{char['slug']}.html"] = fill(
+            character_template,
+            {
+                "__TITLE__": f"{char['name_ja']}（{char['name']}）| BLD Project 公式サイト",
+                "__DESCRIPTION__": (
+                    f"{team['name']}の{char['fields'].get('二つ名', '')}、"
+                    f"{char['name_ja']}のプロフィール。"
+                ),
+                "__CSS_HREF__": "../assets/site.css",
+                "__ROOT__": "../",
+                "__NAME_JP__": esc(char["name_ja"]),
+                "<!-- CHARACTER -->": render_character_page(
+                    i, char, team, teams, chars
+                ),
+            },
+            "template_character.html",
+        )
+
+    return outputs, len(teams), len(chars), len(episodes), drafts
 
 
 def main():
@@ -486,24 +645,39 @@ def main():
     args = parser.parse_args()
 
     try:
-        output, team_count, char_count, episode_count, draft_count = build()
+        outputs, team_count, char_count, episode_count, draft_count = build()
     except (OSError, ValueError, tomllib.TOMLDecodeError) as e:
         print(f"エラー: {e}", file=sys.stderr)
         return 1
 
-    summary = f"{team_count}チーム / {char_count}キャラクター / 台本{episode_count}話"
+    summary = (
+        f"{team_count}チーム / {char_count}キャラクター / 台本{episode_count}話"
+        f" / {len(outputs)}ページ"
+    )
     if draft_count:
         summary += f"（下書き{draft_count}話を除外）"
     if args.check:
         print(f"OK: {summary}")
         return 0
 
-    old = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else None
-    if old == output:
-        print(f"変更なし: {summary}")
+    changed = []
+    for rel_path, content in sorted(outputs.items()):
+        path = ROOT / rel_path
+        old = path.read_text(encoding="utf-8") if path.exists() else None
+        if old != content:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+            changed.append(rel_path)
+    # データから消えたキャラクターの生成ページを掃除する
+    if CHARACTER_PAGES_DIR.is_dir():
+        for path in CHARACTER_PAGES_DIR.glob("*.html"):
+            if f"characters/{path.name}" not in outputs:
+                path.unlink()
+                changed.append(f"characters/{path.name}（削除）")
+    if changed:
+        print(f"生成しました（{len(changed)}ファイル）: {summary}")
     else:
-        OUTPUT_PATH.write_text(output, encoding="utf-8")
-        print(f"index.html を生成しました: {summary}")
+        print(f"変更なし: {summary}")
     return 0
 
 

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="__DESCRIPTION__">
+<link rel="icon" href="data:,">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="__CSS_HREF__">
+</head>
+<body>
+<nav aria-label="メインナビゲーション">
+  <a class="brand" href="__ROOT__index.html#top">BLD PROJECT<small>OFFICIAL SITE</small></a>
+  <div class="nav-links">
+    <a href="__ROOT__index.html#story">STORY</a><a href="__ROOT__index.html#world">WORLD</a><a href="__ROOT__index.html#area">AREA</a>
+    <a href="__ROOT__index.html#org">ORGS</a><a href="__ROOT__characters.html">CHARACTERS</a><a href="__ROOT__index.html#script">SCRIPT</a><a href="__ROOT__index.html#fan">FAN</a>
+  </div>
+</nav>
+
+<main>
+<section class="char-section"><div class="wrap page-head">
+  <p class="breadcrumb"><a href="index.html">TOP</a> ／ CHARACTERS</p>
+  <div class="sec-head"><p class="sec-en">CHARACTERS</p><h2>キャラクター</h2>
+  <p class="lead">水銀の双王と6チーム、全__TOTAL_CHARS__名。チームタブで絞り込むか、名前・あだ名・二つ名で検索して、推しを見つけてください。カードを選ぶと、そのキャラクターの専用ページへ移動します。</p><div class="rule"></div></div>
+  <div class="controls">
+    <div class="filters" role="tablist" aria-label="チームタブ"><!-- FILTERS --></div>
+    <div class="toolbar">
+      <label for="q">SEARCH</label>
+      <input id="q" type="search" placeholder="名前・あだ名・二つ名・職業で検索" autocomplete="off">
+      <label for="sort">SORT</label>
+      <select id="sort" aria-label="並び替え">
+        <option value="default">チーム順</option>
+        <option value="age-asc">年齢が若い順</option>
+        <option value="age-desc">年齢が高い順</option>
+        <option value="height-desc">身長が高い順</option>
+        <option value="height-asc">身長が低い順</option>
+        <option value="name">名前順</option>
+      </select>
+      <span class="view-toggle" role="group" aria-label="表示切替">
+        <button type="button" data-view="grid" class="active" aria-pressed="true">カード</button>
+        <button type="button" data-view="list" aria-pressed="false">リスト</button>
+      </span>
+      <span id="count" aria-live="polite"></span>
+    </div>
+  </div>
+<!-- TEAM_BLOCKS -->
+  <p class="empty" id="empty">該当するキャラクターがいません。検索条件を変えてみてください。</p>
+</div></section>
+</main>
+
+<footer>
+  <p class="f-brand">BLD PROJECT</p>
+  <p>BLD: The Battle by Legendary Divers — 公式サイト</p>
+</footer>
+
+<script src="assets/characters.js"></script>
+</body>
+</html>
