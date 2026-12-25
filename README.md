@@ -16,34 +16,38 @@
 
 ## キャラクター設定の書き換え方
 
-キャラクターとチームの設定は **`data/characters.toml`** に分離してあります。
-`index.html` を直接編集する必要はありません。
+チームとキャラクターの設定は **`data/` ディレクトリ** に分離してあります。
+`index.html` を直接編集する必要はありません。一覧は `data/README.md` を参照してください。
+
+- チームの名前・色・紹介文：`data/teams.toml`
+- キャラクター1人分の設定：`data/characters/NN-名前.toml`（26ファイル）
+- 新規キャラクターの雛形：`data/characters/_template.toml`
 
 ### GitHub上で編集する場合
 
-GitHubで `data/characters.toml` を編集してコミットしたあと、ローカルで
+GitHubで対象のファイルを編集してコミットしたあと、ローカルで
 `python3 build.py` を実行して `index.html` もコミットしてください。
-Museに「TOMLを更新したので再生成して」と頼んでもらっても大丈夫です。
+Museに「キャラ設定を更新したので再生成して」と頼んでもらっても大丈夫です。
 
 ### ローカルで編集する場合
 
 ```sh
-# data/characters.toml を編集したあと
+# data/characters/ の対象ファイルを編集したあと
 python3 build.py
 ```
 
-`index.html` が再生成されるので、`data/characters.toml` と `index.html` の
+`index.html` が再生成されるので、編集した設定ファイルと `index.html` の
 両方をコミットしてください。Python 3.11 以降が必要です（追加ライブラリは不要）。
 
 検証だけしたい場合は `python3 build.py --check` を実行してください。
 
 ### TOMLの書き方
 
-- `[[teams]]` がチーム、`[[characters]]` がキャラクターです。
-- キャラクターの `team` には、所属チームの `id` を書きます。
-- `[characters.fields]` の項目は自由に追加できます。追加した項目は
+- キャラクターの `team` には、`data/teams.toml` のチーム `id` を書きます。
+- `[fields]` の項目は自由に追加できます。追加した項目は
   プロフィール欄にそのまま表示されます。
 - 長い文章は `"""` で囲む複数行文字列で書けます。
+- 表示順はファイル名の番号順です。
 
 ## ボイスドラマ台本の追加
 
@@ -68,7 +72,9 @@ python3 build.py
 
 | ファイル | 役割 |
 | --- | --- |
-| `data/characters.toml` | チーム・キャラクター設定（編集するのはここ） |
+| `data/teams.toml` | チーム設定（編集するのはここ） |
+| `data/characters/*.toml` | キャラクター設定・1人1ファイル（編集するのはここ） |
+| `data/README.md` | キャラクター設定の一覧と書き換え方 |
 | `scripts/*.txt` | ボイスドラマ台本（`_template.txt` が雛形） |
 | `content/fan-guidelines.md` | 二次創作ガイドライン本文（編集するのはここ） |
 | `template.html` | サイトの見た目と文章のテンプレート |

@@ -1,0 +1,68 @@
+# BLD Project チーム設定
+#
+# チームの名前・色・紹介文はこのファイルで管理します。
+# キャラクター個人の設定は data/characters/ の各ファイルにあります。
+# 書き換えたら python3 build.py を実行してください。
+
+[[teams]]
+id = "kings"
+name = "水銀の双王"
+en = "THE MERCURY KINGS"
+code = "KINGS"
+label_ja = "水銀の双王"
+color = "#c9ced6"
+image = "鉛の心臓と、水銀の血液。A区の頂点に同時に立つ二人のボス。"
+
+[[teams]]
+id = "lads"
+name = "RED MAD LAAADS//"
+en = "レッド・マッド・ラッズ"
+code = "LADS"
+label_ja = "レッド・マッド・ラッズ"
+color = "#e63b47"
+image = "兄弟思いで、仁義を忘れない義理堅い家族。向こう見ずで無鉄砲なストリートの狂犬たち。"
+
+[[teams]]
+id = "bjb"
+name = "BLUE JUICE = blues"
+en = "ブルー・ジュース・ブルース"
+code = "BJB"
+label_ja = "ブルー・ジュース・ブルース"
+color = "#4a90d9"
+image = "バーにたまたま集まった、異なる目的のためにマイペースに行動するメンバー。物憂げでダウナーな、アンニュイでアングラな個性派。"
+
+[[teams]]
+id = "oreco"
+name = "#Orange_coMeet_MonSTARs!"
+en = "オレンジ・コメット・モンスターズ"
+code = "ORECO"
+label_ja = "オレンジ・コメット・モンスターズ"
+color = "#ff7b1c"
+image = "トレンドに乗ったポップな可愛さの人気者インフルエンサーチーム。勝つだけじゃ満足できない、最先端の若者グループ。"
+
+[[teams]]
+id = "moss"
+name = "Mossy Quad PaWWns."
+en = "モッシー・クアッド・ポーンズ"
+code = "MOSS"
+label_ja = "モッシー・クアッド・ポーンズ"
+color = "#7fa653"
+image = "規律と正義を重んじる硬派なワンチーム。正義の実現のためには手段を選ばない、愚直な野心家たち。"
+
+[[teams]]
+id = "aude"
+name = "Au de Nobles"
+en = "オー・デ・ノーブルズ"
+code = "AUDE"
+label_ja = "オー・デ・ノーブルズ"
+color = "#e3b93e"
+image = "誇り高い血統のリーダーと、表社会をのし上がった実力者たちの精鋭。傲慢さと自信を持ち合わせたチーム。"
+
+[[teams]]
+id = "hal"
+name = "”Halo, Ivory World.”"
+en = "ハロー・アイボリーワールド"
+code = "HAL"
+label_ja = "ハロー・アイボリーワールド"
+color = "#e8e2d4"
+image = "神聖でミステリアス、静謐で平和的な雰囲気。しかし、どこか危険な裏が見え隠れする不気味な集団。"
