@@ -248,44 +248,33 @@ def profile_value(key, value):
 def render_masked(text):
     """Discord式スポイラーで描画する（バックボーン・参戦理由共通）。
 
-    ||...|| で囲んだ部分だけを黒塗りにする。囲みが無い場合は、
-    段落の冒頭の文だけを見せて残りを自動で隠す。
+    ||...|| で囲んだ部分だけを黒塗りにする。囲みが無い文章は
+    スポイラーなしでそのまま表示する。
     """
     if not text:
         return ""
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     if not paragraphs:
         paragraphs = [text.strip()]
-    has_markup = "||" in text
     out = []
     for para in paragraphs:
-        if has_markup:
-            parts = re.split(r"\|\|(.+?)\|\|", para, flags=re.S)
-            html = "".join(
-                f'<span class="mask" aria-hidden="true">{esc(part)}</span>'
-                if i % 2 == 1 else esc(part)
-                for i, part in enumerate(parts)
-            )
-            out.append(f"<p>{html}</p>")
-        else:
-            sentences = [
-                c.strip() + "。"
-                for c in re.split(r"。(?=[^」』）])", para)
-                if c.strip()
-            ]
-            if len(sentences) <= 1:
-                out.append(f"<p>{esc(para)}</p>")
-            else:
-                visible = esc(sentences[0])
-                hidden = esc("".join(sentences[1:]))
-                out.append(
-                    f'<p>{visible}<span class="mask" aria-hidden="true">{hidden}</span></p>'
-                )
+        parts = re.split(r"\|\|(.+?)\|\|", para, flags=re.S)
+        html = "".join(
+            f'<span class="mask" aria-hidden="true">{esc(part)}</span>'
+            if i % 2 == 1 else esc(part)
+            for i, part in enumerate(parts)
+        )
+        out.append(f"<p>{html}</p>")
     return "".join(out)
 
 
 def spoiler_box(text):
-    """黒塗りを含む文章を「全て見る」ボタン付きの枠で描画する。"""
+    """黒塗りを含む文章を「全て見る」ボタン付きの枠で描画する。
+
+    黒塗り指定が無ければ、枠もボタンも付けずそのまま表示する。
+    """
+    if "||" not in text:
+        return render_masked(text)
     return (
         '<div class="backbone" data-spoiler>'
         + render_masked(text)
@@ -319,7 +308,9 @@ def render_character_page(index, char, team, teams, chars):
         for key in APPEARANCE_ORDER
         if f.get(key)
     )
-    backbone = spoiler_box(f.get("バックボーン", ""))
+    backbone_text = f.get("バックボーン", "")
+    backbone = spoiler_box(backbone_text)
+    backbone_note = "（ネタバレ注意）" if "||" in backbone_text else ""
 
     teammates = "".join(
         f'<a href="{esc(c["slug"])}.html"'
@@ -368,7 +359,7 @@ def render_character_page(index, char, team, teams, chars):
     <p>{esc(f.get('概要', ''))}</p>
     {appearance_html}
     {reason}
-    <h2>BACKBONE<small>バックボーン（ネタバレ注意）</small></h2>
+    <h2>BACKBONE<small>バックボーン{backbone_note}</small></h2>
     {backbone}
     <dialog class="warn-dialog" data-warn aria-labelledby="warn-title">
       <p class="warn-mark" aria-hidden="true">⚠</p>
