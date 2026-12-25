@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#101014"/>
+  <path d="M64 14 C64 14 34 52 34 76 a30 30 0 0 0 60 0 C94 52 64 14 64 14 Z"
+        fill="#c9ced6"/>
+  <path d="M64 34 C64 34 46 58 46 74 a18 18 0 0 0 36 0 C82 58 64 34 64 34 Z"
+        fill="#101014" opacity="0.18"/>
+  <circle cx="54" cy="82" r="7" fill="#ffffff" opacity="0.85"/>
+  <text x="64" y="120" text-anchor="middle" font-family="serif" font-size="17"
+        font-weight="bold" fill="#d4af37" letter-spacing="3">BLD</text>
+</svg>

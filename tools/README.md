@@ -14,6 +14,15 @@ python3 tools/script_editor.py            # 新規（テンプレートから）
 python3 tools/script_editor.py scripts/01-episode-01.txt
 ```
 
+rofiなどのランチャーから起動したい場合は、デスクトップファイルを作成します
+（cloneした場所に合わせてパスが自動で入ります）。
+
+```bash
+sh tools/install-desktop.sh
+```
+
+`rofi -show drun` で「BLD」と検索すると出てきます。
+
 ## できること
 
 - 左欄でメタ情報（タイトル・話数・あらすじ・状態・ストーリー・
