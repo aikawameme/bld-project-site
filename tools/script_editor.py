@@ -43,9 +43,19 @@ def repo_root():
     return here.parent.parent
 
 
-def character_names(root):
-    """data/characters/*.toml から話者候補（あだ名優先）を読む。"""
-    names = []
+def character_list(root):
+    """[(チームコード, チームカラー, 話者名)] をチーム順に返す。"""
+    teams = {}
+    order = []
+    teams_path = root / "data" / "teams.toml"
+    if teams_path.is_file():
+        try:
+            for team in tomllib.loads(teams_path.read_text(encoding="utf-8")).get("teams", []):
+                teams[team["id"]] = (team.get("code", ""), team.get("color", "#c9ced6"))
+                order.append(team["id"])
+        except (OSError, tomllib.TOMLDecodeError, KeyError):
+            pass
+    chars = []
     chars_dir = root / "data" / "characters"
     if chars_dir.is_dir():
         for path in sorted(chars_dir.glob("[0-9]*.toml")):
@@ -57,8 +67,46 @@ def character_names(root):
             nick = str(fields.get("あだ名", "")).strip()
             m = re.search(r"[（(]([^）)]+)[）)]", nick)
             nick = m.group(1).strip() if m else re.split(r"[（(]", nick)[0].strip()
-            names.append(nick or data.get("name_ja", path.stem))
-    return names
+            code, color = teams.get(data.get("team", ""), ("", "#c9ced6"))
+            chars.append((data.get("team", ""), code, color,
+                          nick or data.get("name_ja", path.stem)))
+    chars.sort(key=lambda c: order.index(c[0]) if c[0] in order else len(order))
+    return [(code, color, name) for _, code, color, name in chars]
+
+
+def character_names(root):
+    return [name for _, _, name in character_list(root)]
+
+
+def tag_list_path(root):
+    return root / "tools" / "tag-list.txt"
+
+
+def load_tag_list(root):
+    """タグ候補一覧。tools/tag-list.txt（1行1タグ）で管理する。"""
+    path = tag_list_path(root)
+    if path.is_file():
+        tags = [x.strip() for x in path.read_text(encoding="utf-8").splitlines()
+                if x.strip() and not x.strip().startswith("#")]
+        if tags:
+            return tags
+    return list(COMMON_TAGS)
+
+
+def save_tag_list(root, tags):
+    tag_list_path(root).write_text(
+        "# 台本エディタのタグ候補（1行1タグ）。エディタからも追加・削除できます。\n"
+        + "\n".join(tags) + "\n", encoding="utf-8")
+
+
+def episode_number(value):
+    """'EPISODE 01' や '第1話' から数字だけ取り出す。無ければ0。"""
+    m = re.search(r"\d+", value or "")
+    return int(m.group()) if m else 0
+
+
+def episode_text(number):
+    return f"EPISODE {number:02d}" if number else ""
 
 
 def parse_script(text):
@@ -163,14 +211,15 @@ def main():
         from PySide6.QtWidgets import (
             QApplication, QComboBox, QFileDialog, QGridLayout, QHBoxLayout,
             QLabel, QLineEdit, QListWidget, QMainWindow, QMessageBox,
-            QPlainTextEdit, QPushButton, QSplitter, QVBoxLayout, QWidget,
+            QInputDialog, QPlainTextEdit, QPushButton, QSpinBox, QSplitter,
+            QVBoxLayout, QWidget,
         )
     except ImportError:
         print("PySide6 が必要です。Arch Linux: sudo pacman -S pyside6", file=sys.stderr)
         return 1
 
     root_dir = repo_root()
-    speakers = character_names(root_dir)
+    characters = character_list(root_dir)
 
     class Highlighter(QSyntaxHighlighter):
         def highlightBlock(self, text):
@@ -224,7 +273,11 @@ def main():
             ev.setContentsMargins(0, 0, 0, 0)
             for key in META_KEYS:
                 label = QLabel(META_LABELS[key])
-                if key == "story":
+                if key == "episode":
+                    w = QSpinBox(); w.setRange(0, 999)
+                    w.setSpecialValueText("（なし）")
+                    w.valueChanged.connect(self.on_changed)
+                elif key == "story":
                     w = QComboBox(); w.setEditable(True); w.addItems(STORIES)
                     w.currentTextChanged.connect(self.on_story_changed)
                 elif key == "status":
@@ -234,7 +287,7 @@ def main():
                     w = QLineEdit()
                 if hasattr(w, "textChanged"):
                     w.textChanged.connect(self.on_changed)
-                else:
+                elif isinstance(w, QComboBox):
                     w.currentTextChanged.connect(self.on_changed)
                 self.meta_widgets[key] = w
                 if key == "episode":
@@ -248,26 +301,50 @@ def main():
                 b.clicked.connect(lambda _=False, g=g: self.append_meta("groups", g))
                 grid.addWidget(b, i // 4, i % 4)
             lv.addLayout(grid)
-            lv.addWidget(QLabel("タグを追加"))
-            grid = QGridLayout()
-            for i, t in enumerate(COMMON_TAGS):
-                b = QPushButton(t)
-                b.clicked.connect(lambda _=False, t=t: self.append_meta("tags", t))
-                grid.addWidget(b, i // 3, i % 3)
-            lv.addLayout(grid)
+            lv.addWidget(QLabel("タグを追加（右クリックで候補から削除）"))
+            self.tag_grid = QGridLayout()
+            lv.addLayout(self.tag_grid)
+            add_tag = QPushButton("＋ タグ候補を追加")
+            add_tag.clicked.connect(self.add_tag_candidate)
+            lv.addWidget(add_tag)
+            self.tags = load_tag_list(root_dir)
+            self.rebuild_tag_buttons()
             lv.addStretch(1)
             splitter.addWidget(left)
 
             # 中央: 本文
             center = QWidget(); cv = QVBoxLayout(center)
+            # 話者一覧: チームごとに色分けしたボタン。押すとセリフを挿入
+            self.speaker_name = characters[0][2] if characters else ""
+            char_grid = QGridLayout()
+            char_grid.setSpacing(4)
+            row = 0
+            current_code = None
+            col = 0
+            for code, color, name in characters:
+                if code != current_code:
+                    if current_code is not None:
+                        row += 1
+                    current_code = code
+                    col = 0
+                    team_label = QLabel(code)
+                    team_label.setStyleSheet(f"color:{color};font-weight:bold")
+                    char_grid.addWidget(team_label, row, col)
+                    col += 1
+                b = QPushButton(name)
+                b.setStyleSheet(f"border-left:4px solid {color};padding:4px 8px")
+                b.clicked.connect(lambda _=False, n=name: self.insert_dialogue(n))
+                char_grid.addWidget(b, row, col)
+                col += 1
+            cv.addLayout(char_grid)
             insert_bar = QHBoxLayout()
-            insert_bar.addWidget(QLabel("話者:"))
-            self.speaker = QComboBox(); self.speaker.setEditable(True)
-            self.speaker.addItems(speakers)
+            self.speaker = QLineEdit()
+            self.speaker.setPlaceholderText("モブ・ゲスト名")
             insert_bar.addWidget(self.speaker)
             for label, fn in [
-                ("セリフ", lambda: self.insert(f"\n{self.speaker.currentText()}「」", 1)),
-                ("演技指示付き", lambda: self.insert(f"\n{self.speaker.currentText()}（）「」", 3)),
+                ("セリフ", lambda: self.insert_dialogue(self.speaker.text().strip())),
+                ("演技指示付き", lambda: self.insert(
+                    f"\n{self.speaker_name}（）「」", 3)),
                 ("ナレーション", lambda: self.insert("\nナレーション: ")),
                 ("ト書き", lambda: self.insert("\n[]", 1)),
                 ("シーン見出し", lambda: self.insert("\n# シーン「」", 1)),
@@ -300,12 +377,16 @@ def main():
         # --- 状態 ---
         def meta_value(self, key):
             w = self.meta_widgets[key]
+            if key == "episode":
+                return episode_text(w.value())
             return w.currentText() if isinstance(w, QComboBox) else w.text()
 
         def set_meta(self, key, value):
             w = self.meta_widgets[key]
             w.blockSignals(True)
-            if isinstance(w, QComboBox):
+            if key == "episode":
+                w.setValue(episode_number(value))
+            elif isinstance(w, QComboBox):
                 w.setCurrentText(value)
             else:
                 w.setText(value)
@@ -334,6 +415,41 @@ def main():
                 cur.append(value)
             self.set_meta(key, ", ".join(cur))
             self.on_changed()
+
+        def insert_dialogue(self, name):
+            if not name:
+                return
+            self.speaker_name = name
+            self.insert(f"\n{name}「」", 1)
+
+        def rebuild_tag_buttons(self):
+            while self.tag_grid.count():
+                item = self.tag_grid.takeAt(0)
+                if item.widget():
+                    item.widget().deleteLater()
+            for i, t in enumerate(self.tags):
+                b = QPushButton(t)
+                b.setToolTip("クリックで台本に追加 / 右クリックで候補から削除")
+                b.clicked.connect(lambda _=False, t=t: self.append_meta("tags", t))
+                b.setContextMenuPolicy(Qt.CustomContextMenu)
+                b.customContextMenuRequested.connect(
+                    lambda _pos, t=t: self.remove_tag_candidate(t))
+                self.tag_grid.addWidget(b, i // 3, i % 3)
+
+        def add_tag_candidate(self):
+            text, ok = QInputDialog.getText(self, "タグ候補を追加", "タグ名")
+            text = text.strip()
+            if ok and text and text not in self.tags:
+                self.tags.append(text)
+                save_tag_list(root_dir, self.tags)
+                self.rebuild_tag_buttons()
+
+        def remove_tag_candidate(self, tag):
+            if QMessageBox.question(
+                    self, "確認", f"タグ候補「{tag}」を削除しますか？") == QMessageBox.Yes:
+                self.tags = [t for t in self.tags if t != tag]
+                save_tag_list(root_dir, self.tags)
+                self.rebuild_tag_buttons()
 
         def insert(self, text, cursor_back=0):
             cursor = self.body.textCursor()
@@ -372,8 +488,10 @@ def main():
         def new_file(self):
             if not self.confirm_discard():
                 return
-            template = root_dir / "scripts" / "_template.txt"
-            self.load_text(template.read_text(encoding="utf-8") if template.is_file() else "", None)
+            self.load_text(
+                "title: \nepisode: EPISODE 01\nsummary: \nstatus: 下書き\n"
+                "story: メインストーリー\ngroups: \ntags: \n---\n\n# シーン1「」\n\n[]\n",
+                None)
 
         def open_file(self):
             if not self.confirm_discard():
