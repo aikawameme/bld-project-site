@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="BLD Project / BLD: The Battle by Legendary Divers 公式サイト。世界観・地域・マフィア・歴史・全26キャラクター完全版。">
+<link rel="icon" href="data:,">
+<title>BLD Project 公式サイト | The Battle by Legendary Divers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--bg2:#0d0f13;--panel:#12151c;--panel2:#171b24;--ink:#ece9e2;--muted:#a7adb8;--line:#2a2f3a;--silver:#c9ced6;--gold:#e3b93e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:#e3b93e;color:#111}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:10px clamp(14px,4vw,44px);background:rgba(7,8,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:Cinzel,serif;font-weight:900;letter-spacing:.14em;text-decoration:none;white-space:nowrap}.brand small{display:block;font-family:"Zen Kaku Gothic New";font-size:9px;letter-spacing:.3em;color:var(--muted);font-weight:700}
+.nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;padding:10px 9px;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+section{scroll-margin-top:76px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(18px,4vw,44px)}
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:120px clamp(18px,5vw,64px) 70px;background:radial-gradient(900px 520px at 82% 8%,#232936 0%,transparent 60%),radial-gradient(700px 500px at 8% 92%,#1a1e28 0%,transparent 55%),linear-gradient(180deg,#0a0c10,#07080a)}
+.drop{position:absolute;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(145deg,#f4f6f9,#9aa3b2 45%,#565e6d 75%,#d7dce4);opacity:.5;filter:blur(.4px)}
+.d1{width:150px;height:190px;right:9%;top:16%;transform:rotate(18deg)}
+.d2{width:64px;height:84px;right:24%;top:58%;opacity:.35}
+.d3{width:38px;height:50px;left:6%;top:22%;opacity:.3}
+.d4{width:90px;height:116px;left:44%;bottom:-40px;opacity:.22}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;width:100%}
+.hero-kicker{letter-spacing:.42em;font-size:12px;color:var(--gold);font-weight:700;margin:0 0 14px}
+h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(58px,13vw,148px);line-height:.95;margin:0;letter-spacing:.02em;background:linear-gradient(175deg,#fff 8%,#c9ced6 38%,#6d7584 55%,#e8ecf2 72%,#8a93a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-family:Cinzel,serif;letter-spacing:.34em;font-size:clamp(12px,2.4vw,19px);color:var(--silver);margin:16px 0 6px}
+.hero-jp{font-family:"Shippori Mincho",serif;font-size:clamp(20px,4vw,34px);font-weight:700;margin:10px 0 18px}
+.hero-lead{max-width:720px;color:#cfd4dd;font-size:clamp(15px,2vw,17px)}
+.hero-lead b{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:900;letter-spacing:.08em;border:1px solid var(--silver)}
+.btn.primary{background:linear-gradient(160deg,#f2f4f8,#aab2c0);color:#0b0d11;border-color:transparent}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.03)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:52px;max-width:860px}
+.hero-stats div{background:rgba(10,12,16,.85);padding:18px 14px;text-align:center}
+.hero-stats b{font-family:Cinzel,serif;font-size:clamp(26px,5vw,42px);display:block;line-height:1}
+.hero-stats span{font-size:11px;letter-spacing:.22em;color:var(--muted)}
+/* headings */
+.sec-head{margin-bottom:42px}
+.sec-en{font-family:Cinzel,serif;letter-spacing:.4em;color:var(--gold);font-size:13px;margin:0 0 8px}
+.sec-head h2{font-family:"Shippori Mincho",serif;font-size:clamp(30px,5.4vw,50px);margin:0;line-height:1.25}
+.sec-head p.lead{color:var(--muted);max-width:760px;margin:14px 0 0}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:22px}
+/* story */
+.story-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.story-main{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,4vw,40px)}
+.story-main p{margin:0 0 18px;color:#d8dce3}.story-main p:last-child{margin:0}
+.story-main .big{font-family:"Shippori Mincho",serif;font-size:clamp(19px,3vw,25px);color:#fff;line-height:1.7}
+.keys{display:grid;gap:14px}
+.key-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.key-card h3{margin:0 0 6px;font-family:Cinzel,serif;letter-spacing:.1em;font-size:18px}
+.key-card h3 small{display:block;font-family:"Zen Kaku Gothic New";color:var(--gold);font-size:12px;letter-spacing:.24em;margin-top:4px}
+.key-card p{margin:0;color:var(--muted);font-size:14.5px}
+/* history */
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--line))}
+.timeline li{display:flex;gap:22px;padding:16px 0;position:relative}
+.hist-no{font-family:Cinzel,serif;font-weight:700;width:55px;height:55px;flex:0 0 55px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--gold);z-index:1}
+.timeline h3{margin:4px 0 4px;font-family:"Shippori Mincho",serif;font-size:20px}
+.timeline p{margin:0;color:var(--muted);max-width:820px}
+/* area */
+.area-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.area-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.area-head{display:flex;gap:16px;align-items:flex-start}
+.area-code{font-family:Cinzel,serif;font-weight:900;font-size:20px;border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:8px 10px;min-width:64px;text-align:center}
+.area-head h3{margin:0;font-family:"Shippori Mincho",serif;font-size:21px;line-height:1.4}
+.area-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.area-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 8px}
+.area-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.area-stats dt{font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.area-stats dd{margin:2px 0 0;font-weight:900}
+.law-bar{height:6px;background:#222733;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.law-bar span{display:block;height:100%;background:linear-gradient(90deg,#8a93a3,#f0f3f8)}
+.power-label{font-size:11px;letter-spacing:.3em;color:var(--muted);margin:0 0 8px}
+.power-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.power-bar span{display:block;height:100%}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.legend b{color:var(--ink);margin-left:5px}
+/* org */
+.org-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.org-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden}
+.org-card:first-child{grid-column:1/-1;background:linear-gradient(150deg,#1b202b,#10131a)}
+.org-no{position:absolute;right:16px;top:8px;font-family:Cinzel,serif;font-size:52px;font-weight:900;color:rgba(255,255,255,.06);margin:0}
+.org-card h3{margin:0;font-family:Cinzel,"Shippori Mincho",serif;font-size:24px;letter-spacing:.04em}
+.org-read{color:var(--gold);font-size:13px;letter-spacing:.2em;margin:4px 0 0}
+.org-card p:last-child{color:#c6ccd6;margin:12px 0 0;font-size:15px}
+/* characters */
+.controls{position:sticky;top:62px;z-index:20;background:rgba(7,8,10,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:34px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;font-family:Cinzel,serif;font-weight:700;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px}
+.filter:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc,#c9ced6)}
+.filter span{font-family:"Zen Kaku Gothic New";font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.filter.active{background:#ece9e2;color:#111;border-color:#ece9e2}.filter.active span{color:#444}
+.search-row{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.search-row label{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.search-row input{flex:1;min-width:200px;min-height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:10px 18px;font:inherit}
+#count{color:var(--muted);font-size:13px}
+.team-block{margin-bottom:52px}
+.team-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:2px solid var(--tc);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.team-code{font-family:Cinzel,serif;letter-spacing:.4em;color:var(--tc);margin:0;font-weight:700}
+.team-head h3{font-family:Cinzel,"Shippori Mincho",serif;font-size:clamp(24px,4.4vw,40px);margin:2px 0;line-height:1.2;word-break:break-word}
+.team-en{color:var(--muted);margin:0;font-size:13px;letter-spacing:.14em}
+.team-image{max-width:420px;color:#c6ccd6;margin:0;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{text-align:left;background:linear-gradient(170deg,var(--panel2),var(--panel) 55%);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:var(--radius);color:var(--ink);padding:20px;display:flex;flex-direction:column;gap:3px;min-height:300px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--tc)}
+.card-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.22em;color:var(--muted)}
+.card-code{color:var(--tc);font-family:Cinzel,serif;font-weight:700}
+.monogram{font-family:Cinzel,serif;font-weight:900;font-size:64px;line-height:1.05;margin:14px 0 6px;background:linear-gradient(170deg,#fff,var(--tc) 70%,#555d6c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-title{color:var(--tc);font-weight:900;letter-spacing:.3em;font-size:13px}
+.card-name{font-family:Cinzel,serif;font-weight:700;font-size:19px;line-height:1.3}
+.card-jp{font-family:"Shippori Mincho",serif;font-size:16px}
+.card-jp small{color:var(--muted);margin-left:8px;font-family:"Zen Kaku Gothic New";font-size:12px}
+.card-meta{color:var(--muted);font-size:13px}
+.card-motto{color:#d8dce3;font-size:13px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-more{margin-top:auto;padding-top:14px;font-family:Cinzel,serif;font-size:12px;letter-spacing:.26em;color:var(--muted)}
+.card:hover .card-more{color:#fff}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+/* fan */
+.fan{background:linear-gradient(160deg,#171b24,#0c0e12);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,54px);text-align:center}
+.fan h2{font-family:"Shippori Mincho",serif;font-size:clamp(26px,4.6vw,42px);margin:0 0 16px}
+.fan p{max-width:720px;margin:0 auto;color:#cfd4dd}
+.fan .crown{font-size:34px;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:38px 20px calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;color:var(--muted);font-size:13px}
+footer .f-brand{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--silver);font-weight:700}
+/* modal */
+dialog{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:22px;padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.modal-head{position:sticky;top:0;background:rgba(13,15,19,.95);backdrop-filter:blur(10px);padding:22px clamp(20px,4vw,36px);border-bottom:3px solid var(--tc);display:flex;gap:18px;align-items:flex-start;z-index:2}
+.modal-head .monogram{font-size:56px;margin:0}
+.modal-head h3{font-family:Cinzel,serif;font-size:clamp(24px,5vw,38px);margin:0;line-height:1.2}
+.modal-head .jp{font-family:"Shippori Mincho",serif;font-size:18px;margin:2px 0}
+.modal-head .sub{color:var(--muted);font-size:13px;margin:0}
+.close{margin-left:auto;flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:20px}
+.modal-body{padding:24px clamp(20px,4vw,36px) 36px}
+.motto{font-family:"Shippori Mincho",serif;font-size:clamp(18px,3.4vw,24px);text-align:center;margin:4px 0 24px;color:#fff}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+.profile-grid div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.profile-grid dt{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.profile-grid dd{margin:3px 0 0;font-weight:700;font-size:14.5px}
+.modal-body h4{font-family:Cinzel,serif;letter-spacing:.3em;font-size:13px;color:var(--gold);margin:26px 0 10px}
+.modal-body h4 small{font-family:"Zen Kaku Gothic New";color:var(--muted);letter-spacing:.14em;margin-left:10px}
+.modal-body p{color:#d3d8e0;margin:0 0 12px}
+.appearance{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.appearance li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#d3d8e0;font-size:14.5px}
+.appearance b{color:#fff;margin-right:10px;white-space:nowrap}
+details.spoiler{border:1px dashed #6b5a2a;background:#14110a;border-radius:16px;margin-top:30px;overflow:hidden}
+details.spoiler summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:900;letter-spacing:.1em;min-height:56px;display:flex;align-items:center;gap:12px}
+details.spoiler summary::-webkit-details-marker{display:none}
+details.spoiler summary .tag{white-space:nowrap;background:var(--gold);color:#111;font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:.16em}
+details.spoiler summary .hint{margin-left:auto;color:var(--muted);font-weight:500;font-size:12.5px}
+details.spoiler[open ] summary .hint-open{display:none}
+details.spoiler:not([open]) .hint-close{display:none}
+.spoiler-body{padding:0 20px 20px}
+.spoiler-body p{color:#e2dcc9}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.story-grid,.area-grid,.org-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+ nav{gap:8px;padding:8px 12px}.brand{font-size:15px}.brand small{display:none}
+ .nav-links{flex-wrap:nowrap}.nav-links a{font-size:10px;padding:9px 4px;letter-spacing:.04em}.brand{font-size:13px;letter-spacing:.08em}.hero-jp{font-size:19px}.d1{opacity:.28}.d3{display:none}
+ .hero{padding-top:104px}.d1{width:84px;height:108px;right:4%}
+ .hero-stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px;min-height:258px}.monogram{font-size:44px}.card-name{font-size:16px}.card-motto{font-size:12px}
+ .controls{top:54px}.filter span{display:none}.filter{padding:8px 13px}
+ .timeline:before{left:21px}.hist-no{width:43px;height:43px;flex-basis:43px;font-size:13px}.timeline li{gap:14px}
+ .area-stats{grid-template-columns:1fr 1fr 1fr}.area-stats dd{font-size:13.5px}
+ .profile-grid{grid-template-columns:1fr 1fr}
+ .modal-head .monogram{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="メインナビゲーション">
+  <a class="brand" href="#top">BLD PROJECT<small>OFFICIAL SITE</small></a>
+  <div class="nav-links">
+    <a href="#story">STORY</a><a href="#world">WORLD</a><a href="#area">AREA</a>
+    <a href="#org">ORGS</a><a href="#teams">TEAMS</a><a href="#fan">FAN</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="drop d1" aria-hidden="true"></span><span class="drop d2" aria-hidden="true"></span>
+  <span class="drop d3" aria-hidden="true"></span><span class="drop d4" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <p class="hero-kicker">BLD PROJECT — OFFICIAL SITE</p>
+    <h1>BLD</h1>
+    <p class="hero-sub">THE BATTLE BY LEGENDARY DIVERS</p>
+    <p class="hero-jp">水銀の王冠を懸けた、長い一晩の争い。</p>
+    <p class="hero-lead">6組の4人チームが戦い、勝者には裏社会における絶大な権力の象徴<b>【水銀の王冠】</b>の称号と大金が与えられる。戦場は、没入感と精神干渉の危険性から発売前に葬られた禁止VR機器<b>DeepDive</b>の機構を再現し、さらに改造を加えた<b>DopeDive</b>の世界。何度死んでも生き返る世界で、圧縮された長い一晩の争いが繰り広げられる。</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#teams">キャラクターを見る</a>
+      <a class="btn ghost" href="#story">物語を読む</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>6</b><span>TEAMS</span></div>
+      <div><b>24</b><span>DIVERS</span></div>
+      <div><b>2</b><span>MERCURY KINGS</span></div>
+      <div><b>1</b><span>LONG NIGHT</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="story"><div class="wrap">
+  <div class="sec-head"><p class="sec-en">STORY</p><h2>物語</h2><div class="rule"></div></div>
+  <div class="story-grid">
+    <div class="story-main">
+      <p class="big">舞台は、別世界の2026年の日本。</p>
+      <p>貧富の差は極端に乖離し、格差社会の中で、この国は実質的にマフィアが統治するほどに裏社会と緊密な世の中にあった。</p>
+      <p>首都・A区のトップに立つ組織、<b>L'IDRA BICEFALA（リドラ・ビチェファラ）</b>。彼らは国一番の情報屋でありながら、暴力も知略もトップクラス。そのトップに同時に立つのが、<b>水銀の双王</b>と呼ばれるザックとユーリ。</p>
+      <p>その二人が、後継者を探すために開催したのが——<b>BLD</b>である。</p>
+    </div>
+    <div class="keys">
+      <div class="key-card"><h3>DopeDive<small>ドープダイブ</small></h3><p>あまりの没入感と精神干渉の危険性から発売前に葬られた禁止VR機器DeepDive。その機構を再現し、さらに改造を加えた機器が戦いの舞台となる。</p></div>
+      <div class="key-card"><h3>Mercury Crown<small>水銀の王冠</small></h3><p>勝ったチームに与えられる、裏社会における絶大な権力の象徴たる称号と大金。24人のダイバーが、それぞれの理由で王冠を狙う。</p></div>
+      <div class="key-card"><h3>A District<small>A区</small></h3><p>首都A区は7つの地区に分かれ、勢力図は地区ごとに大きく異なる。法治の届く場所も、届かない場所も、すべてがこの街の顔である。</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="world" class="alt"><div class="wrap">
+  <div class="sec-head"><p class="sec-en">WORLD / HISTORY</p><h2>世界と歴史</h2>
+  <p class="lead">マフィアが自治を担う日本は、いかにして生まれたのか。敗戦から現在まで、この国の歩みを辿る。</p><div class="rule"></div></div>
+  <ol class="timeline"><li><span class="hist-no">01</span><div><h3>敗戦</h3><p>第二次世界大戦時、困窮した日本は過度なファシズムに走り、士気を失って敗戦する。</p></div></li><li><span class="hist-no">02</span><div><h3>GHQの改革</h3><p>GHQは軍隊の廃止、政治の民主化、人権保護、政治的男女平等、自由な選択の尊重、教育環境の良好化に加え、戸籍のアルファベット化、廃県置区などの民主的改革を進め、抑圧された国民に絶大な支持を受ける。</p></div></li><li><span class="hist-no">03</span><div><h3>英語名の流行</h3><p>その流れを受けて英語名が流行し、現在まで英語名が主流となる。</p></div></li><li><span class="hist-no">04</span><div><h3>独立と反発</h3><p>GHQが去り独立すると、与党はアメリカへの報復を掲げ右翼政治を推し進めようとするが、国民の反発を受ける。</p></div></li><li><span class="hist-no">05</span><div><h3>リベラル運動と特需</h3><p>政府に反発した国民のリベラル運動は激化。軍隊を失い暴動を鎮圧できない政府は財閥などの有力者に頼り、これが特需を生んで、数十年開く一方の貧富の差を生む。</p></div></li><li><span class="hist-no">06</span><div><h3>マフィアの乱立</h3><p>治安が悪化し新興マフィアが乱立、抗争も勃発する事態となる。</p></div></li><li><span class="hist-no">07</span><div><h3>ヒュドラの時代</h3><p>乱立するマフィアを取りまとめる形で自治のために立ち上がったのが、後のリドラの母体・ヒュドラファミリー。抗争はほとんどなくなり、マフィアが本格的に自治機能を持った期間は「ヒュドラの時代」と呼ばれ、ヒュドラファミリーが伝説となる所以でもある。</p></div></li><li><span class="hist-no">08</span><div><h3>拮抗による安定</h3><p>暴動は収まるも政府の信用は地の底に落ち、マフィア主導の自治体制が続く。法の目は届かず無法地帯ではあるものの、小さな抗争や冷戦を繰り返しながら、拮抗による安定を得る。</p></div></li><li><span class="hist-no">09</span><div><h3>黙認する政治</h3><p>後の政治家は根深い問題に触れず、マフィアの勢力拮抗による安定した状況を黙認する形を貫く。</p></div></li><li><span class="hist-no">10</span><div><h3>文化と技術の輸入</h3><p>国民は反骨精神から海外の文化や技術を柔軟に輸入し、文明は革新していく。</p></div></li><li><span class="hist-no">11</span><div><h3>現在</h3><p>行政のシステムも多少は回復したものの国民の信用は浅く、根幹のマフィア体制は据え置きのままである。</p></div></li></ol>
+</div></section>
+
+<section id="area"><div class="wrap">
+  <div class="sec-head"><p class="sec-en">AREA</p><h2>A区・7地区</h2>
+  <p class="lead">港の歓楽街から政府のお膝下まで。治安・地価・法治有効度、そして各地区を分け合う勢力図。</p><div class="rule"></div></div>
+  <div class="area-grid">
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">SYB</span><div><h3>スティール・ヤード・ベイ</h3><p>港に隣接する地帯。新興ギャングの勢力が比較的強い。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>やや良い</dd></div><div><dt>地価</dt><dd>かなり安い</dd></div>
+        <div><dt>法治有効度</dt><dd>15%</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:15%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="スティール・ヤード・ベイの勢力割合"><span style="width:32%;background:#c9ced6" title="リドラ 32%"></span><span style="width:21%;background:#8a93a3" title="B-P連合 21%"></span><span style="width:17%;background:#e3b93e" title="ロブレスファミリー 17%"></span><span style="width:12%;background:#7fa653" title="ヘミング組 12%"></span><span style="width:8%;background:#4a90d9" title="ホークスギャング 8%"></span><span style="width:10%;background:#b07cc6" title="新興勢力 10%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>リドラ<b>32%</b></li><li><i style="background:#8a93a3"></i>B-P連合<b>21%</b></li><li><i style="background:#e3b93e"></i>ロブレスファミリー<b>17%</b></li><li><i style="background:#7fa653"></i>ヘミング組<b>12%</b></li><li><i style="background:#4a90d9"></i>ホークスギャング<b>8%</b></li><li><i style="background:#b07cc6"></i>新興勢力<b>10%</b></li></ul>
+    </article>
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">HRJ</span><div><h3>ホーン・リッジ・ジャンクション</h3><p>レッドライトとも言われる歓楽街。海外勢力が強く、政府の目が届かない。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>非常に悪い</dd></div><div><dt>地価</dt><dd>地域内で差が大きい</dd></div>
+        <div><dt>法治有効度</dt><dd>1%未満</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:1%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="ホーン・リッジ・ジャンクションの勢力割合"><span style="width:42%;background:#c9ced6" title="リドラ 42%"></span><span style="width:21%;background:#8a93a3" title="ヘミング組 21%"></span><span style="width:12%;background:#e3b93e" title="B-P連合 12%"></span><span style="width:10%;background:#7fa653" title="海外勢力 10%"></span><span style="width:8%;background:#4a90d9" title="その他 8%"></span><span style="width:7%;background:#b07cc6" title="ヤン商会 7%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>リドラ<b>42%</b></li><li><i style="background:#8a93a3"></i>ヘミング組<b>21%</b></li><li><i style="background:#e3b93e"></i>B-P連合<b>12%</b></li><li><i style="background:#7fa653"></i>海外勢力<b>10%</b></li><li><i style="background:#4a90d9"></i>その他<b>8%</b></li><li><i style="background:#b07cc6"></i>ヤン商会<b>7%</b></li></ul>
+    </article>
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">MV</span><div><h3>モルタル・バレー</h3><p>治安良好な若者の街。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>非常に良い</dd></div><div><dt>地価</dt><dd>高い</dd></div>
+        <div><dt>法治有効度</dt><dd>70%</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:70%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="モルタル・バレーの勢力割合"><span style="width:50%;background:#c9ced6" title="リドラ 50%"></span><span style="width:35%;background:#8a93a3" title="B-P連合 35%"></span><span style="width:7%;background:#e3b93e" title="ヘミング組 7%"></span><span style="width:4%;background:#7fa653" title="ロブレスファミリー 4%"></span><span style="width:4%;background:#4a90d9" title="その他 4%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>リドラ<b>50%</b></li><li><i style="background:#8a93a3"></i>B-P連合<b>35%</b></li><li><i style="background:#e3b93e"></i>ヘミング組<b>7%</b></li><li><i style="background:#7fa653"></i>ロブレスファミリー<b>4%</b></li><li><i style="background:#4a90d9"></i>その他<b>4%</b></li></ul>
+    </article>
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">EBG</span><div><h3>イースト・ベイ・ゲート</h3><p>警察と加藤一家によって治安が保たれる下町。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>良い</dd></div><div><dt>地価</dt><dd>安い</dd></div>
+        <div><dt>法治有効度</dt><dd>55%</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:55%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="イースト・ベイ・ゲートの勢力割合"><span style="width:51%;background:#c9ced6" title="加藤一家 51%"></span><span style="width:28%;background:#8a93a3" title="リドラ 28%"></span><span style="width:19%;background:#e3b93e" title="B-P連合 19%"></span><span style="width:2%;background:#7fa653" title="その他 2%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>加藤一家<b>51%</b></li><li><i style="background:#8a93a3"></i>リドラ<b>28%</b></li><li><i style="background:#e3b93e"></i>B-P連合<b>19%</b></li><li><i style="background:#7fa653"></i>その他<b>2%</b></li></ul>
+    </article>
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">CH</span><div><h3>セントラルハブ</h3><p>自警団と警察の有効度が強いオフィス街。住居はない。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>非常に良い</dd></div><div><dt>地価</dt><dd>非常に高い</dd></div>
+        <div><dt>法治有効度</dt><dd>88%</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:88%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="セントラルハブの勢力割合"><span style="width:60%;background:#c9ced6" title="民間警備会社 60%"></span><span style="width:21%;background:#8a93a3" title="リドラ 21%"></span><span style="width:12%;background:#e3b93e" title="B-P連合 12%"></span><span style="width:7%;background:#7fa653" title="その他 7%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>民間警備会社<b>60%</b></li><li><i style="background:#8a93a3"></i>リドラ<b>21%</b></li><li><i style="background:#e3b93e"></i>B-P連合<b>12%</b></li><li><i style="background:#7fa653"></i>その他<b>7%</b></li></ul>
+    </article>
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">NP</span><div><h3>ニューポート</h3><p>高級住宅とタワマンのベッドタウン。富裕層の意思が効きやすい。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>非常に良い</dd></div><div><dt>地価</dt><dd>非常に高い</dd></div>
+        <div><dt>法治有効度</dt><dd>70%</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:70%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="ニューポートの勢力割合"><span style="width:31%;background:#c9ced6" title="リドラ 31%"></span><span style="width:30%;background:#8a93a3" title="自警団 30%"></span><span style="width:20%;background:#e3b93e" title="民間警備会社 20%"></span><span style="width:18%;background:#7fa653" title="B-P連合 18%"></span><span style="width:1%;background:#4a90d9" title="その他 1%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>リドラ<b>31%</b></li><li><i style="background:#8a93a3"></i>自警団<b>30%</b></li><li><i style="background:#e3b93e"></i>民間警備会社<b>20%</b></li><li><i style="background:#7fa653"></i>B-P連合<b>18%</b></li><li><i style="background:#4a90d9"></i>その他<b>1%</b></li></ul>
+    </article>
+    <article class="area-card">
+      <div class="area-head"><span class="area-code">CG</span><div><h3>キャッスル・グラウンズ</h3><p>政府のお膝下。最も強固なリドラの牙城。</p></div></div>
+      <dl class="area-stats">
+        <div><dt>治安</dt><dd>良い</dd></div><div><dt>地価</dt><dd>やや安い</dd></div>
+        <div><dt>法治有効度</dt><dd>63%</dd></div>
+      </dl>
+      <div class="law-bar" aria-hidden="true"><span style="width:63%"></span></div>
+      <p class="power-label">勢力図</p>
+      <div class="power-bar" role="img" aria-label="キャッスル・グラウンズの勢力割合"><span style="width:71%;background:#c9ced6" title="リドラ 71%"></span><span style="width:19%;background:#8a93a3" title="B-P連合 19%"></span><span style="width:4%;background:#e3b93e" title="ヘミング組 4%"></span><span style="width:4%;background:#7fa653" title="その他 4%"></span><span style="width:2%;background:#4a90d9" title="ロブレスファミリー 2%"></span></div>
+      <ul class="legend"><li><i style="background:#c9ced6"></i>リドラ<b>71%</b></li><li><i style="background:#8a93a3"></i>B-P連合<b>19%</b></li><li><i style="background:#e3b93e"></i>ヘミング組<b>4%</b></li><li><i style="background:#7fa653"></i>その他<b>4%</b></li><li><i style="background:#4a90d9"></i>ロブレスファミリー<b>2%</b></li></ul>
+    </article></div>
+</div></section>
+
+<section id="org" class="alt"><div class="wrap">
+  <div class="sec-head"><p class="sec-en">ORGANIZATIONS</p><h2>マフィア一覧</h2>
+  <p class="lead">新興や小規模を除く、主なネームドマフィア7組織。A区の均衡は、彼らの拮抗の上に成り立っている。</p><div class="rule"></div></div>
+  <div class="org-grid"><article class="org-card"><p class="org-no">01</p><h3>L&#x27;IDRA BICEFALA</h3><p class=org-read>リドラ・ビチェファラ</p><p>A区を始め周辺区にも強い影響力を持つ、国内有数の有力マフィア。知略・大局観・情報戦に長けつつ、暴力も辞さない。ボスは水銀の双王ザックとユーリ。二人は伝説のヒュドラファミリー出身で、18歳でそれぞれ「SirPENT」「ALL-OCHI」のボスとなった後、指針の近さに気づいてリドラを結成。情報力でA区の半分以上を領地とし、衰えたヒュドラの有力メンバーを引き抜く形で覇権を握った。</p></article><article class="org-card"><p class="org-no">02</p><h3>B-P連合</h3><p class=org-read>ビーピー連合</p><p>複数のマフィアや裏社会の有力者を契約で統括するシンジケート組織。裏社会の互助会のような役割で、日本のスタンダードなシステムに成り代わりつつある。設立10年以内の新興組織ながら全国規模はリドラを上回るが、A区周辺はリドラの牙城であり崩しあぐねている。</p></article><article class="org-card"><p class="org-no">03</p><h3>ヘミング組</h3><p>日本のヤクザ気質を色濃く受け継ぐマフィア。リドラを除く単一組織ではA区内で最も強い影響力を持つ。HRJに拠点を置き、義理と人情を重んじる一方、時に非情な手段も問わないため、恐怖の対象であり抑止力になっている。</p></article><article class="org-card"><p class="org-no">04</p><h3>Robles Family</h3><p class=org-read>ロブレスファミリー</p><p>西洋系マフィアの気質を強く継ぐ組織。SYBに拠点を置き、小規模な事案ではリドラやB-P連合よりも実質的な裁量を持つ印象がある。派手な動きは少ないが、B-P連合に加入しないなど尖った一面も。堅実で確固たる運営姿勢。</p></article><article class="org-card"><p class="org-no">05</p><h3>HAWKS GANG</h3><p class=org-read>ホークスギャング</p><p>マフィアというより肥大化した半グレ集団。しかしメンバー数・兵力・抗争を辞さない血気盛んな気性から、一笑に付すことはできない影響力を持つ。団結力や組織力には欠け、小さなグループ単位で行動することが多い。HRJ以外では組織的影響力はほぼないが、半グレの象徴としての知名度は高い。</p></article><article class="org-card"><p class="org-no">06</p><h3>楊商会</h3><p class=org-read>ヤン商会</p><p>表向きは合法な中国系貿易会社だが、実体は中華系マフィア。母体は中国にあり日本への影響力はまだ少ないが、本国での組織力は決して小規模ではない。派手な動きはなく思惑が不明なため、注意が必要な団体。</p></article><article class="org-card"><p class="org-no">07</p><h3>加藤一家</h3><p>EBGを伝統的に守るヤクザ組織。現在の日本で最も歴史が古く、唯一の第二次世界大戦前から続く純粋なヤクザ組織。その起源は鎌倉時代に興った忍術・加藤陰陽流に遡る。血族相伝の術と宗家が組長を継ぐ伝統を持ち、市民生活に馴染んで住民との関係も良好。EBGでの影響力は絶対的で、リドラやB-P連合ですらコントロールに手を焼く。</p></article></div>
+</div></section>
+
+<section id="teams"><div class="wrap">
+  <div class="sec-head"><p class="sec-en">TEAMS &amp; CHARACTERS</p><h2>チーム＆キャラクター</h2>
+  <p class="lead">水銀の双王2名と、6チーム24名のダイバー。チームで絞り込むか、名前・あだ名・二つ名で検索して、推しを見つけてください。カードを選ぶと詳細プロフィールが開きます。</p><div class="rule"></div></div>
+  <div class="controls">
+    <div class="filters" role="group" aria-label="チームフィルター"><button type="button" class="filter active" data-filter="all">ALL<span>全26名</span></button><button type="button" class="filter" data-filter="kings" style="--tc:#c9ced6">KINGS<span>水銀の双王</span></button><button type="button" class="filter" data-filter="lads" style="--tc:#e63b47">LADS<span>レッド・マッド・ラッズ</span></button><button type="button" class="filter" data-filter="bjb" style="--tc:#4a90d9">BJB<span>ブルー・ジュース・ブルース</span></button><button type="button" class="filter" data-filter="oreco" style="--tc:#ff7b1c">ORECO<span>オレンジ・コメット・モンスターズ</span></button><button type="button" class="filter" data-filter="moss" style="--tc:#7fa653">MOSS<span>モッシー・クアッド・ポーンズ</span></button><button type="button" class="filter" data-filter="aude" style="--tc:#e3b93e">AUDE<span>オー・デ・ノーブルズ</span></button><button type="button" class="filter" data-filter="hal" style="--tc:#e8e2d4">HAL<span>ハロー・アイボリーワールド</span></button></div>
+    <div class="search-row">
+      <label for="q">SEARCH</label>
+      <input id="q" type="search" placeholder="名前・あだ名・二つ名で検索" autocomplete="off">
+      <span id="count" aria-live="polite"></span>
+    </div>
+  </div>
+  
+    <div class="team-block" data-team="kings" style="--tc:#c9ced6">
+      <div class="team-head">
+        <div><p class="team-code">KINGS</p><h3>水銀の双王</h3><p class="team-en">THE MERCURY KINGS</p></div>
+        <p class="team-image">鉛の心臓と、水銀の血液。A区の頂点に同時に立つ二人のボス。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="0" data-search="zac zenith ザック・ゼニス zac (ザック) 雷神 水銀の双王 kings" style="--tc:#c9ced6" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">水銀の双王</span><span class="card-code">KINGS</span></span>
+          <span class="monogram" aria-hidden="true">ZZ</span>
+          <span class="card-title">雷神</span>
+          <span class="card-name">Zac Zenith</span>
+          <span class="card-jp">ザック・ゼニス<small>Zac (ザック)</small></span>
+          <span class="card-meta">67歳 ／ 184cm</span>
+          <span class="card-motto">「生き残ったやつが勝ち」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="1" data-search="yuri york ユーリ・ヨーク yuri (ユーリ) 風神 水銀の双王 kings" style="--tc:#c9ced6" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">水銀の双王</span><span class="card-code">KINGS</span></span>
+          <span class="monogram" aria-hidden="true">YY</span>
+          <span class="card-title">風神</span>
+          <span class="card-name">Yuri York</span>
+          <span class="card-jp">ユーリ・ヨーク<small>Yuri (ユーリ)</small></span>
+          <span class="card-meta">67歳 ／ 184cm</span>
+          <span class="card-motto">「勝ったほうが正義」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+    <div class="team-block" data-team="lads" style="--tc:#e63b47">
+      <div class="team-head">
+        <div><p class="team-code">LADS</p><h3>RED MAD LAAADS//</h3><p class="team-en">レッド・マッド・ラッズ</p></div>
+        <p class="team-image">兄弟思いで、仁義を忘れない義理堅い家族。向こう見ずで無鉄砲なストリートの狂犬たち。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="2" data-search="maxwell miller マクスウェル・ミラー max (マックス) 狂犬 red mad laaads// lads" style="--tc:#e63b47" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ヘッド</span><span class="card-code">LADS</span></span>
+          <span class="monogram" aria-hidden="true">MM</span>
+          <span class="card-title">狂犬</span>
+          <span class="card-name">Maxwell Miller</span>
+          <span class="card-jp">マクスウェル・ミラー<small>Max (マックス)</small></span>
+          <span class="card-meta">27歳 ／ 208cm</span>
+          <span class="card-motto">「後悔すると寝付きが悪くなる」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="3" data-search="nicholas norman ニコラス・ノーマン nick (ニック) 番犬 red mad laaads// lads" style="--tc:#e63b47" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ソード</span><span class="card-code">LADS</span></span>
+          <span class="monogram" aria-hidden="true">NN</span>
+          <span class="card-title">番犬</span>
+          <span class="card-name">Nicholas Norman</span>
+          <span class="card-jp">ニコラス・ノーマン<small>Nick (ニック)</small></span>
+          <span class="card-meta">24歳 ／ 184cm</span>
+          <span class="card-motto">「いかなる状況でも成長を諦めるな」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="4" data-search="pablo piper パブロ・パイパー pablo (パブロ) 猛犬 red mad laaads// lads" style="--tc:#e63b47" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">シールド</span><span class="card-code">LADS</span></span>
+          <span class="monogram" aria-hidden="true">PP</span>
+          <span class="card-title">猛犬</span>
+          <span class="card-name">Pablo Piper</span>
+          <span class="card-jp">パブロ・パイパー<small>Pablo (パブロ)</small></span>
+          <span class="card-meta">21歳 ／ 196cm</span>
+          <span class="card-motto">「楽しむ以上に大切なことは存在しない」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="5" data-search="oliver osborne オリバー・オズボーン ollie (オリー) 忠犬 red mad laaads// lads" style="--tc:#e63b47" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">バック</span><span class="card-code">LADS</span></span>
+          <span class="monogram" aria-hidden="true">OO</span>
+          <span class="card-title">忠犬</span>
+          <span class="card-name">Oliver Osborne</span>
+          <span class="card-jp">オリバー・オズボーン<small>Ollie (オリー)</small></span>
+          <span class="card-meta">27歳 ／ 177cm</span>
+          <span class="card-motto">「人助けを楽しいと思える人になりなさい」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+    <div class="team-block" data-team="bjb" style="--tc:#4a90d9">
+      <div class="team-head">
+        <div><p class="team-code">BJB</p><h3>BLUE JUICE = blues</h3><p class="team-en">ブルー・ジュース・ブルース</p></div>
+        <p class="team-image">バーにたまたま集まった、異なる目的のためにマイペースに行動するメンバー。物憂げでダウナーな、アンニュイでアングラな個性派。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="6" data-search="quaid quinn クウェイド・クイン q (キュー) 花魁 blue juice = blues bjb" style="--tc:#4a90d9" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ヘッド</span><span class="card-code">BJB</span></span>
+          <span class="monogram" aria-hidden="true">QQ</span>
+          <span class="card-title">花魁</span>
+          <span class="card-name">Quaid Quinn</span>
+          <span class="card-jp">クウェイド・クイン<small>Q (キュー)</small></span>
+          <span class="card-meta">23歳 ／ 160cm</span>
+          <span class="card-motto">「欲張って絶望するのは馬鹿だ。ただ生きるだけなら、選択肢は無数にある」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="7" data-search="radomir romanov ラドミール・ロマノフ roma (ローマ) 用心棒 blue juice = blues bjb" style="--tc:#4a90d9" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ソード</span><span class="card-code">BJB</span></span>
+          <span class="monogram" aria-hidden="true">RR</span>
+          <span class="card-title">用心棒</span>
+          <span class="card-name">Radomir Romanov</span>
+          <span class="card-jp">ラドミール・ロマノフ<small>Roma (ローマ)</small></span>
+          <span class="card-meta">33歳 ／ 182cm</span>
+          <span class="card-motto">「救われないことは感謝しない理由にならない」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="8" data-search="timothy trevor ティモシー・トレヴァー tim (ティム) ポン引き blue juice = blues bjb" style="--tc:#4a90d9" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">シールド</span><span class="card-code">BJB</span></span>
+          <span class="monogram" aria-hidden="true">TT</span>
+          <span class="card-title">ポン引き</span>
+          <span class="card-name">Timothy Trevor</span>
+          <span class="card-jp">ティモシー・トレヴァー<small>Tim (ティム)</small></span>
+          <span class="card-meta">20歳 ／ 171cm</span>
+          <span class="card-motto">「罪のないものをいじめるな」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="9" data-search="samuel steele サミュエル・スティール sam (サム) 支配人 blue juice = blues bjb" style="--tc:#4a90d9" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">バック</span><span class="card-code">BJB</span></span>
+          <span class="monogram" aria-hidden="true">SS</span>
+          <span class="card-title">支配人</span>
+          <span class="card-name">Samuel Steele</span>
+          <span class="card-jp">サミュエル・スティール<small>Sam (サム)</small></span>
+          <span class="card-meta">41歳 ／ 175cm</span>
+          <span class="card-motto">「禁止されることには、禁止されるほどの利点がある」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+    <div class="team-block" data-team="oreco" style="--tc:#ff7b1c">
+      <div class="team-head">
+        <div><p class="team-code">ORECO</p><h3>#Orange_coMeet_MonSTARs!</h3><p class="team-en">オレンジ・コメット・モンスターズ</p></div>
+        <p class="team-image">トレンドに乗ったポップな可愛さの人気者インフルエンサーチーム。勝つだけじゃ満足できない、最先端の若者グループ。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="10" data-search="ezra emerson エズラ・エマーソン ez (エズ) ラム #orange_comeet_monstars! oreco" style="--tc:#ff7b1c" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ヘッド</span><span class="card-code">ORECO</span></span>
+          <span class="monogram" aria-hidden="true">EE</span>
+          <span class="card-title">ラム</span>
+          <span class="card-name">Ezra Emerson</span>
+          <span class="card-jp">エズラ・エマーソン<small>Ez (エズ)</small></span>
+          <span class="card-meta">24歳 ／ 153cm</span>
+          <span class="card-motto">「追うことに懸けると、追い抜けない」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="11" data-search="finn fiedler フィン・フィードラー finny (フィニー) ピーコック #orange_comeet_monstars! oreco" style="--tc:#ff7b1c" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ソード</span><span class="card-code">ORECO</span></span>
+          <span class="monogram" aria-hidden="true">FF</span>
+          <span class="card-title">ピーコック</span>
+          <span class="card-name">Finn Fiedler</span>
+          <span class="card-jp">フィン・フィードラー<small>Finny (フィニー)</small></span>
+          <span class="card-meta">26歳 ／ 181cm</span>
+          <span class="card-motto">「カッコつけるのは、カッコいい自分が好きだから」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="12" data-search="hwang hyun-woo ファン・ヒョンウ hyun-woo (ヒョンウ)、hyung (ヒョン) ディア #orange_comeet_monstars! oreco" style="--tc:#ff7b1c" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">シールド</span><span class="card-code">ORECO</span></span>
+          <span class="monogram" aria-hidden="true">HH</span>
+          <span class="card-title">ディア</span>
+          <span class="card-name">Hwang Hyun-woo</span>
+          <span class="card-jp">ファン・ヒョンウ<small>Hyun-woo (ヒョンウ)、Hyung (ヒョン)</small></span>
+          <span class="card-meta">27歳 ／ 184cm</span>
+          <span class="card-motto">「醒める夢は見せない。自分自身が夢になれば」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="13" data-search="gideon gallo ギデオン・ガロ giggllo (ギグロ) ホーネット #orange_comeet_monstars! oreco" style="--tc:#ff7b1c" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">バック</span><span class="card-code">ORECO</span></span>
+          <span class="monogram" aria-hidden="true">GG</span>
+          <span class="card-title">ホーネット</span>
+          <span class="card-name">Gideon Gallo</span>
+          <span class="card-jp">ギデオン・ガロ<small>Giggllo (ギグロ)</small></span>
+          <span class="card-meta">20歳 ／ 176cm</span>
+          <span class="card-motto">「嫌な奴は大抵可哀想な人だ」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+    <div class="team-block" data-team="moss" style="--tc:#7fa653">
+      <div class="team-head">
+        <div><p class="team-code">MOSS</p><h3>Mossy Quad PaWWns.</h3><p class="team-en">モッシー・クアッド・ポーンズ</p></div>
+        <p class="team-image">規律と正義を重んじる硬派なワンチーム。正義の実現のためには手段を選ばない、愚直な野心家たち。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="14" data-search="ian irons イアン・アイアンズ ian (イアン) 金将 mossy quad pawwns. moss" style="--tc:#7fa653" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ヘッド</span><span class="card-code">MOSS</span></span>
+          <span class="monogram" aria-hidden="true">II</span>
+          <span class="card-title">金将</span>
+          <span class="card-name">Ian Irons</span>
+          <span class="card-jp">イアン・アイアンズ<small>Ian (イアン)</small></span>
+          <span class="card-meta">48歳 ／ 178cm</span>
+          <span class="card-motto">「正義は免罪符ではなく、行動の責任は自分にある」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="15" data-search="james jones ジェームズ・ジョーンズ jim (ジム) 香車 mossy quad pawwns. moss" style="--tc:#7fa653" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ソード</span><span class="card-code">MOSS</span></span>
+          <span class="monogram" aria-hidden="true">JJ</span>
+          <span class="card-title">香車</span>
+          <span class="card-name">James Jones</span>
+          <span class="card-jp">ジェームズ・ジョーンズ<small>Jim (ジム)</small></span>
+          <span class="card-meta">19歳 ／ 191cm</span>
+          <span class="card-motto">「手の届く範囲にいる人は、必ず助ける」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="16" data-search="luca leonardi ルカ・レオナルディ luca (ルカ) 飛車 mossy quad pawwns. moss" style="--tc:#7fa653" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">シールド</span><span class="card-code">MOSS</span></span>
+          <span class="monogram" aria-hidden="true">LL</span>
+          <span class="card-title">飛車</span>
+          <span class="card-name">Luca Leonardi</span>
+          <span class="card-jp">ルカ・レオナルディ<small>Luca (ルカ)</small></span>
+          <span class="card-meta">24歳 ／ 185cm</span>
+          <span class="card-motto">「特になし」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="17" data-search="keiichi kato ケイイチ・カトー kay (ケイ) 桂馬 mossy quad pawwns. moss" style="--tc:#7fa653" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">バック</span><span class="card-code">MOSS</span></span>
+          <span class="monogram" aria-hidden="true">KK</span>
+          <span class="card-title">桂馬</span>
+          <span class="card-name">Keiichi Kato</span>
+          <span class="card-jp">ケイイチ・カトー<small>Kay (ケイ)</small></span>
+          <span class="card-meta">36歳 ／ 176cm</span>
+          <span class="card-motto">「形式に囚われず、本質を見据えよ」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+    <div class="team-block" data-team="aude" style="--tc:#e3b93e">
+      <div class="team-head">
+        <div><p class="team-code">AUDE</p><h3>Au de Nobles</h3><p class="team-en">オー・デ・ノーブルズ</p></div>
+        <p class="team-image">誇り高い血統のリーダーと、表社会をのし上がった実力者たちの精鋭。傲慢さと自信を持ち合わせたチーム。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="18" data-search="ulysses underwood ユリシーズ・アンダーウッド uly (ユリー) 皇帝 au de nobles aude" style="--tc:#e3b93e" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ヘッド</span><span class="card-code">AUDE</span></span>
+          <span class="monogram" aria-hidden="true">UU</span>
+          <span class="card-title">皇帝</span>
+          <span class="card-name">Ulysses Underwood</span>
+          <span class="card-jp">ユリシーズ・アンダーウッド<small>Uly (ユリー)</small></span>
+          <span class="card-meta">17歳 ／ 165cm (シークレットブーツ着用で170cm)</span>
+          <span class="card-motto">「Noblesse oblige (高い地位には責任が伴う)」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="19" data-search="vincent vance ヴィンセント・ヴァンス vinny (ヴィニー) 節制 au de nobles aude" style="--tc:#e3b93e" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ソード</span><span class="card-code">AUDE</span></span>
+          <span class="monogram" aria-hidden="true">VV</span>
+          <span class="card-title">節制</span>
+          <span class="card-name">Vincent Vance</span>
+          <span class="card-jp">ヴィンセント・ヴァンス<small>Vinny (ヴィニー)</small></span>
+          <span class="card-meta">46歳 ／ 179cm</span>
+          <span class="card-motto">「礼節は印象を作り、印象は評価を作り、評価は人を作る」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="20" data-search="xie xiaoyu シェ・シャオユー xiao (シャオ) 愚者 au de nobles aude" style="--tc:#e3b93e" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">シールド</span><span class="card-code">AUDE</span></span>
+          <span class="monogram" aria-hidden="true">XX</span>
+          <span class="card-title">愚者</span>
+          <span class="card-name">Xie Xiaoyu</span>
+          <span class="card-jp">シェ・シャオユー<small>Xiao (シャオ)</small></span>
+          <span class="card-meta">21歳 ／ 180cm</span>
+          <span class="card-motto">「僕が常に正しい」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="21" data-search="william walker ウィリアム・ウォーカー will (ウィル) 魔術師 au de nobles aude" style="--tc:#e3b93e" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">バック</span><span class="card-code">AUDE</span></span>
+          <span class="monogram" aria-hidden="true">WW</span>
+          <span class="card-title">魔術師</span>
+          <span class="card-name">William Walker</span>
+          <span class="card-jp">ウィリアム・ウォーカー<small>Will (ウィル)</small></span>
+          <span class="card-meta">52歳 ／ 174cm</span>
+          <span class="card-motto">「最高の結果より最良の選択」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+    <div class="team-block" data-team="hal" style="--tc:#e8e2d4">
+      <div class="team-head">
+        <div><p class="team-code">HAL</p><h3>”Halo, Ivory World.”</h3><p class="team-en">ハロー・アイボリーワールド</p></div>
+        <p class="team-image">神聖でミステリアス、静謐で平和的な雰囲気。しかし、どこか危険な裏が見え隠れする不気味な集団。</p>
+      </div>
+      <div class="grid">
+        <button class="card" type="button" data-open="22" data-search="abraham astell エイブラハム・アステル abe (エイブ) チェシャ猫 ”halo, ivory world.” hal" style="--tc:#e8e2d4" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ヘッド</span><span class="card-code">HAL</span></span>
+          <span class="monogram" aria-hidden="true">AA</span>
+          <span class="card-title">チェシャ猫</span>
+          <span class="card-name">Abraham Astell</span>
+          <span class="card-jp">エイブラハム・アステル<small>Abe (エイブ)</small></span>
+          <span class="card-meta">44歳 ／ 168cm</span>
+          <span class="card-motto">「子をその行くべき道に従って教えよ、そうすれば年老いても、それを離れることがない。箴言 22章6節より」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="23" data-search="benjamin brooks ベンジャミン・ブルックス ben (ベン) 打出の小槌 ”halo, ivory world.” hal" style="--tc:#e8e2d4" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">ソード</span><span class="card-code">HAL</span></span>
+          <span class="monogram" aria-hidden="true">BB</span>
+          <span class="card-title">打出の小槌</span>
+          <span class="card-name">Benjamin Brooks</span>
+          <span class="card-jp">ベンジャミン・ブルックス<small>Ben (ベン)</small></span>
+          <span class="card-meta">42歳 ／ 189cm</span>
+          <span class="card-motto">「郷に入っては郷に従え」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="24" data-search="david doyle デヴィッド・ドイル davie (ダヴィー) 笑う男 ”halo, ivory world.” hal" style="--tc:#e8e2d4" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">シールド</span><span class="card-code">HAL</span></span>
+          <span class="monogram" aria-hidden="true">DD</span>
+          <span class="card-title">笑う男</span>
+          <span class="card-name">David Doyle</span>
+          <span class="card-jp">デヴィッド・ドイル<small>Davie (ダヴィー)</small></span>
+          <span class="card-meta">37歳 ／ 163cm</span>
+          <span class="card-motto">「強さとは、身勝手であること」</span>
+          <span class="card-more">PROFILE →</span>
+        </button>
+        <button class="card" type="button" data-open="25" data-search="charles crawford チャールズ・クロフォード chip (チップ) 笛吹き男 ”halo, ivory world.” hal" style="--tc:#e8e2d4" aria-haspopup="dialog">
+          <span class="card-top"><span class="pos">バック</span><span class="card-code">HAL</span></span>
+          <span class="monogram" aria-hidden="true">CC</span>
+          <span class="card-title">笛吹き男</span>
+          <span class="card-name">Charles Crawford</span>
+          <span class="card-jp">チャールズ・クロフォード<small>Chip (チップ)</small></span>
+          <span class="card-meta">46歳 ／ 179cm</span>
+          <span class="card-motto">「何もかも経験」</span>
+          <span class="card-more">PROFILE →</span>
+        </button></div>
+    </div>
+  <p class="empty" id="empty">該当するキャラクターがいません。検索条件を変えてみてください。</p>
+</div></section>
+
+<section id="fan" class="alt"><div class="wrap">
+  <div class="fan">
+    <p class="crown" aria-hidden="true">♛</p>
+    <h2>推しと、二次創作と。</h2>
+    <p>BLD Projectは、推し文化と二次創作への寛容な姿勢を大切にしています。24人のダイバーと水銀の双王——あなたの解釈で、あなたの推しの物語を広げてください。長い一晩は、まだ始まったばかりです。</p>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <p class="f-brand">BLD PROJECT</p>
+  <p>BLD: The Battle by Legendary Divers — 公式サイト</p>
+</footer>
+
+<dialog id="modal" aria-labelledby="m-name">
+  <div class="modal-head" id="m-head">
+    <span class="monogram" id="m-mono" aria-hidden="true"></span>
+    <div>
+      <h3 id="m-name"></h3>
+      <p class="jp" id="m-jp"></p>
+      <p class="sub" id="m-sub"></p>
+    </div>
+    <button class="close" id="m-close" type="button" aria-label="閉じる">✕</button>
+  </div>
+  <div class="modal-body" id="m-body"></div>
+</dialog>
+
+<script>
+var DATA = {"teams": {"kings": {"id": "kings", "name": "水銀の双王", "en": "THE MERCURY KINGS", "code": "KINGS", "color": "#c9ced6", "image": "鉛の心臓と、水銀の血液。A区の頂点に同時に立つ二人のボス。"}, "lads": {"id": "lads", "name": "RED MAD LAAADS//", "en": "レッド・マッド・ラッズ", "code": "LADS", "color": "#e63b47", "image": "兄弟思いで、仁義を忘れない義理堅い家族。向こう見ずで無鉄砲なストリートの狂犬たち。"}, "bjb": {"id": "bjb", "name": "BLUE JUICE = blues", "en": "ブルー・ジュース・ブルース", "code": "BJB", "color": "#4a90d9", "image": "バーにたまたま集まった、異なる目的のためにマイペースに行動するメンバー。物憂げでダウナーな、アンニュイでアングラな個性派。"}, "oreco": {"id": "oreco", "name": "#Orange_coMeet_MonSTARs!", "en": "オレンジ・コメット・モンスターズ", "code": "ORECO", "color": "#ff7b1c", "image": "トレンドに乗ったポップな可愛さの人気者インフルエンサーチーム。勝つだけじゃ満足できない、最先端の若者グループ。"}, "moss": {"id": "moss", "name": "Mossy Quad PaWWns.", "en": "モッシー・クアッド・ポーンズ", "code": "MOSS", "color": "#7fa653", "image": "規律と正義を重んじる硬派なワンチーム。正義の実現のためには手段を選ばない、愚直な野心家たち。"}, "aude": {"id": "aude", "name": "Au de Nobles", "en": "オー・デ・ノーブルズ", "code": "AUDE", "color": "#e3b93e", "image": "誇り高い血統のリーダーと、表社会をのし上がった実力者たちの精鋭。傲慢さと自信を持ち合わせたチーム。"}, "hal": {"id": "hal", "name": "”Halo, Ivory World.”", "en": "ハロー・アイボリーワールド", "code": "HAL", "color": "#e8e2d4", "image": "神聖でミステリアス、静謐で平和的な雰囲気。しかし、どこか危険な裏が見え隠れする不気味な集団。"}}, "chars": [{"team": "kings", "name": "Zac Zenith", "jp": "ザック・ゼニス", "fields": {"二つ名": "雷神", "あだ名": "Zac (ザック)", "年齢": "67", "身長": "184", "好きなもの": "勝利、ユーリ", "嫌いなもの": "敗北", "趣味": "散歩、競馬、野球観戦", "特技": "仕事", "座右の銘": "生き残ったやつが勝ち", "職業": "L'IDRA BICEFALA ボス", "人種": "不明", "国籍": "なし", "使用言語": "日本語、英語、イタリア語。他いくつかの言語の一部", "最終学歴": "なし", "部活": "なし", "酒": "よく飲む。ブランデーが好き", "タバコ": "愛煙家 使用アイテム * タバコ: ハイライト", "髪型": "短髪の白髪", "顔": "右目の下、口の右下にほくろ。綺麗な肌と若々しい雰囲気。タレ目", "身体的特徴": "年齢に比べると、大きい雰囲気", "服装": "黒のシングルスーツとノーネクタイ", "アクセサリー": "左手人差し指に、針の短い角指", "ピアス": "両耳に3つずつ", "タトゥー": "背中に左向きのサーペント", "概要": "外向的でよく喋るリドラのボス。基本的に、表立って喋るのがザックであり、ボスという印象は強いが、決定権やパワーバランスは平等。基本的にはニコニコしていて、気さくで人懐っこい。ジョークを言ったり、ふざけたりすることも多いが、芯は冷酷非情で、暴力を含むいかなる手段をも問わない部分はユーリと似通っている。特に勝利のためであれば、選択しうるすべての行動を考慮する。ユーリの威圧感や、ミステリアスなカリスマ性に憧れている面がある。ユーリを含むどんな人間も信用しない。ただ、ユーリの実力だけは信頼している。ユーリとの関係性については、手放しの信用ではなく、自分が賭けたリスクのある賭けとしており、何も考慮しない考えなしの盲信よりも価値のある、責任を伴う選択を経た関係と評している", "バックボーン": "生まれた場所は知らない。最初の記憶は船の中だった。コンテナ船で女性の乳母奴隷が子どもたちを育てて出荷する、奴隷牧場のような行商の船だった。そんなマフィアに買われていた。中国、東南アジア、スペイン、オーストラリア。ザックが買われたのは10歳、買ったのはイタリアの奴隷問屋だった。この問屋で、ユーリと出会った。この時は、お互いを意識はしておらず、いることだけを知っていた。ヒュドラの時代の直前、13歳の時、ヒュドラのボスはイタリアから奴隷を買い寄せた。たまたま、ザックとユーリが選ばれ、家具として日本に運ばれた。ヒュドラのボスは、人情的な人物で、二人を暖かく迎えた。それと同時に、冷酷なマフィアのイロハを教え込んだ。傑出した才能、知略、暴力で18歳で「SirPENT」のボスになる"}}, {"team": "kings", "name": "Yuri York", "jp": "ユーリ・ヨーク", "fields": {"二つ名": "風神", "あだ名": "Yuri (ユーリ)", "年齢": "67", "身長": "184", "好きなもの": "征服、ザック", "嫌いなもの": "服従", "趣味": "読書、数独、野球観戦", "特技": "仕事", "座右の銘": "勝ったほうが正義", "職業": "L'IDRA BICEFALA ボス", "人種": "不明", "国籍": "なし", "使用言語": "日本語、英語、イタリア語。他いくつかの言語の一部", "最終学歴": "なし", "部活": "なし", "酒": "よく飲む。ブランデーが好き", "タバコ": "ハイライト", "髪型": "黒髪。長めの髪で低いところで結っている", "顔": "左目の下、口の左下にほくろ。綺麗な肌と若々しい雰囲気。つり目", "身体的特徴": "年齢に比べると、大きい雰囲気", "服装": "黒のシングルスーツにノーネクタイ", "アクセサリー": "左手人差し指に、針の短い角指", "ピアス": "両耳に3つずつ", "タトゥー": "背中に右向きのオロチ", "概要": "静謐な雰囲気のリドラのボス。一般的に部下には喋らず、ザックの横にいることが多いので、副ボスや、逆に裏ボスと思われることもあるが、決定権やパワーバランスは平等。基本的に無表情で、喋ることは少ないが、ザックに対しては普通に喋る。ジョークなどは言わず、威圧感があるが、正当に評価する言葉をかけることもある。だからといって決して優しくはなく、良いものは良い、悪いものは悪いで、正当に罰する。暴力やいかなる手段をも問わない部分はザックと似通っている。特に、自由を制限されることを嫌い、そのためならば、あらゆる選択肢を考慮する。ザックの人懐っこさや人望を羨んでいる面があるが、実情は同じ程度の憧憬を向けられており、特に人望がないということはない。ザックとの関係性は、実利によって結ばれた、盲信や腐れ縁、またはスピリチュアルな人情とは決定的に違う、強固で価値のあるものとしている", "バックボーン": "生まれた場所も親もわからない。覚えているのは太陽の入らない地下の景色。そこで、管理された生活で、買われる日を待つ生活。言うまでもなくそれは、いい環境ではなかった。少なくとも、人を生育するのには、不十分な環境。生物学上は、十分だが、それを子育てと言うかは意見が分かれる。ユーリが10際の時に、イタリアの奴隷問屋に買われる。そこで、ザックに出会う。その後は、ザックと共に人生を送り、18歳で「ALL-OCHI」のボスになる"}}, {"team": "lads", "name": "Maxwell Miller", "jp": "マクスウェル・ミラー", "fields": {"ポジション": "ヘッド", "二つ名": "狂犬", "あだ名": "Max (マックス)", "年齢": "27", "身長": "208cm", "好きなもの": "兄弟、筋肉、節約", "嫌いなもの": "兄弟をいじめる奴、卑怯なこと", "趣味": "筋トレ、プロレス鑑賞、相撲鑑賞", "特技": "デッドリフト", "座右の銘": "後悔すると寝付きが悪くなる", "職業": "MOA Jobsカンパニー 代表", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "中卒", "部活": "中学校ではバスケットボール部", "酒": "基本は飲まない。付き合いなら数杯だけ", "タバコ": "昔は吸っていたが、辞めた 使用アイテム * 昔のタバコ: セブンスター", "髪型": "真っ赤なソフトモヒカンに剃り込み", "顔": "タレ目につり眉。彫りが深い。意外と可愛げがある。歯並びがいい", "身体的特徴": "圧倒的な筋肉と厚み", "服装": "タンクトップにタクティカルブーツ、指ぬきグローブ、ドッグタグ。冬はスカジャンを着るが、中は通年でタンクトップ", "アクセサリー": "ドッグタグ", "ピアス": "右耳2つ、左耳1つ", "タトゥー": "背中に蹄鉄と四つ葉のクローバー", "概要": "兄弟達をまとめ上げる頼れる兄貴分。個性が強いメンバーを背中でまとめて、引き連れて先頭を進む。すぐに頭に血が上り、喧嘩っ早く、すぐに怒鳴るが、わかり合えるとすぐに機嫌が戻り、笑い合い、後腐れがない。竹を割ったような性格で、基本的に正直。嘘が苦手で、すぐに目をそらすのでバレる。ポーカーフェイスが出来ない。短絡的で楽天的だが、バカではなく、勘や物覚えはよく、器用で生活力が高い。料理、洗濯、裁縫もこなすお母さん的な面もある。いわゆる学校の勉強は出来ないが、文字の読み書きと四則演算くらいはできる。面倒見がよく、責任感があり、義理人情に厚い漢。ビッグスリーの記録は、ノーギアでデッドリフト405kg、スクワット380kg、ベンチプレス 265kg", "参戦理由": "格安で何でも仕事をこなすMOAを疎むマフィアが増えており、マフィアから兄弟を守るために、抑止力が必要だったため", "バックボーン": "兄弟の多い貧乏な家の末っ子として生まれ、虐待されて育つ。中学を卒業後、マックスが母親の浮気で出来た子どもだったことがわかり、両親は離婚する。父は他の兄弟を連れ、母はマックスを疎ましく思い、夜逃げ。実際の父親はわからず、そのまま孤児になる。その後は、頼み込んでオリーのアパートに住みながら、怪しい日雇いの力仕事を通じて、腕っぷしで裏社会をのし上がる。そのうちに周りに人が集まるようになり、本物の家族以上の兄弟が増える。8年前、兄弟たちを養うために、オリーと一緒に違法会社MOA Jobsカンパニー(Max of any jobsの略)を開業。日雇いの手伝い、警備、用心棒、抗争の兵隊といった手広い裏の仕事を請け負う"}}, {"team": "lads", "name": "Nicholas Norman", "jp": "ニコラス・ノーマン", "fields": {"ポジション": "ソード", "二つ名": "番犬", "あだ名": "Nick (ニック)", "年齢": "24", "身長": "184cm", "好きなもの": "コーヒー、植物、兄弟", "嫌いなもの": "兄弟をバカにする奴", "趣味": "読書", "特技": "マラソン", "座右の銘": "いかなる状況でも成長を諦めるな", "職業": "MOA スタッフ、日雇い作業員", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "中卒", "部活": "ボクシングジム", "酒": "飲まない", "タバコ": "吸わない", "髪型": "スキンフェードでトップを残したスポーツ刈りに剃り込み", "顔": "かなり釣った眉とジト目。一見怖く見える。左眉毛に剃り込みがある", "身体的特徴": "締まった体に、太いふくらはぎ。餃子耳", "服装": "上はジャージやスポーツウェアで、下は通年で短パンが多く、冬はタイツを下に履く。靴はランニングシューズで、全体的に派手な格好はしない", "アクセサリー": "腕に1kg、足に1.5kgの重り入りのリストバンドとアンクルバンドを愛用。ドッグタグは兄貴とお揃い", "ピアス": "なし", "タトゥー": "右目横に三日月、右肩に太陽、右手の指にNICKの文字", "概要": "寡黙でクールな怖い男に見えるが、その実マイペースでぼーっとしてるだけ。常識はあるが放任主義で兄弟の暴走は止めない。趣味は読書で、周りがどれだけうるさくても、イライラせずに本を読めるタイプ。読んでいるのは文学作品で、純文学から大衆文学まで幅広い。草花を眺めるのが好きで、のんびりしている。喋ると少し天然なのがバレる。中学までは勉強は出来たほうで、要領のいいちゃっかりしたタイプ。中学ではボクシングジムに通っていたため帰宅部。メンタルの強さは鋼で、自分に何を言われても、何をされてもめったに怒らないが、兄弟をバカにする奴は無言で蹴る。飲み会ではジュースを飲む。オレンジジュースが好き。MOAの門番であり、留守番を担当。表の日雇い労働も行う。", "参戦理由": "マックスの頼みなので、二つ返事で了承", "バックボーン": "普通の家庭で生まれて、小さい頃から柔道を習い、中学生でボクシングを始める。右利きだが、サウスポーを基本にしており、天才的な体幹でスウェーしながらアウトインと動き回るスタイルの変則的なスイッチヒッター。階級はライトヘビー級。中学校卒業後、16歳でプロになるも、ゴロツキに襲われた同門の復讐ののために暴力事件を起こし、試合デビュー前に引退。やけになって飲み歩いているところでマックスと出会う。やけになった時期以外は、前にも後にも酒を飲んでいない。"}}, {"team": "lads", "name": "Pablo Piper", "jp": "パブロ・パイパー", "fields": {"ポジション": "シールド", "二つ名": "猛犬", "あだ名": "Pablo (パブロ)", "年齢": "21", "身長": "196cm", "好きなもの": "兄貴、パーティー、お祭り、宴", "嫌いなもの": "読み書き、コーヒー、注射", "趣味": "おしゃべり", "特技": "アクロバット", "座右の銘": "楽しむ以上に大切なことは存在しない", "職業": "MOA スタッフ", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "中卒(中学不登校)", "部活": "なし", "酒": "苦いものが飲めないので、甘めのサワー系。何度痛い目を見てもテキーラに挑戦する。たくさん飲むが、特段酒に強くはない", "タバコ": "むせるので吸えない", "髪型": "スパイキーショートに赤のメッシュ", "顔": "目が大きく、たれ眉。口が大きい", "身体的特徴": "体格はかなり大きいが、マックスよりは一回り細身で小さい", "服装": "暖かい時期は短パンに開襟シャツ。寒くなるとタンクトップにダウンとダボダボのパンツ。なぜか冬でもタンクトップで出歩くこともある", "アクセサリー": "ドッグタグは一人だけ金ピカで、太めの金チェーン。両腕にチェーンブレスレッド", "ピアス": "左右に3つずつ", "タトゥー": "左前腕に大きく「Pablo」の文字", "概要": "情熱的なお祭り男。誰とでも仲良くなる天才で、分け隔てなく平等。21になっても恋愛感情がよくわかっていないので、男女平等に友達。めちゃくちゃいい奴だが、郡を抜いてバカ。声がデカく、落ち着きがなく、常に動いているか喋っている。計画性がなく、常に気分ですぐに行動し、生活力はない。集中力が散漫で、興味があることが現れるとすぐに飛びつく。情に厚く、感情的で表情豊か。チーム内では末っ子の立ち位置。今はMOAのマスコット兼お手伝い(実質的には無職)。左前腕のタトゥーは名前を書く時のお手本として、マックスが提案して彫った。自分に見えるように彫ったので、人から見ると逆さまに見える", "参戦理由": "マックスの頼みなので、二つ返事で了承", "バックボーン": "兄弟が多い家庭に生まれるが、一番発語が遅く、成績も一番悪い。ADHDの気質に加え、ディスレクシアで、今でも長い文になると読むのが人一倍遅く、すぐに字を間違える。落ち着きがなく、暗算もできない。そのため、学校にも馴染めず、家族にも本当の兄弟にも疎まれ、中学を不登校になる。在学中は家出を止められていたが、中学を卒業すると家出を止められなくなる。無計画なので飢えて死にかけてるところをマックスが助ける。その後、行く宛もないので住み着く"}}, {"team": "lads", "name": "Oliver Osborne", "jp": "オリバー・オズボーン", "fields": {"ポジション": "バック", "二つ名": "忠犬", "あだ名": "Ollie (オリー)", "年齢": "27", "身長": "177cm", "好きなもの": "みんなのいる場所、スニーカー、音楽、動物、漫画とラノベ", "嫌いなもの": "動物をいじめる人、暗い場所、一人になること", "趣味": "ムック本集め、芸術鑑賞(漫画、ラノベ、アニメ、音楽、etc)", "特技": "電卓の早打ち", "座右の銘": "人助けを楽しいと思える人になりなさい", "職業": "MOA 経理", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 商業高校 卒業", "部活": "中学では文学部、高校では棋道部", "酒": "人並みに飲む。周りに合わせて選ぶが、好みを強いて言えば無糖のレモンサワー", "タバコ": "喫煙者 使用アイテム * 腕時計: CASIO 「F-91W」 * タバコ: Ploom メビウス・スムース・レギュラー * 加熱式本体: Ploom AURA グレイシャーホワイト * 前のタバコ: メビウス・ライト * 車: ダイハツ 「ハイゼットカーゴ」", "髪型": "エアリーな茶髪のマッシュ", "顔": "丸っこい目と、細い眉。口は小さめ", "身体的特徴": "細めだが、一般的より少しだけ筋肉はある。脂肪は少ない", "服装": "ウェリントン型の丸みのある太縁メガネ。オーバーサイズの無地パーカーを好んで着る。基本的にスキニーパンツにスニーカー", "アクセサリー": "ドッグタグはお揃いだが、チェーンが細め", "ピアス": "なし", "タトゥー": "なし", "概要": "マックスの中学の同級生。血が繋がらないが、家族に等しいかけがえない仲間という意味での「兄弟」という言葉をマックスに教えた人物であり、一番の親友。引っ込み思案ながら、マックスとMOAを開業するという、妙にファンキーな思い切りと覚悟がある。アンダーグラウンドの空気には慣れつつも、オタクっぽい趣味は変わらない。特にボカロとラノベが好き。バカとマイペースをまとめ上げる苦労人。全員をバカだと思いつつ、頼りにしており、チームの居心地はいい。MOAのお金関係を一手に請け負う。どのマフィアにも依存しないながらも、孤立せずにネットワークと後ろ盾を分散しながら保つ独自のシステムを考案した人物であり、商才はそこそこある。足を引っ張らないために、ニックと秘密のトレーニングをしており、MMAや柔道を学んでいる。パブロは気づいていないが、マックスは実は努力に気づいている。同時にタバコも控えており、電子タバコに変えた。完全な禁煙は諦めている", "参戦理由": "不安はあったが、マックスの判断なので了承", "バックボーン": "一般的な家庭で育つ。中学生の時、気が弱く、いじめられっ子だった自分に、いじめの標的が自分に向くのも厭わずに接してくれたのがマックス。結局喧嘩が強いマックスがいじめの標的になることはなく、マックスが近くにいることでいじめはなくなった。その恩を返すため、マックスの最初の兄弟になる。中学を卒業すると思い切って一人暮らしを始め、商業高校を卒業するも、就職が決まらず、マックスとMOA Jobsカンパニーを開業"}}, {"team": "bjb", "name": "Quaid Quinn", "jp": "クウェイド・クイン", "fields": {"ポジション": "ヘッド", "二つ名": "花魁", "あだ名": "Q (キュー)", "年齢": "23", "身長": "160cm", "好きなもの": "気持ちいいこと", "嫌いなもの": "気持ちよくないこと", "趣味": "晩酌", "特技": "生きること", "座右の銘": "欲張って絶望するのは馬鹿だ。ただ生きるだけなら、選択肢は無数にある", "職業": "無職", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "なし", "部活": "なし", "酒": "異様に強い。電氣ブランが好き", "タバコ": "喫煙者。こだわりはないので、周りの喫煙者からもらったり、シケモクを平気で拾う", "髪型": "黒髪のウルフカット", "顔": "色白で退廃的な美形。女性と見間違うような顔立ち。タレ眉で、不機嫌なジト目", "身体的特徴": "血色が悪く、小さくて細い。脂肪も筋肉も少ない", "服装": "だぼだぼの七分丈のTシャツに、サルエルパンツを愛用している", "アクセサリー": "左手首に包帯、右手首にはミサンガ", "ピアス": "左眉、口、耳。口と左耳はチェーンで繋がっている。インダストリアルやヘリックスなどの軟骨ピアスも多い", "タトゥー": "肩の後ろに小さな翼、下腹部に子宮を模したハート", "概要": "寡黙で気だるげなダウナー系。無職で住所もなく、ローマの家に居候している。基本的にマイペースで何にもこだわりがなく、何を考えているかわからない。しかし、機嫌を崩されたり、ペースを乱されたりすることを嫌がり、怒鳴りはしないが静かにキレる。自分本位で自分の思い通りにならないことや、障害は容赦なく、あらゆる手段を用いて潰す。学校には行ったことがなく、ズル賢いが教養はない。自分の人生に満足しており、幸せな人生と評しているため、勝手に憐れむ人間が大嫌い。パトロンの影響で高級料理から尊厳を踏みにじるようなおぞましいものまで、この世のピンからキリまでを食べており、味覚は鋭い方。しかし、食べ物には頓着がなく、食べられるものならなんでもいい。勝ちにもこだわりがなさそうに見えるが本心は謎", "参戦理由": "お金が欲しかった時に、サムに教えてもらった。賞金の分け前は20%", "バックボーン": "マフィアの下っ端の家庭に生まれ、8歳から親の命令で運び屋を始め、13歳で親を殺すと、男娼として様々なパトロンの家を転々としながら、壮絶な経験を何度も経験する。ある時のパトロンがサムと知り合いで、SAPPHIRE MOONを知り、気に入る。その後、店で出会ったローマの家に転がり込み、今に至る"}}, {"team": "bjb", "name": "Radomir Romanov", "jp": "ラドミール・ロマノフ", "fields": {"ポジション": "ソード", "二つ名": "用心棒", "あだ名": "Roma (ローマ)", "年齢": "33", "身長": "182cm", "好きなもの": "敬虔な者、サムのナストイカ、塩昆布", "嫌いなもの": "神に敬意がない者、サムの料理", "趣味": "読書", "特技": "料理、語学、乗り物の操縦", "座右の銘": "救われないことは感謝しない理由にならない", "職業": "ヒットマン(無期限休業中)", "人種": "スラヴ系", "国籍": "日本", "使用言語": "ロシア語、英語、日本語、中国語、アラビア語、東南アジア系、他多数", "最終学歴": "なし", "部活": "なし", "酒": "強いが必要以上に飲まない。ベリーベースに薬草を加えたナストイカを好む", "タバコ": "絶対に吸わない。嫌煙家 使用アイテム * 腕時計: Sinn 「EZM 13.1」 * ドレスウォッチ: Vacheron Constantin 「パトリモニー・オートマティック」", "髪型": "金髪の坊主", "顔": "彫りが深く、太い眉と存在感のある目。無表情でミステリアス。年齢より少し老け顔", "身体的特徴": "肩幅が広く、ガッシリした厚みのある体型", "服装": "通年で一般的なシングルスーツにネクタイ。ネクタイは無地か地味なものを好む", "アクセサリー": "コンボスキニオン(チョトキ)を携帯している。右手中指には裏面に祈りが刻まれた金の指輪、服の下に十字架のペンダント", "ピアス": "なし", "タトゥー": "なし", "概要": "ロシア出身。エキゾチックで寡黙でダンディーな元殺し屋。朴念仁だが、感情がない訳ではなく、顔に出ないだけで、楽しいときは笑っているつもりらしい。本人曰く、非常に臆病者。好みやこだわりが強い。手先も器用で何でもこなすタイプ。ロシア正教会の敬虔な信徒で、一年の殆どは動物性のものを食べず、日本食は昆布だしと醤油にこだわる。家にはイコンや祈りの道具がある。居候のQには、イコンや祈りの道具に触れることと、祈りの途中に騒ぐことを禁止しており、これらを破ると本気で殺すと脅している。基本的にはキレイ好きのミニマリストで、部屋が汚れることを嫌う。物が少ないほうがいざという時にも逃げやすいという理由もある。Qを住ませている理由は、断ったら常に暗殺に気をつけなければいけないから。仕事ができる程度の練度で言えば15カ国語以上を話せる。さらに、大型トレーラー、バイク、セスナ、小型船舶など、多くの乗り物の操縦技術がある。機嫌がいいと聖歌を口ずさむ", "参戦理由": "分け前を条件に参加。分け前は30%", "バックボーン": "生まれたときから両親はおらず、教会の孤児院で育つも、10歳の時にマフィアに教会を燃やされる。10歳で立ち向かった気概を評価され、皮肉にも仇のマフィアに育てられる。仕事を手伝いながら実力をつけ、内心は臥薪嘗胆の思いで耐えるうちに表情が乏しくなった。21歳でマフィアのアジトを燃やして復讐する。マフィア時代に、縁のあったサムを頼って、貿易業の外国語教育として専門職の就労ビザを取得して、日本に渡航。自衛のために、B-P連合と個人契約している。現在は国籍を取得しており、日本人になっていると同時に、無職になっている。"}}, {"team": "bjb", "name": "Timothy Trevor", "jp": "ティモシー・トレヴァー", "fields": {"ポジション": "シールド", "二つ名": "ポン引き", "あだ名": "Tim (ティム)", "年齢": "20", "身長": "171cm", "好きなもの": "兄ちゃん、虫の図鑑、コーラ", "嫌いなもの": "苦いもの、無粋なヤツ", "趣味": "ギャンブル", "特技": "食べられる草がわかる", "座右の銘": "罪のないものをいじめるな", "職業": "ヘミング組 使い走り", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "なし", "部活": "なし", "酒": "体調が悪くなるので苦手", "タバコ": "タバコは吸わないが、タバコのようなものを頻繁に吸っている", "髪型": "髪をセルフカットしており、ガタガタのパッツン前髪に、右側がガッツリ刈られており、左側は伸びており、後ろは束ねているという奇抜な髪型。髪色は安物のブリーチで脱色したオレンジがかった色で、根本は黒く、プリンになっている", "顔": "たれ眉で、目は虚ろなことが多いが、表情は豊か。眉毛に剃りが入っている", "身体的特徴": "少し痩せているが、中肉中背の範囲", "服装": "通年でよれた長袖Tシャツに、オーバーサイズのダメージジーンズ。半袖は着ない", "アクセサリー": "ネックレスをいつも3本以上かけていて、チェーン付きの指輪を愛用", "ピアス": "右耳に4つ、口に3つ", "タトゥー": "首にはヘビ、右手の甲にはドクロ。左手の甲には空き缶、左手の指にはPINEというタトゥーがあり、左手はいずれも自分で彫ったため、下手。なお、本人はPAINと彫りたかった", "概要": "生粋のサディストのジャンキー。虫が好きだが、見ているとキュートアグレッションで殺してしまうので、自主的に避けている。虫の図鑑をよく読んでいるが、文字は6割くらいしかわかっていない。抑制系の薬物の影響で普段はぼーっとしているが、切れると急に落ち着きがなくなったり、感情の起伏が激しい。基本的に幼く、年齢に比べてかなり子供っぽい言動が目立つ。生活能力や、金銭管理はできておらず、ポンコツ。ヘミング組の使い走りと、万引きで生き延びている。ギャンブルも好きで、パチスロと競馬が好き", "参戦理由": "楽しそうなので参加を決定。分け前は15%", "バックボーン": "生まれたときから、母親は様々な男と遊び歩いており、3つ上の兄だけが家族であり、世界のすべてだった。虫を殺さないのは、兄のいいつけを守っているから。かつて、兄がコーラを飲ませてくれて、「この飲み物の味は、金持ちも、大統領も、僕たちも変わらない」と教えてくれてから、コーラが好き。15歳の時、母親が付き合っていた男はDV気質で、常に母や自分をいじめていた。ある日、兄は自分を庇って、カッとなった父親に嬲り殺される。その怒りで父親を殺し、DVを受けていた母親が喜ぶと思ったが、母親はなぜか激怒。そのまま、勘当される。兄は生前、自分のために私物をすべて質に出していたため、形見はなかった。行く宛がなくなり、ホームレスとして暮らしていたところ、マフィアに下っ端兼客として拾われる。今は寝るだけのボロアパートを借りている。"}}, {"team": "bjb", "name": "Samuel Steele", "jp": "サミュエル・スティール", "fields": {"ポジション": "バック", "二つ名": "支配人", "あだ名": "Sam (サム)", "年齢": "41", "身長": "175cm", "好きなもの": "ジャズ、カクテル、スポーツ観戦", "嫌いなもの": "汚い場所、おべっか、やかましい客、頭の悪い女、パフォーマンスの激しいバーテン", "趣味": "貯金、一人の晩酌、賭け麻雀、レコード収集", "特技": "暗算", "座右の銘": "禁止されることには、禁止されるほどの利点がある", "職業": "SAPPHIRE MOON オーナー兼バーテンダー", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 私立大学 経済学部", "部活": "中学は軟式、高校は硬式のテニス部。大学ではサークル無所属", "酒": "酒は味を楽しむ主義で、味や香りがわからないほど飲むことはなく、嗜む程度", "タバコ": "喫煙者 使用アイテム * 時計: シチズン 「レグノKL7」 * タバコ: ブラックストーン・チップ・バニラ", "髪型": "バーバースタイルのツーブロックのサイドパート", "顔": "平行眉に眠そうな目とニコニコした口元。アンカースタイルの口ひげ。軽い近視で銀縁メガネをかけている", "身体的特徴": "平均的な成人男性の体格", "服装": "白シャツ、黒ベスト、黒の蝶ネクタイ、黒ズボン、革靴という、王道なバーテンダースタイル。私服もシャツやスラックスと、同系統。腕にはスリーブガーターをつけている", "アクセサリー": "なし", "ピアス": "なし", "タトゥー": "なし", "概要": "人通りの少ない小道にある小さなジャズバー「SAPPHIRE MOON (サファイア・ムーン)」のマスター。従業員はいない。昔は生演奏が聞けるバーだったが、高級キャバレーにバンドを引き抜かれ、グランドピアノだけが残ったステージがある。現在はレコードを再生するジャズバーになっている。守銭奴で金に汚く、金を信じて人を信じない。かといってケチではなく、長期利益を特に重視し、ボッタクリなどの高リスクな短絡的な手段は嫌い、投資や商売を好む。賭け事は好きだが、小さな勝ちをちまちま拾う堅実な姿勢は仲間から煙たがられている。学生時代にやっていたテニスは好きで、現在も大きな大会は観戦している。野球、サッカー、ゴルフなども観戦する。バーテンディングの腕は確かで、カクテルから特性の混成酒まで幅広い知識と技術を持つ。ジャズの選曲も気が利いているが、マイナーなものよりは名盤を好んでかける。フードの腕は凡庸で、本人曰く及第点だが、ローマ曰く「家庭で出れば文句なく食えるが、金を取れるレベルではない」という、不味くはないが美味しくないレベル。やや潔癖症の気がある。金の失敗がないように、頭をクリアにしたいので、薬物は一切やったことがなく、人間不信なので、騙されないように一人の時しか酒は飲まない。自分用のブラックストーンは少し高いので、Qに渡す用のキャメル・クラフトも持っている。BLDをQに持ちかけた人物", "参戦理由": "一番大きな分け前を条件に参加。分け前は35%", "バックボーン": "裕福な放任主義の実業家の家に生まれるも、そのせいで周りにはお世辞を使う媚び屋しかおらず、人間不信になる。大学を言われるがままで卒業するも、自分の能力で親の会社を継いでも、さほど稼げないと気づく。抑圧されたことと、放任主義に起因して、稼ぎを求めてマフィアの道へ。以降10年間、ヘミング組で金回りを計算する役割で幅を効かせていくも、部下が増えるにつれて、おべっかが面倒になり、顧問役としての力添えを条件に穏便にやめる。現在も、薬物や武器の流通に一定の影響力がある"}}, {"team": "oreco", "name": "Ezra Emerson", "jp": "エズラ・エマーソン", "fields": {"ポジション": "ヘッド", "二つ名": "ラム", "あだ名": "Ez (エズ)", "年齢": "24", "身長": "153cm", "好きなもの": "カワイイもの、甘いもの、エズラーのみんな", "嫌いなもの": "ゴキブリ", "趣味": "エゴサ、ショッピング、スケッチ", "特技": "軟体、激辛料理を食べること", "座右の銘": "追うことに懸けると、追い抜けない", "職業": "動画配信者、EaZy Cute デザイナー兼プロデューサー、モデル", "人種": "日本人", "国籍": "日本", "使用言語": "日本語。英語と韓国語は旅行に行ける程度", "最終学歴": "A区内 服飾専門学校", "部活": "中高共に空手部", "酒": "あまり強くはない。甘くて弱いものを好む", "タバコ": "吸わない", "髪型": "緩いパーマのボブカット。髪色は明るめのオレンジ。サイドバングには長めのエクステをつけている。天然パーマだが、地毛はかなりキツいスパイラルカールなので、緩いパーマに矯正している", "顔": "短めの眉毛と大きな猫目が特徴。丸くフェミニンな雰囲気の顔", "身体的特徴": "背が低く、全体的に小さいが、体は引き締まっており、脱ぐと割とゴツい", "服装": "羊の角がついたバケットハットがトレードマーク。服装はコロコロ変わるが、フェミニンな可愛めのストリート系が多い。トレンドも気にしつつ、自分のセンスを優先する。体型を隠すためにオーバーサイズを好む", "アクセサリー": "時々メガネをかける。大きめのウェリントンが多い", "ピアス": "耳に左右1個ずつ", "タトゥー": "なし", "概要": "インフルエンサーで、商品紹介、動画配信、雑誌のモデルで生計を立てている。最近では、有名ブランドである「TRY IT」の派生アパレルブランドである「EaZy Cute」のデザインとプロデュースも行っている。ファンの総称はエズラー。あざとい性格で、アンチも多いが、メンタルが鋼なのでスルーしており、ダメージはない。処世術に長けており、炎上対策や言葉選びに余念がない。トレンドについていくよりも、トレンドを引っ張るを信条に、チャレンジングなファッションも着こなすが、時々コケる。コケた時も、ドジっ子キャラで切り抜けている策士。キャラクターを保つことに全力を尽くしており、バレなさそうなことでもグレーなことには手を出さない。なお、ゴキブリ嫌いはキャラではなく、本当に嫌い。軽い近視で、コンタクトが必須。父親のことは好きではなく、ほぼ絶縁状態だが、母親には時々はがきを送っている。可愛いものやフェミニンファッションを好むため、トランスジェンダーに間違われるが、性自認は完全に男性。時々方言が出る。空手は実は黒帯。お酒が強くないので、失言を避けるために、早めに演技で大げさに酔ったように振る舞う", "参戦理由": "自身のブランドの親会社であるTRY ITがリドラのマネーロンダリングに関与していることを知ったロブレスファミリーの一部から、脅迫を受けており、それらを水銀の王冠を利用して潰すため", "バックボーン": "南部地方(中国地方から九州地方にあたる)の生まれ。空手家の厳格な父を持ち、裕福ではあったが、スパルタで厳しく指導された。昔から可愛いものが大好きで、おしゃれにも興味があったが、父親はステレオタイプな日本男児らしさを重視しており、高校までは、髪は短髪、アクセサリー禁止、コンタクト禁止で育つ。その厳格な父の手前、雑誌を隠れて読むしかできなかった。大学の心理学部に入ってA区へ上京し、一人暮らしを始めると、遅めの反抗期を迎える。盛大な大学デビューでおしゃれを始めると、大学を一年で勝手に退学。服飾系の専門学校に入学する。奨学金を利用しながら、切り詰めた生活、さらに過密スケジュールでのアルバイトと膨大な課題をこなす覚悟を知った母親が、父親を説得して、最低限の仕送りと学費援助を受ける。それでも、父親のプライドとして、決して多い援助ではなかったため、アルバイトと節約は必須の下積み時代だった。その時から活動は開始しており、着実に人気を得ていくと、22歳の時に初のバズを記録し、一気に有名人に。卒業を期にフリーランスとなり、程なくアパレルのプロデュースを開始する"}}, {"team": "oreco", "name": "Finn Fiedler", "jp": "フィン・フィードラー", "fields": {"ポジション": "ソード", "二つ名": "ピーコック", "あだ名": "Finny (フィニー)", "年齢": "26", "身長": "181cm", "好きなもの": "音楽、サウナ、テキーラ、ファンのカワイイ女の子", "嫌いなもの": "むさ苦しい野郎、面倒なブス", "趣味": "ナンパ", "特技": "気になるならベッドで確認してみる？", "座右の銘": "カッコつけるのは、カッコいい自分が好きだから", "職業": "CoK2 作曲兼ベース兼サブボーカル", "人種": "父親がドイツ人、母親が日本人のハーフ", "国籍": "日本", "使用言語": "日本語、ドイツ語、英語", "最終学歴": "A区内 美術大学 音楽学部 器楽科 弦楽器専攻", "部活": "中高共に吹奏楽部。コントラバス担当", "酒": "異常に強い。度数も量も他人に負けたことはない", "タバコ": "愛煙家 使用アイテム * タバコ: KOOL", "髪型": "長めの髪にオレンジのインナーカラーで、濡れ感のあるパーマ。演奏中はおろしているが、休日は束ねている", "顔": "彫りが深くハッキリとしており、鼻が高く、タレ目でつり眉", "身体的特徴": "綺麗で浅黒い肌に彫りの深い綺麗な筋肉。肩幅が広く、ウエストは細めのフィジーク系の筋肉", "服装": "演奏中の衣装は素肌にスタッツ付きの革ジャンで、前を空けた大胆なスタイル。スキニーな革のパンツにブーツという真っ黒な服に、シルバーアクセサリーがアクセント。休日は柄のある開襟シャツにオーバーサイズのジーンズが多い", "アクセサリー": "チェーンのネックレスは、プライベートでも使うが、演奏中よりは控えめなデザインが多い。左右の人差し指、中指、小指にリング", "ピアス": "耳に2つずつ", "タトゥー": "背中の腰あたりにキスマーク", "概要": "インディーの地下バンド「CREST of K2(CoK2)」の作曲担当。ベース兼サブボーカル。CoK2はロックとヒップホップを融合させたバンドで、フィニーはサブボーカルなので、主にラップパートを担当する。インディーで母数が少ないので、アンチも少なく、信者の比率と濃さが目立つ。ナルシストで自己中心的。フィニーというあだ名にこだわり、フィンと呼ばれるとムッとする。とにかくモテるので、ファンの子を取っ替え引っ替えに食い荒らしてる。元々、クズキャラで浸透しており、浮気は周知の事実だが、全員に自分が一番の女だと思い込ませている。普段はワイルド系だが、裏では湿っぽいキザな言動も多い。女性好き自体は本心だが、基本的に女性を深く信用しない。ブスは嫌いと公言しているが、どんな見た目や年齢であっても、特定の女子に向かってブスと言ったことはない。男性へは徹底して塩対応。人を見る目が優れており、面倒なことになりそうな子を本能的に避けている。また、未成年は絶対に手を出さないポリシーで、うまくあしらう。男であれば盾にして逃げるのも厭わないが、女の子は女児でも老婆でも見殺しにできない。理由は、女を見殺しにする奴は嫌いだし、自分を嫌いになりたくないから。現在はバンドの収入に加えて、ファンからのお布施とプレゼント転売で小遣いを稼いでいる。フィニーは、著作権印税で他のメンバーよりも少し収入があり、バイトはしなくても生活は十二分に成り立つ収入があり、貧困生活ではない。パチスロも収入源になっているが、もちろん負けることも多々ある。寝食はほぼヒモ状態で、女性の家やホテルを転々としている。本来の住所はボロアパートで、生活の形跡がないほどに何もない。100円ライターとミントタブレットを常備", "参戦理由": "最初は断ったが、ヤバい世界の絶世の美女を侍らせられるという誘い文句を断れず、エズに丸め込まれて承諾", "バックボーン": "父親がドイツ人の音楽家で、オーケストラでも活躍するチェロの奏者。かなりのお坊っちゃんで、子どもの頃から厳しい音楽の英才教育を受けており、絶対音感がある。あまり優しい親ではなく、一般的な愛を受けなかったことで、愛への認識がこじれている。美大に入り、ドイツ留学もしたが、お堅い音楽が嫌いで、卒業してすぐに両親と絶縁。それを機にアンダーグラウンドな方向に逃げていく。バンドハウスやクラブに通い、CoK2のメンバーと出会う。当時のCoK2は底辺も底辺で、ベースにも抜けられ、お客もガラガラだったが、曲と音作りがダサいだけで、技術は中の上程度にはあったので、フィニーが作曲とSNS運用を手掛ける。すると、人気が上昇し、インディーズながら、500人規模の会場ならほとんど埋まるようになってきており、その界隈ではかなり知られてきているが、メジャーデビューすると派手に遊べないので、インディーの伝説ポジションを狙っている"}}, {"team": "oreco", "name": "Hwang Hyun-woo", "jp": "ファン・ヒョンウ", "fields": {"ポジション": "シールド", "二つ名": "ディア", "あだ名": "Hyun-woo (ヒョンウ)、Hyung (ヒョン)", "年齢": "27", "身長": "184cm", "好きなもの": "ファッション誌、フルーツ、アイスチャイティーラテ低脂肪乳変更", "嫌いなもの": "雨の日、激しいスポーツ、憐憫", "趣味": "雑誌を読む、読書、勉強", "特技": "努力", "座右の銘": "醒める夢は見せない。自分自身が夢になれば", "職業": "ファッションモデル", "人種": "韓国人 75%、日本人 25%のクオーター。母方の祖母が日本人", "国籍": "韓国", "使用言語": "日本語、韓国語。TOEIC 920点", "最終学歴": "ソウル内 私立大学 国際通商学部", "部活": "事務所の練習生", "酒": "付き合いで少しなら飲む", "タバコ": "吸わない", "髪型": "長めのエアリーなセンターパートに前髪だけ細めのオレンジメッシュ", "顔": "太めの並行眉に長いまつげと大きな瞳。鼻筋が綺麗で高い鼻と、薄めの唇", "身体的特徴": "痩せしているが、雰囲気よりも筋肉がある。肩幅はやや広めでしっかりとした骨格。服を脱ぐと、背中に大きな瘢痕になった火傷跡がある", "服装": "服装はワイシャツとスラックスを主体にキレイめをメインにしているが、ストリートやフェミニンも着こなす。プライベートでは、ハイブランドは着ない", "アクセサリー": "TPOを意識しつつ、基本は控えめに", "ピアス": "なし", "タトゥー": "なし", "概要": "イケメンで完璧な王子様系ファッションモデル。SNSやメディア露出が最低限で、生活感がなくて、プライベートが謎なことで有名。自分にだけ完璧主義な努力家で、自分に厳しく他人に優しい。ややネガティブな面もあるが、押し殺して抱えがちな性格。決めたことには頑なで、決して曲げずにやり通す。どちらかといえば計画して行動する方で、突発的なオーバーワークはしない。基本はヒョンウと呼ばれているが、チームメンバーには名前との掛詞でヒョンと呼ばれている。日本が気に入り、国籍取得を考えている。韓国名は황 현우(黄 玄優)と書く", "参戦理由": "過去の隠匿を完全なものにできるという誘い文句で承諾", "バックボーン": "幼少期からアイドルに憧れ、恵まれた容姿と体格、加えて本人のたゆまぬ努力によって、練習生としても順調だった。しかし、それを妬んだ高校の同級生によって、やかんの熱湯を背中にかけられて火傷を負う。それにより、激しいダンスが難しくなった上に、見た目的にも難があるため練習生を契約解除される。その後、ヒョンウは転校。大学に進学し、初めての彼女ができるも、初めての夜で背中の火傷を見せると嫌われてしまう。2年生から休学して、4級で兵役を終えると、24歳で卒業し、就労ビザで母方の祖父母の実家がある日本へ。一般的な就労を考えていたが、たまたま中堅のモデル事務所にスカウトされ、芸能に興味があったので挑戦。小さな写真でも読者の反応は好調で、正規契約へ。事務所も傷や辛い過去についての守秘を最優先に、ミステリアスキャラで売ってくれて、少しずつ頭角を現しだす。しかし、そのキャラクター故に、プライベートや過去のネタを表裏問わず狙われており、特に兵役が4級であったことは、できるだけ知られたくない"}}, {"team": "oreco", "name": "Gideon Gallo", "jp": "ギデオン・ガロ", "fields": {"ポジション": "バック", "二つ名": "ホーネット", "あだ名": "Giggllo (ギグロ)", "年齢": "20", "身長": "176cm", "好きなもの": "ハイブランド、エナジードリンク、スポンサー", "嫌いなもの": "凡庸なもの、思慮の浅い方々", "趣味": "古着屋巡り、食べ歩き", "特技": "早口言葉", "座右の銘": "嫌な奴は大抵可哀想な人だ", "職業": "大学生 動画配信者 トラックメイカー", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 公立大学 人文学部 哲学科 東洋哲学専攻 在学中", "部活": "中学は帰宅部が無かったため、美術部の幽霊部員。高校は帰宅部", "酒": "一般的な程度に飲む方。チューハイが好き", "タバコ": "非喫煙者だが、Vapeユーザー 使用アイテム * 腕時計: Core Time2 * Vape: RELX Creator Yellow * リキッド: りきっどや バニラタバコ、エナジードリンクメンソール、ブルーベリー極メンソール など", "髪型": "ハイトーンオレンジのテクノカットにブルーのメッシュを入れた派手髪", "顔": "切れ長のつり目と並行眉。口元はニヤニヤしており、バカにしているように見えるが、元からそういう顔", "身体的特徴": "痩せ型で、肩幅が狭く、なで肩", "服装": "白ベースのモード系ファッションを好んで着る", "アクセサリー": "メガネをかけていることが多いが、度は入っていない。右手の甲に電波塔の地図記号をアレンジした、トレードマークのタトゥーシールを貼っている", "ピアス": "右耳に一つ", "タトゥー": "なし", "概要": "動画配信者で、Gigglloは活動名。メインチャンネルの登録者数は80万人。最初はトラックメイクやDJプレイなどの音楽活動と、趣味のガジェットやファッションを紹介するVlogをメインに活動していたが、作業配信の喋りの上手さが話題になり、だんだんとプライベートを公開するようになる。ゲームや楽曲制作をしながら視聴者と雑談する配信が人気。国民的な有名人ではないものの、それだけで贅沢に生活できるレベルの収入もある。物腰は柔らかいが、毒舌に分類されることもある。直接的な悪口は言わない皮肉屋で、少しドライな雰囲気。恨みはそれなりに買っているものの、決定的にアウトなことには徹底的に言及を避ける処世術と、そもそものキャラクターによって許されている状態。スポンサーを露骨に意識したり、尖ったハイブランドが好きなどの外聞が悪い面はある。部屋にはモノが多いが、キレイ好きで、頻繁に掃除や整理整頓、断捨離をしている。服以外は、なにかと使用するものにこだわりが強く、一部の気に入ったものは使い続ける。現在は大学生で、見た目が派手なので学校も名前もなんだかんだバレているが、本人はあまり気にしていない。セキュリティ意識は強く、オートロックや二重ロックなど、バレているからこその対策を行うタイプ。暇があればネサフとエゴサをしており、アンチは歯牙にもかけない。頭の回転はかなり速く、成績も優秀な方。その賢さ故に同等に見られる他人が周囲にはおらず、時に孤独感を感じることがある。また、何かを成す人に、なにかと暗い過去や挫折を求める社会に疑念があり、同時に、ほとんど悩みがないことにインフルエンサーとしてのわずかな劣等感がある。", "参戦理由": "二つ返事で了承。人生経験のために参加すると言ったが、実際はエズが何かを隠していることに気づいており、手助けのために力を貸したいと思っている", "バックボーン": "基本的には順風満帆な人生を送っている。寺の息子に生まれ、聡明な父親に優しく育てられる。父は度々ギグロの慧眼に驚かされており、僧になれば素晴らしいことを成すと感じていた。しかし、ギグロはその達者な口で父を言い負かしては、奔放に成長していき、今に至る。口にはしないが、父のことは尊敬しており、日本の大乗仏教のルーツと、その周辺を仏教という枠に囚われずに学ぶために、東洋哲学を専攻にしている"}}, {"team": "moss", "name": "Ian Irons", "jp": "イアン・アイアンズ", "fields": {"ポジション": "ヘッド", "二つ名": "金将", "あだ名": "Ian (イアン)", "年齢": "48", "身長": "178cm", "好きなもの": "バイク、タバコ、革製品", "嫌いなもの": "マフィア、汚職", "趣味": "旅行、ツーリング", "特技": "整理整頓", "座右の銘": "正義は免罪符ではなく、行動の責任は自分にある", "職業": "警備員", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 普通高校 卒業", "部活": "中高ともに部活のかわりに柔道の道場に通っていた", "酒": "平均よりは多少強い。泥酔するまでは飲まない。ビール、日本酒、焼酎を好む", "タバコ": "缶ピースを箱に移し替えて吸っている 使用アイテム * 腕時計: CASIO 「F-91WM-7AJH」 * タバコ: ショートピース * バイク: ホンダ 「NT1100」 中古", "髪型": "ソフトな角刈り", "顔": "太いつり眉で、強い眼力の厳格な顔", "身体的特徴": "かなりガタイが良く、威圧感がある", "服装": "ワークキャップとデニムパンツを愛用している。靴は運動靴が多い。バイクに乗る際は、革ジャンとブーツが多い", "アクセサリー": "腕時計以外はつけない", "ピアス": "なし", "タトゥー": "なし", "概要": "元警察官で、交通機動隊の白バイ隊員だった。現在はイベントなどの警備会社で働きながら慎ましく暮らす。閑散期には長期休暇を取ってバイクで遠乗り旅行するのがお決まり。運転技術の高さは言うまでもなく、ゴールド免許。家事炊事は得意で、几帳面で綺麗好き。チームメンバーは子供のような存在だが、それ故に厳しい。物言いはキツイが、不器用なだけで情に厚い。感情は人並みにあるが、顔には出にくいポーカーフェイス。最近は新聞を読む際に老眼鏡が手放せなくなっている。タバコのために安いオイルライターを長年使っている", "参戦理由": "独自の情報網からBLDの情報を掴み、自分がマフィアの頂点になって、憎きマフィアを全て消し去るという正義を掲げ、参加を決める。", "バックボーン": "バイクのサーキットオーナーの父を持ち、幼い頃からバイクに触れ、オートレーサー顔負けの英才教育を受ける。人一倍正義感が強く、学校でもリーダーを任されることが多い役回り。中学生から警察官の道を志し、柔道を始め、高校を出ると、かねてから目標だった警察官を目指すため、警察学校へ。順調に卒業し、交番に勤務。警察署の交通課を経た後、24歳で白バイ隊員になる。柔道四段、全国警察逮捕術大会個人入賞、全国白バイ大会・個人総合優勝などの記録を残す。拳銃の腕は傑出してはいないが、もちろん警察官として必要な技術は習得している。34歳、巡査部長になった頃。警察学校時代からの親友、刑事課のマイケル警部補がマフィアのメンバーが運転するトラックに撥ねられ亡くなった。マフィアのヘロイン輸入路の捜査中だった。明らかに故意である証拠が揃っているのにも関わらず、余罪の追及すらなく量刑は過失運転致死にとどまった。ヘロイン取引に間接的に関わっていたマフィアが、警察上層部や司法関係者と繋がっており、口出しをされたのだという。憤慨したイアンは警察を退職。それから少し後、マイケル警部補の親族から連絡があった。彼には5歳の息子、ジムがいた。親権を受けたジムの祖父母は、5歳のジムをこれから育てる自信がなく、マイケル警部補も信頼し、ジムもよく懐いているイアンに預けることにした"}}, {"team": "moss", "name": "James Jones", "jp": "ジェームズ・ジョーンズ", "fields": {"ポジション": "ソード", "二つ名": "香車", "あだ名": "Jim (ジム)", "年齢": "19歳", "身長": "191cm", "好きなもの": "正義、特撮ヒーロー、努力、根性、腕時計", "嫌いなもの": "人を大切に出来ない人、交通マナーの悪い人、マフィア", "趣味": "自分磨き", "特技": "動物と赤ちゃんに好かれること", "座右の銘": "手の届く範囲にいる人は、必ず助ける", "職業": "大学生", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 公立大学 法学部 在学中", "部活": "中学は柔道部、高校はレスリング部", "酒": "未成年なので飲まない", "タバコ": "未成年なので吸わない 使用アイテム * 腕時計: CASIO 「GSHOCK GA2100」", "髪型": "スポーツ刈りで、サイドを短く刈り込んでいる", "顔": "はっきりした顔立ち。眉は少しいかついが、いつも笑顔で、タレ目で目元は可愛げがある", "身体的特徴": "肩幅がかなり広く、重量感と厚みのある見た目", "服装": "カーゴパンツやウィンドブレーカーなど、アウトドア向きのファッションを好む。デニム系も好きで、愛用している。あまり派手な格好はしない", "アクセサリー": "腕時計以外はしない", "ピアス": "なし", "タトゥー": "なし", "概要": "法学部に通う大学生で、将来は弁護士を目指している。とにかく真面目で愚直な好青年。根性論を主軸に生きており、努力と根性が口癖。やや暑苦しいが、基本的には賢くていい奴なので、友人は多い。人を見下したり差別しないことを心がけている。基本的には一日中、武術と勉強に打ち込んでいるが、本人はそれ自体が趣味らしい。最近は、美容にも興味があり、スキンケアを頑張っている。休憩時間は、音楽を聞いたり、特撮の録画を見たり、高級腕時計の雑誌を眺めている", "参戦理由": "イアンの頼みと安定した治安のためならと承諾", "バックボーン": "自分を出産した際に母を亡くし、シングルファーザーの警察官の息子として生まれる。しかし、5歳の時に父親を亡くし、イアンの元で育つ。正義感が強く、ヒーローに憧れる幼少期を過ごすも、思春期になるにつれ、悪への復讐心が増していき、貪欲に強さを求めるようになる。イアンに教えを請いながら、過剰なまでの努力と、目覚ましい成長を見せる。中学生の時、学校でいじめっ子を殴り飛ばし、問題になる。イアンは、将来を案じてジムを厳しく諭し、ジムは正義について深く考えるようになる。その結果、犯罪者更正に尽力したいと考えるようになり、今の性格に落ち着いた"}}, {"team": "moss", "name": "Luca Leonardi", "jp": "ルカ・レオナルディ", "fields": {"ポジション": "シールド", "二つ名": "飛車", "あだ名": "Luca (ルカ)", "年齢": "24", "身長": "185cm", "好きなもの": "特になし", "嫌いなもの": "特になし", "趣味": "特になし", "特技": "特になし", "座右の銘": "特になし", "職業": "板金工場勤務", "人種": "父親がイタリア人、母親が日本人のハーフ", "国籍": "日本", "使用言語": "日本語、イタリア語。どちらも得意ではない", "最終学歴": "中卒", "部活": "中学校では帰宅部", "酒": "言われたら言われただけ飲む。体質的には酒に強く、本人は酔っていることがわかるらしいが、酔っても他人には違いがわからない", "タバコ": "言われたら吸う 使用アイテム * 腕時計: シチズン 「Q&Q D07A-001VK」", "髪型": "シンプルなサイドパート", "顔": "無表情で、彫りの深い顔。タレ目タレ眉でまつ毛が長い", "身体的特徴": "足が長く、肩幅が広めで、スタイルがいい。スラリとしており、人並み外れるほどの厚みはないものの、骨太で筋肉も多い", "服装": "シャツとスキニーパンツの服装が多く、基本的には無地", "アクセサリー": "腕時計以外つけない", "ピアス": "なし", "タトゥー": "なし", "概要": "機械のように冷静な性格。幼少期のストレスによって自分の意思や好みをほとんど失っている。倫理には従わず、自分が認めた主人の指示に必ず従うというシンプルな行動原理で動く。現在の主人はイアン。主人以外の命令には決して従わず、主人が不在だと手が付けられないこともある。主人のメリットになる場合は主人以外の命令も柔軟に聞き入れるが、優先順位を明確に持っている。命令にないシチュエーションでは、主人のメリットを考えつつ、自主的な行動を取ることもできる。工場勤務で、金属加工を行っている。普段から自我は薄く、命令がない日は、瞑想をして過ごす。自称する特技は無いが、特異な体質がいくつかあり、体内時計が優れており、長時間であっても誤差1.2%以内で測れ、目覚ましをかけずに、全く同じ時間に起きることができる。危険に直面すると、基本的には自衛行動を取るが、自分が死ぬことが主人のメリットになる場合は、犠牲になることや、自害すら辞さない", "参戦理由": "イアンの命令なので承認", "バックボーン": "日本に住んでいたイタリア人マフィアが国籍取得のために婚姻した女性との間に生まれる。ネグレクトと虐待を受けつつ、8歳まで無戸籍のまま育つ。8歳の時、父親が危険運転で逮捕される。母親はその事故で死亡。両親を逮捕した人物がイアンだった。その時、自分の人生で最も強い人間がイアンになり、イアンを主人と決める。児童養護施設に預けられ、イアンが何気なく最後に残した「施設や学校の人間の言うことを聞け」「お前は犯罪を犯すな」という言葉を、命令として守りつつ、学校に通う。言うことを何でも聞くロボットのような不気味さがあり、友達はいなかったが、本人は気にしてはいなかった。中学を卒業すると工場勤務を始める。18歳で施設を出ると、次の命令を聞くために、裏の情報網を頼ってイアンの所在を調べ上げ、コンタクトを取る。イアンも、罪悪感からお節介を焼いてしまい、実質的に父親のような存在になる"}}, {"team": "moss", "name": "Keiichi Kato", "jp": "ケイイチ・カトー", "fields": {"ポジション": "バック", "二つ名": "桂馬", "あだ名": "Kay (ケイ)", "年齢": "36", "身長": "176cm", "好きなもの": "仁義、ド派手、時代劇", "嫌いなもの": "喧嘩、薬物", "趣味": "ドラマ鑑賞", "特技": "忍術、運転", "座右の銘": "形式に囚われず、本質を見据えよ", "職業": "加藤一家 8代目組長", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "中卒", "部活": "中学校では帰宅部", "酒": "かなりの酒豪で、無類の酒好き。強い以上に調子に乗って飲みまくるので、泥酔することもしばしばある", "タバコ": "愛煙家 使用アイテム * 愛車: ダイハツ 「ミラジーノ 660 ミニライトスペシャルターボ 4WD」 カスタム済み * 腕時計: ロレックス 「デイデイト」 文字盤はシャンパン、10Pバゲットダイヤ仕様 * タバコ: ショートホープ", "髪型": "黒髪で、緩めのリーゼントヘア", "顔": "やや釣り目で、少しタレた眉。顔自体は、あまり特徴がない", "身体的特徴": "やや筋肉質だが、中肉中背の範囲", "服装": "いつも大抵は作務衣にニッカポッカに足袋、寒い時は羽織という奇抜なファッション", "アクセサリー": "黄色がかったサングラスに、右手には金のブレスレット、首にはゴールドチェーン", "ピアス": "空いているのは左右に1つずつ。イヤーカフを多用する", "タトゥー": "ヤクザではあるが、伝統的なルール上、なし", "概要": "加藤一家の8代目組長であり、加藤陰陽流忍術の37代目宗家。伝統名は圭一。加藤一家は、無意味な暴力やカタギへ迷惑をかけることを嫌い、薬物を唯一の御法度と定める。ふざけたように見えて冷静で狡猾で、結果を求める野心家。普段はズボラで、何かと雑だが、やる気がないだけで、やろうとすれば、かなり器用。意外と根は真面目で、義理人情を重んじる。声が大きく、派手好きで、目立ちたがり屋。地域の住民との関係は良好で、ご当地キャラクターのような存在。見た目は派手だが、れっきとした忍者であり、現実的な忍術を使う。あくまで、武芸、兵法、サバイバル術としての忍術を修めているため、魔法のような忍術が使えるわけではない。趣味嗜好が渋いため、実年齢よりも老けて見られることを、実は少しだけ気にしている。右利きだが、両手で字が書ける。運転が好きで、走り屋をやっていた時代もある", "参戦理由": "イアンに頼まれて快く承諾するも、勝利した場合の青写真はイアンにも読めない", "バックボーン": "加藤陰陽流36代目宗家の兄の家に分家系長男として生まれるも、幼くして両親が離婚、父親の元で虐待を受けつつ育つ。6歳までマフィアとの関わりは薄かったが、6歳の時、父親が以前からの嗜癖であった薬物で逮捕され、同時に破門。孤立したケイを哀れんだ30代目が養子として宗家系に迎える。家族は人情と愛をもって、純粋な家族として受け入れてくれた。マフィアとしてのノウハウ、裏社会の構造、そして忍術について学び、頭角を現す。18歳で免許皆伝を拝領し、同時に37代目宗家、及び加藤一家8代目組長になる。養子から宗家になることは、特段珍しくなく、実力で36代目と高弟から推薦されているため、文句は出なかった。しかし、組長の転換期を狙った敵対組織によって、警察に違法な金の流れをリークされ、間接的な襲撃を受ける。組長であるケイを逃がすために区外へ逃亡中、巡回中の当時28歳のイアンと遭遇、職務質問を受ける。焦って攻撃を仕掛けた運転手が制圧されると、イアンに対し、サシでの勝負を仕掛ける。実力は拮抗するも、僅差でイアンを制圧する。しかし「犯人を無傷で制圧するために手加減をされた。最初から殺すつもりなら死んでいた」という理由でイアンを解放。同時に、イアンも「どんな理由であっても、今の状況では死んだも同然。温情の出頭を捕ったなんて恥ずかしくて言えない」として釈放"}}, {"team": "aude", "name": "Ulysses Underwood", "jp": "ユリシーズ・アンダーウッド", "fields": {"ポジション": "ヘッド", "二つ名": "皇帝", "あだ名": "Uly (ユリー)", "年齢": "17", "身長": "165cm (シークレットブーツ着用で170cm)", "好きなもの": "茶道、絵画、音楽", "嫌いなもの": "弱いものいじめ", "趣味": "芸術鑑賞、絵を描くこと", "特技": "ピアノ", "座右の銘": "Noblesse oblige (高い地位には責任が伴う)", "職業": "高校生", "人種": "父方がイギリス人と日本人の複雑な混血。母親はイギリス人", "国籍": "日本", "使用言語": "日本語、英語を喋り、フランス語を勉強中", "最終学歴": "A区内 私立高校 普通科 在学中", "部活": "中学校は陸上部、高校は茶道部", "酒": "未成年なので飲まない", "タバコ": "未成年なので吸わない 使用アイテム * 腕時計: グランドセイコー 「SBGW301」", "髪型": "ダーティブロンドの髪に、紳士的なサイドパート", "顔": "釣り眉にタレ目で、年齢に比べるとやや幼い顔立ち", "身体的特徴": "中肉中背よりは、一回り小さい程度。体格のバランスとしては一般的", "服装": "基本はダブルスーツ。ネクタイは季節や場所に合わせて多様に揃えている。靴は厚底を好み、基本的には5cmの底上げをしている", "アクセサリー": "左手小指に、シグネットリングをはめている。家紋は、「きのじ」に一本足した、「本」のような形", "ピアス": "なし", "タトゥー": "なし", "概要": "アンダーウッド家の生まれであり、アンダーウッド財閥御曹司。日英同盟時代から日本に根づき、世界大戦の際でさえ、日本に味方をした生粋の親日家のイギリス貴族。一度はイギリスを裏切ったとして、地位を落としたが、その精神性で再び日本財閥として成り上がった。そんな血筋の末裔とあって、高潔な思想と、日本への愛国心を持っている。親の七光りだと思われることが大嫌いな隠れ努力家。表では余裕綽々で傍若無人。真の紳士になりたいと思っており、ヴィニーやウィルを尊敬している。困っている人を見るととにかく放っておけない。ピアノやヴァイオリン、絵画などの芸術に精通しており、休みなく稽古に励んでいる。将来はフランスで絵画を学ぶために、フランス語を練習中。勉強や運動も優秀だが、突出した天才ではなく、芸術に関しても、決して要領は良くないが、とにかく努力することでカバーしている。泥臭い努力や悩みを見られるのは苦手で、悩みはヴィニーにしか話さない。常に自信を持った振る舞いだが、裏では抱え込むタイプ。成績は、なんとか平均よりは上でついて行っているが、レベルの高い高校なので、一般の平均よりはかなり優秀な部類。プロテスタントだが、そこまで熱心ではない。日曜日はヴィニーについていく程度", "参戦理由": "リドラの後継となり、父親の上に立ち、真のノブレス・オブリージュの世の中を体現するため", "バックボーン": "アンダーウッド稀代の名士といわれた、経営者の父を持ち、父に憧れて育つ。母は病弱で、一人っ子であることから、その重責を一手に受ける。幼少期は普通の少年で、幼少期から神童と謳われた父や、幼馴染のシャオと比べられ、劣等感を感じながらも、強い精神力で耐え抜き、見返すために人一倍努力を惜しまない性格になった。小学校から受験を受け、高校も指折りの名門私立に死に物狂いで入学。しかし、その頃、尊敬する父が、利権のためだけにリドラと手を組んでいることを知る。ノブレス・オブリージュを忘れた、その姿勢に失望し、父を超えることを強く決意する"}}, {"team": "aude", "name": "Vincent Vance", "jp": "ヴィンセント・ヴァンス", "fields": {"ポジション": "ソード", "二つ名": "節制", "あだ名": "Vinny (ヴィニー)", "年齢": "46", "身長": "179", "好きなもの": "歴史、香り高いもの、おかき", "嫌いなもの": "ゴーヤ、辛いもの", "趣味": "絵画鑑賞、教養の収集、資格勉強", "特技": "ブラインドテイスティング", "座右の銘": "礼節は印象を作り、印象は評価を作り、評価は人を作る", "職業": "ユリー専属のガヴァネス", "人種": "イギリス人", "国籍": "日本", "使用言語": "日本語、英語、フランス語、スペイン語。現在は中国語を勉強中", "最終学歴": "オックスフォード大学 歴史学部 美術史学 博士課程 修了", "部活": "中高のクラブではラグビーを嗜み、大学では本格的にラグビーをやっていた", "酒": "酒は味を嗜む程度に飲むが、アルコールにはやや弱い。ワインが好きで、味を楽しみたいので、酔わない程度に飲む", "タバコ": "嫌煙家で、タバコの煙があまり好きではない 使用アイテム * メガネ: Savile Row 「Warwick Palladium」 * 時計: ジャン・ピエール 「Half Hunter G151 Pocket Watch」", "髪型": "ブラウンの髪に、きっちりとポマードで固めたオールバック", "顔": "タレ目タレ眉で優しい顔。柔らかい表情", "身体的特徴": "肩幅が広く、ガタイはいい方だが、学生時代よりは一回り小さい", "服装": "シャツにベストとネクタイ、時にスリーピース。時計は、ベストのボタンにチェーンを繋いで、ベストのポケットに常備している", "アクセサリー": "基本的につけない", "ピアス": "なし", "タトゥー": "なし", "概要": "ユリーの専属ガヴァネスで、ユリーが2歳の頃から世話を担当している。元は美術史の研究者で、オックスフォード大学の講師だった。頭脳明晰で、語学も堪能。新しいことを知ることが好きで、常に何かを勉強をしたり、新しいスキルをつけようと貪欲に挑戦している。読書も好きだが、体験や感覚を重視しており、フィールドワークを好む。性格は非常に温和で、物腰が柔らかく丁寧。叱ることはあるが、怒鳴ることはなく、諭すような説教が多い。マナーにはやや厳しい。ユリーの規範でありたいという気持ちが強く、自分を甘やかすことがあまりない。味覚や嗅覚が非常に鋭く、お茶、ワイン、コーヒー、出汁などの、香り高く、機微と深みがある味わいの物を嗜むことを好む。刺激臭や味の濃いものは苦手。何かと凝り性で、こだわりが強いタイプ。最近、着々と老眼が進んでいることに、やや落ち込んでいる。プロテスタントで、日曜日は近所の教会に習慣的に顔を出している", "参戦理由": "参加を渋ったものの、ユリーの熱心な意見に共感し、承諾", "バックボーン": "イギリス、オックスフォードシャー州郊外に三人きょうだいの長子として生まれる。父親は、オックスフォード大学の人類学の教授で、外務省のマナー顧問。母親は元学芸員。両親共に非常に優しく、自由に育つ。特に障害もなく、ウェストミンスター校に入ると、かなりの努力もしつつ、傑出した知性でGCSEをオール9で突破、AレベルをオールA*と、輝かしい成績を残す。オックスフォード大学に進学し、ジャポニズムを研究、博士号を取得。十分なコネクションと、在学時の論文が十分に評価され、非常勤講師としてオックスフォード大学の講師になる。29歳の時、OBであるユリーの父親からガヴァネスとしてスカウトされる。そのカリスマ性と、日本文化に惹かれ、講師を辞めて、日本に移住。ユリーの身の回りの世話から教育まで幅広くを担当する。40歳で日本国籍を取得している"}}, {"team": "aude", "name": "Xie Xiaoyu", "jp": "シェ・シャオユー", "fields": {"ポジション": "シールド", "二つ名": "愚者", "あだ名": "Xiao (シャオ)", "年齢": "21", "身長": "180", "好きなもの": "自分", "嫌いなもの": "度を越した間抜け", "趣味": "ボードゲーム、ヘアケア", "特技": "苦手なことはない", "座右の銘": "僕が常に正しい", "職業": "Mリーガー", "人種": "漢民族", "国籍": "中国", "使用言語": "中国語、韓国語、日本語、英語、ラテン語、ドイツ語、フランス語、スペイン語、アラビア語、エスペラント語", "最終学歴": "A区内 私立高校 卒業", "部活": "中学は棋道部、高校は帰宅部", "酒": "好んでは飲まない", "タバコ": "喫煙者 使用アイテム * ナチュラル・アメリカン・スピリット オーガニック・リーフ ONE", "髪型": "長髪のストレートで艷やかな髪", "顔": "切れ長の目、細い眉、薄い唇。線の細い美形", "身体的特徴": "あまりガタイは良くないが、背は高い", "服装": "Tシャツにジャケットとジーンズがお気に入りのスタイル", "アクセサリー": "左手人差し指にXを模したゴールドの指輪。腕時計をつける際は右手につける", "ピアス": "右耳に一つ、Xを模したゴールドのピアス", "タトゥー": "なし", "概要": "中国名は謝 暁宇。高IQ、カメラアイ、洞察力を兼ね備えるギフテッド。非常に傲慢で、毒舌。他人を常に下に見ているが、その分他人同士を比較しない。最高位戦日本プロ麻雀協会所属のプロ雀士。天鳳位、新人王、最強位、最高位のタイトルを持っている。早上がりを主体とした、速攻を主に、鳴きとリーチの判断、点数状況による手の選択を得意とする。運動神経も良く、スポーツも万能。いわゆる学校の勉強も得意で、語学が特に堪能。芸術にも造詣が深く、楽器の演奏や、絵画もこなす。基本的には何をやらせても、すぐに習得する。コミュニケーションに難があり、友人はいないが、本人は全く気にしておらず、悩みは一切ない。ユリーとは幼馴染で、ユリーのことは、救いようのある間抜けだと思っている。左利きで、メモを鏡文字に書く癖がある。父親は仏教徒だが、シャオは無宗派", "参戦理由": "自分をヘッドにするならいいだろうと言ったが、ユリーとの勝負に負けて、このポジションでの参加を決める", "バックボーン": "上海に生まれる。幼少期から卓越した洞察力と、言語理解を見せ、WISCのスコアは160+になる。コミュニケーションにはやや難があったが、両親は優しく、できるだけ自由に育てる方針を取る。8歳の時、ボードゲームに興味を持ち、シャンチーを始める。父親は、アンダーウッド銀行の常務執行役員 東アジア本部長で、シャオが10歳の時に、A区本社の常務執行役員 国際統括本部長に昇進。単身赴任を予定するも、シャオは日本で将棋を打ちたいと駄々をこね、日本語が話せないと駄目だと言われ、2ヶ月半で日本語の日常会話を習得する。シャオは日本の小学校に編入するも、口の悪さで友達のできない日々を送る。見かねた父親が、上司であり、良き友人でもあったユリーの父親に相談。両親を通じてユリーと出会う。最初はユリーを馬鹿にしており、仕方なく面倒を見ていたが、その高潔な思想と物怖じしない性格を認め、幼馴染として付き合いを続ける。中学校に上がる頃には、将棋は独学で高いレベルになっており、いきなり全国大会を優勝すると、しばらくで飽きる。その後、TCGにもハマるが、友達がいないので、ユリーがずっと相手であり、勝ち続けて飽きる。高校に進学する頃、ブームを迎えた麻雀に心を打たれ麻雀を開始。高校在学中に天鳳位を取ると、卒業後すぐに最高位戦日本プロ麻雀協会のテストに合格。新人王を1年目で取る。以降、Mリーガーとしてゲーム会社系チームからのドラフトを受け、知名度を上げる。これを収入源に、一人暮らしを始め、興行ビザも取得している。"}}, {"team": "aude", "name": "William Walker", "jp": "ウィリアム・ウォーカー", "fields": {"ポジション": "バック", "二つ名": "魔術師", "あだ名": "Will (ウィル)", "年齢": "52", "身長": "174", "好きなもの": "新しいもの、アニメ文化、DOOM、面白いガジェット", "嫌いなもの": "暗算、時代錯誤、懐古主義", "趣味": "ゲーム、アニメ、漫画、映画、ジャンク品改造", "特技": "速読、格闘ゲーム、アクションゲーム", "座右の銘": "最高の結果より最良の選択", "職業": "SFCホールディングス 会長、SFC Development CEO", "人種": "北欧系", "国籍": "アメリカ", "使用言語": "英語、日本語、中国語は喋れる。スペイン語、テルグ語、タミル語は少し喋れる程度。ASL(アメリカ手話)も少し覚えた", "最終学歴": "マサチューセッツ工科大学 工学部 電気工学・計算機科学科 卒業", "部活": "中学は帰宅部。大学ではゲームクラブでほとんど遊んでいた", "酒": "酒は少し強い程度で、一人では飲まないが、飲み会でははちゃけるタイプ", "タバコ": "愛煙家。節約のために始めた手巻きタバコにハマっている 使用アイテム * 普段の腕時計: CASIO 「STANDARD CA-500」 * セミフォーマルの腕時計: 「CASIO MQ-24-7BLL」 * ドレスウォッチ: SEIKO 「SARX121」 * タバコ葉: The Good Stuff Red", "髪型": "バターブロンドの明るい髪色に、アイビーカット", "顔": "彫りの深い顔に太めの眉と碧眼。見た目は年相応だが、表情が明るく、エネルギッシュなため、少し若く見える", "身体的特徴": "一般的な体格", "服装": "基本的にはシングルスーツを愛用した、一般的なビジネススタイル", "アクセサリー": "右手の純銀のサムリングがトレードマーク。腕時計はTPOで使い分ける", "ピアス": "なし", "タトゥー": "なし", "概要": "自称発明家。GPUの提案や発明に一役買っているほか、さらに光ファイバーによるネット通信、LTE通信などの発展にも大きく貢献した人物。SFCはソフトウェア開発、ハードウェア開発、機械部品の開発、金融、通信、事務用品開発など、多岐にわたる。長者番付常連の大富豪で、アンダーウッド財閥を軽く超える大資産家。現在は大物のポジションだが、じっとしていられないため、高頻度で現場に出て、新人エンジニアや中間管理職の手伝いをしている。メディア露出にも積極的だが、一貫して政治的な立場を明言しない姿勢のため、バラエティに多数出演している。とにかく自由人で、常にふざけているが、思考力、記憶力、弁舌、先見の明に優れる天才。暗算自体は苦手ではないが、簡単な計算でも、検算しないと気が済まない性分。本を読むスピードが異様に速い。倹約家で有名であり、必要に駆られなければものを買わず、有名なのに顔を隠さないので、公共交通機関で移動する姿が目撃されたり、飛行機のエコノミークラスで発見されたり、シェアサイクルに乗っているのを発見されることもある。健康には気を使っているものの、ジャンクフードが大好きで、プライベートで高級レストランに足を運んだことはない。休日はアニメや漫画、映画を見るか、ゲームをしており、日本のゲーム、アニメ文化が特に大好き。面白いジャンク品を見つけると、すぐに改造したり、DOOMを動かすなど、ギーク気質が強く、子供っぽい面もある。生粋のLinuxユーザーであり、自社ソフトもLinux的な思想を踏襲しており、必ずLinux版を作るという信条がある。福利厚生に重きをおいており、働きやすい会社のランキングでは、常に上位に入る。最近は健康に気を使ってタバコの頻度を減らしている", "参戦理由": "かわいいユリーの頼みなのでと、来日する", "バックボーン": "マサチューセッツ州の廃品回収業者の息子に生まれる。貧困ではなかったものの、裕福ではない家庭だった。父を手伝っては、古紙になっていた面白そうな本をもらって読むのが趣味だった。そこで、最も興味を惹かれたのは、MITの学生が捨てた専門書。ウィルは天才的な速度で機械工学の知識をつけると、金持ちたちが捨てる最新のガジェットのジャンクを直しては、アセンブリによるソフトウェア開発を学ぶようになる。父親は優しかったが、これがどれほど凄いことかはわかっていなかったので、軽く褒めていた。この頃に、NESなどの日本のゲームに初めて触れ、感動を覚える。中学校の時、Macintoshを見て感動。ジャンクから作ったミニクラスターコンピュータを使って、再現を試みる。この時から、この先のGUIの時代には、NESに搭載された描画チップのような部品があるべきと考え始める。中学を卒業すると、MITにプレゼンテーションを持ち込み、16歳で飛び級入学。19歳にはGPUの原型とも言われる実用可能なパーツ「CB-381」を開発し、学友と共にSFC Invention Companyを学生起業。由来は「Simple Freedom Cool」と「コマンドラインで打ちやすい」という2つ"}}, {"team": "hal", "name": "Abraham Astell", "jp": "エイブラハム・アステル", "fields": {"ポジション": "ヘッド", "二つ名": "チェシャ猫", "あだ名": "Abe (エイブ)", "年齢": "44", "身長": "168", "好きなもの": "子どもたち、祈りと赦し、雄大な自然", "嫌いなもの": "争いや諍い", "趣味": "読書", "特技": "お菓子作り", "座右の銘": "子をその行くべき道に従って教えよ、そうすれば年老いても、それを離れることがない。箴言 22章6節より", "職業": "牧師、神学者", "人種": "詳細不明", "国籍": "日本", "使用言語": "日本語、英語、中国語を喋り、聖書ヘブライ語、コイネー・ギリシャ語、ラテン語を読める", "最終学歴": "プリンストン神学校 博士課程修了", "部活": "中学はサッカー部、高校では文学部", "酒": "苦手で飲まない", "タバコ": "吸わない", "髪型": "後ろで縛った長めの黒髪。ポニーテールと言えるほどは長くない", "顔": "丸メガネにニッコリとした目元。常に微笑んでいる。実は伊達メガネ", "身体的特徴": "中肉中背", "服装": "ほぼ教会にいるので、牧師服。それ以外は、新品のようなシャツとスラックス", "アクセサリー": "なし", "ピアス": "なし", "タトゥー": "なし", "概要": "CG郊外にある小さなプロテスタントの教会の牧師。独自教派で、熱心というよりは、休みに来たり遊びに来たりできるような、第二の家のようになっている。子どもを人類の宝と思っており、教育がすべての要という考えがある。そのため、別室にはおもちゃやゲーム機も置いてあり、子どもたちの放課後の無料託児所のようになっている。利用できる子どもの宗教を問わず、勧誘やお祈りの強制もないため、非キリスト教徒を含め、近所の人たちに好かれている。そんな空気感に反し、本人は非常にアカデミックな観点から聖書を読み解く原典主義のインテリで、哲学的視点を交えて、独自の解釈を交えた複雑な思想を、至極噛み砕いてゆるく教えている。神学者として、論文を書いたり、書籍の執筆や小説の知識監修などの仕事もこなす。その他の各学問の基礎に精通しており、子どもの疑問に大抵答えられるため、基本的に先生と呼ばれており、本人もそのために新しい知識を積極的に仕入れている。しかし、あまりにも清潔で、ミステリアス。生活感がなく、友人も裏社会の人間も、詳細を追いきれない。少しだけ潔癖症", "参戦理由": "不明", "バックボーン": "中国、某所に生まれる。生みの親は不明。10歳まで、中国マフィアに育てられる。10歳から13歳まで、違法臓器販売の解体作業員を行う。13際の時、作業員を先導して、マフィアに報復を試み、策略、武力を含めて十数人を殺害。マフィアに対して調停と称した脅迫を行い、密航船を手配させる。これが都市伝説となり、エイブとは知られないまま、一部では魔尊(モーズン)と呼ばれている。西部(現在の中国地方あたり)に密航すると、出生地を偽造する作業を開始、14歳で日本で出生した孤児として日本国籍を取得。児童養護施設とキリスト教系の中学校に入る。人間関係も良好で、大学は西部の大学に進学。文学部 哲学科 宗教学専攻を卒業すると、アメリカに渡り、プリンストン神学校に進学。哲学的アプローチや、他の宗教との横の繋がりを大事に、聖書についての論理的な読み取りに没頭する。博士号を取得して日本に帰国。書籍や論文の仕事にしつつ、教会を立てる。30歳の時、宗教法人を設立"}}, {"team": "hal", "name": "Benjamin Brooks", "jp": "ベンジャミン・ブルックス", "fields": {"ポジション": "ソード", "二つ名": "打出の小槌", "あだ名": "Ben (ベン)", "年齢": "42", "身長": "189", "好きなもの": "シュークリーム", "嫌いなもの": "痛いこと、苦しいこと", "趣味": "日記、書店巡り、ドラマ鑑賞", "特技": "暗記", "座右の銘": "郷に入っては郷に従え", "職業": "ブルックス医院 院長", "人種": "日本人", "国籍": "日本", "使用言語": "日本語。英語は読み書きなら", "最終学歴": "A区内 公立大学 医学部", "部活": "中高共にバスケットボール部", "酒": "無理ではないが、あまり飲まない", "タバコ": "吸わない 使用アイテム * 腕時計: Apple Watch SE3", "髪型": "軽く掻き上げた短髪", "顔": "眉や目元のパーツはいかついが、笑顔で柔らかい印象。下まつげが長め", "身体的特徴": "ガタイよく、シンプルに大きい。やや筋肉質だが、極端に締まっているわけではない", "服装": "院内ではスクラブと白衣。私服はあまり気にしておらず、締め付けの緩い服を好む。基本的にクロックス", "アクセサリー": "最近、本を読む時はメガネをつけるようになった。腕時計は左につける", "ピアス": "なし", "タトゥー": "なし", "概要": "CGの開業医で、真面目で穏やかな内科医。なにか不調があれば、何科か判然としない時に、とりあえず選ばれるタイプの病院として街に馴染んでいる。頼れるが、時々おっちょこちょいで、天然と言われている。しかし、その本性は真性サイコパス。サディストではないが、どこか冷酷で倫理と共感性がない。常にニュースやSNS、ドラマや小説、周囲の人間を観察しており、社会の動きや、人の心理的な動きの考察を日記に書き込み、\"平均的な人間\"を暗記して社会に馴染んでいる。その記憶力は、異様なレベルであり、生活に支障がないため、診断は受けていないが、本人の見立て診断では「ASD、サヴァン症候群による記憶力、共感覚あり、超自伝的記憶、反社会性パーソナリティ障害の傾向あり。なお、専門医でない医師の診断のため、生活に支障が生じた際は精神科を受診すること」としている。時に共感性がないことがあるが、人当たりがいいので、天然や不思議な人で済まされている。ほとんどの場合は、普通に見える。左利きだが、右手で字を書く", "参戦理由": "エイブにうまく説得されたので承諾", "バックボーン": "裕福な家庭に生まれた。親に初めて本気で怒られた理由は、左手でペンを持った時だった。「普通じゃないでしょ」「普通にしなさい」「どうして普通にしないの」一言一句、その日の時間、何を書こうとしたか、朝食に何を食べたかすら、ベンは忘れていない。ベンは普通にするようにすべてを尽くした。隠れて日記をまとめて、統計データを調べて、平均データを調べて、それらを暗記し、PDCAのメソッドで普通を目指した。ベンの母の言う普通は平均とは違った。一般的に中の上や、上の下を言うようだった。ベンは、勉強においては、ある種そのレベルをゆうに超えていた。テストではどの程度間違えるかを考えるほどだった。社会的には十分優秀なライン、母親の普通を目指したが、母親はいつもベンを紹介する時、不出来と切り捨てた。そのため、ベンは微調整を重ね、少しずつ優秀な方向へ調整。とりあえずで、一般的に優秀側の象徴として数えられる医学部に入る。しかし、二年の解剖実習で、外科術式が苦手であることに気づく。その時、インターネット掲示板で出会った人物が、特別な練習方法を教えてくれると接近してくる。その人物がエイブであった。エイブが教えたのは、自分専用のご献体を用意する方法。要するに、殺人と遺体遺棄のメソッドであった。エイブの言葉巧みな誘導で、ベンは殺人を繰り返し、外科手術に関しても平均以上の成績を残した。これらの一連の事件群は、現在は未解決事件になっている。医師になり、大きな病院に勤務。36歳の時、データよりやや早めに開業。しかし、同じ頃に急性心筋梗塞で母親が急逝するまで、母親は一度もベンを褒めることはなかった。ただ、普通を目指す他ないので、別の生き方はすでにできなくなっている。"}}, {"team": "hal", "name": "David Doyle", "jp": "デヴィッド・ドイル", "fields": {"ポジション": "シールド", "二つ名": "笑う男", "あだ名": "Davie (ダヴィー)", "年齢": "37", "身長": "163", "好きなもの": "飴ちゃん、子ども", "嫌いなもの": "確定申告、犬", "趣味": "散歩", "特技": "犬に吠えられる", "座右の銘": "強さとは、身勝手であること", "職業": "D.Doyle法律事務所 所長、弁護士、税理士", "人種": "日本人", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 法科大学院 卒業", "部活": "中学は卓球部、高校は軽音楽部", "酒": "時々飲む。ハイボールが好き", "タバコ": "表では吸わない。裏では、シガリロを愛用 使用アイテム * タバコ: アル・カポネ ポケットフィルター * 腕時計: ノモス グラスヒュッテ 「タンジェント 2デイト」", "髪型": "前髪長めの自然な髪型", "顔": "糸目で、ニコニコしている。丸顔で可愛らしく、幼く見える", "身体的特徴": "やや小柄で痩せ型。一般的な範囲", "服装": "シングルスーツを着ていることがおおい", "アクセサリー": "なし", "ピアス": "なし", "タトゥー": "なし", "概要": "会うと飴をくれることで近所で有名な町の弁護士。中小企業の法務と、民事案件をメインに扱う小規模法律事務所の所長。常にニコニコしている。基本的には優しく、特に違和感は感じない人物だが、長く一緒にいると、時々笑顔が全く解けないことにゾッとする瞬間がある。この人物の裏の顔は、複数の法律関係者の弱みを握り、複数のマフィア組織のトップと通じる、名誉顧問と呼ばれる法律担当であり、情報屋。A区内のフィクサーに近い存在で、ロブレスファミリーやヘミング組をはじめとして、B-P連合非加入組織の諍いの立会人になることが多い。その影響力は、リドラやB-P連合に比べると局所的だが、小さな新興組織をなかったことにできる程度の力はある。その行動原理は単純に金であり、金額にはうるさい。さらに稼ぎたいと思っている", "参戦理由": "リドラがいなければもっと稼げるから", "バックボーン": "放任主義な最高裁判官の父と、ヒステリックな母の元で育つ。父親はほとんど家におらず、母親から繰り返し虐待を受けていた。時々父が帰ってくれば、母は人が変わったように優しくなる。そして、常々「笑顔でいなさい」と釘を刺される。そのうちにダヴィーは笑うことしかできなくなってしまった。そんなダヴィーを「気味が悪い」「呪われている」と母はまた叩く。父はおそらく虐待について知っている。しかし、助けるどころか、自分の面目のために勉強をしろと言うだけ。ダヴィーは苦手な勉強を昼夜問わずに続け、法学部に進学。その後、司法試験に合格し、法科大学院も卒業する。ここで、復讐を開始する。父親の不倫の証拠と、虐待を見過ごしていた証拠をちらつかせて、父親を脅迫、まずは、いくらかの即時的贈与、次に相続と保険金の関係をハッキリと自分に有利な状態に書き換えさせると、多大なストレスによりマインドコントロールをして、手を汚さずに母親を殺害させる。母親の保険金を受け取り、父親は無期懲役。晴れて一人の生活を手にし、それらを元手に法律事務所を設立する"}}, {"team": "hal", "name": "Charles Crawford", "jp": "チャールズ・クロフォード", "fields": {"ポジション": "バック", "二つ名": "笛吹き男", "あだ名": "Chip (チップ)", "年齢": "46", "身長": "179", "好きなもの": "本、文房具", "嫌いなもの": "大きな音、強い匂い、強い光", "趣味": "文具集め", "特技": "五感の鋭敏さ", "座右の銘": "何もかも経験", "職業": "小説家", "人種": "推定北欧系と日本人のハーフ", "国籍": "日本", "使用言語": "日本語", "最終学歴": "A区内 普通高校 中退", "部活": "中学では文芸部", "酒": "好きでよく嗜む。アブサンやデンキブランが好きで、アルコールにも強い", "タバコ": "ガラム", "髪型": "うねりのある長髪。ホワイトゴールドの地毛", "顔": "憂いのある美形。線が細く、まつげが長い。年齢と比べると、異様に若い見た目", "身体的特徴": "線が細く、スラッとした体型。足が長い", "服装": "スキニーパンツと、シンプルな柄のある開襟シャツ。革靴を好む", "アクセサリー": "ピアスのみ", "ピアス": "右耳に5つ、左耳に1つ", "タトゥー": "なし", "概要": "「ASRAIR」という小説シリーズが人気の作家。「ASRAIR」はアスライヤという架空の国を分断する宗教戦争による内紛を描くSFファンタジー小説。強いリアリティがあり、魔法やドラゴンなどの派手さはないが、システマチックな架空科学によってなされるSFとファンタジーの中間の雰囲気が人気で、シリーズ累計80万部を超える人気作。宗教史の監修をエイブが行っている。また、ASDとADHDに加えて、人の数倍感覚が過敏で、小説においては特にこだわりも強いため、コミュニケーション能力は低く、担当編集が何度も変わっている。五感の超感覚は、5m以上先の文庫本を読める、数キロ先の電車の停車音が室内から聞こえる、水や錠剤の銘柄を匂いで識別できる、消しゴムで消した紙を触って文字を予測できるなどのレベル。しかし、一度集中すると、逆に耳元で喋っても振り向かないことがある。感覚からの情報が渋滞すると、ぼーっとして少しの間戻ってこなくなることがよくある。人の変化にも敏感で、人の隠し事や嘘を見抜ける洞察力も持つ。なんでも経験するのが主義で、やるかやらないかなら、即断でなんでもやる", "参戦理由": "珍しい経験を得るため", "バックボーン": "日本人の娼婦と外国人詐欺師の間にできた子ども。父親のプロフィールはすべて信用に値しないもので、現在の所在も不明。背の高い白人男性であったという。母親は、妊娠で職を失い、詐欺で貯金を失い、チップを恨み、強くあたった。そして、男ができたのを機に蒸発。チップはわずか4歳であり、母親の記憶はほとんどない。その後、衰弱した状態にあったチップは緊急入院。母親は逮捕され、チップは児童養護施設で育つ。しかし、7歳ごろ、知能には問題はないものの、非常に過敏な感覚が顕著になり、それによって癇癪を起こすことも増え、コミュニケーションが難しくなる。病院で診断を受けると、情緒障害児短期治療施設に移動される。ケアを受けながら、やっとのことで中学を卒業。しかし、高校には馴染めず、いじめに合い、不登校になる。すると、かねてから好きだった小説執筆に没頭するようになる。施設の職員がダメ元で出版社の賞に投稿すると、審査員賞を取る。続けると、数度の受賞を経て、担当がつき、新人賞の最優秀賞に選ばれる。専業の小説家になることを決めて、高校をやめると、さらに執筆に没頭し、初の出版作品である「砂上の帝国」は、本屋大賞を受賞。鮮烈なデビューの勢いをそのままに、日本で最も重厚なファンタジー作家の地位を確立。6年前に出版した「ASRAIR-01」は、21万部を記録している"}}]};
+var dialog = document.getElementById('modal');
+var lastFocus = null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function initials(name){var p=name.match(/[A-Za-z]+/g)||[];return p.slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();}
+function row(label,val){return val?'<div><dt>'+esc(label)+'</dt><dd>'+esc(val)+'</dd></div>':'';}
+function openChar(i){
+  var c=DATA.chars[i], f=c.fields, t=DATA.teams[c.team];
+  lastFocus=document.activeElement;
+  document.getElementById('m-head').style.setProperty('--tc',t.color);
+  var mono=document.getElementById('m-mono'); mono.textContent=initials(c.name);
+  mono.style.background='linear-gradient(170deg,#fff,'+t.color+' 70%,#555d6c)';
+  mono.style.webkitBackgroundClip='text'; mono.style.backgroundClip='text'; mono.style.color='transparent';
+  document.getElementById('m-name').textContent=c.name;
+  document.getElementById('m-jp').textContent=c.jp+(f['あだ名']?' ／ '+f['あだ名']:'');
+  document.getElementById('m-sub').textContent=t.name+'（'+t.code+'）'+(f['ポジション']?' ・ '+f['ポジション']:' ・ 水銀の双王')+(f['二つ名']?' ・ 二つ名「'+f['二つ名']+'」':'');
+  var height=f['身長']?(f['身長'].indexOf('cm')>-1?f['身長']:f['身長']+'cm'):'';
+  var profile='<dl class="profile-grid">'
+    +row('ポジション',f['ポジション']||'水銀の双王')
+    +row('二つ名',f['二つ名'])+row('あだ名',f['あだ名'])
+    +row('年齢',f['年齢']?f['年齢'].replace('歳','')+'歳':'')+row('身長',height)
+    +row('職業',f['職業'])+row('好きなもの',f['好きなもの'])
+    +row('嫌いなもの',f['嫌いなもの'])+row('趣味',f['趣味'])
+    +row('特技',f['特技'])+row('使用言語',f['使用言語'])
+    +row('最終学歴',f['最終学歴'])+row('酒',f['酒'])+row('タバコ',f['タバコ'])
+    +'</dl>';
+  var appKeys=['髪型','顔','身体的特徴','服装','アクセサリー','ピアス','タトゥー','使用アイテム'];
+  var app=appKeys.filter(function(k){return f[k];}).map(function(k){
+    return '<li><b>'+esc(k)+'</b>'+esc(f[k].replace(/^\*\s*/,''))+'</li>';}).join('');
+  var backbone=(f['バックボーン']||'').split(/。(?=[^」』）])/)
+    .filter(function(s){return s.trim();})
+    .reduce(function(acc,s,i){var idx=Math.floor(i/3);acc[idx]=(acc[idx]||'')+s+'。';return acc;},[])
+    .map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+  document.getElementById('m-body').innerHTML =
+    (f['座右の銘']?'<p class="motto">「'+esc(f['座右の銘'])+'」</p>':'')
+    + profile
+    + '<h4>PROFILE<small>概要</small></h4><p>'+esc(f['概要'])+'</p>'
+    + (app?'<h4>APPEARANCE<small>外見・服装</small></h4><ul class="appearance">'+app+'</ul>':'')
+    + (f['参戦理由']?'<h4>REASON<small>参戦理由</small></h4><p>'+esc(f['参戦理由'])+'</p>':'')
+    + '<details class="spoiler"><summary><span class="tag">ネタバレ</span>BACKBONE ／ バックボーン'
+    + '<span class="hint hint-open">タップ／Enterで開く</span><span class="hint hint-close">タップ／Enterで閉じる</span></summary>'
+    + '<div class="spoiler-body">'+backbone+'</div></details>';
+  dialog.scrollTop=0;
+  if(typeof dialog.showModal==='function'){dialog.showModal();}else{dialog.setAttribute('open','');}
+  document.getElementById('m-close').focus();
+}
+document.querySelectorAll('[data-open]').forEach(function(el){
+  el.addEventListener('click',function(){openChar(+el.getAttribute('data-open'));});
+});
+document.getElementById('m-close').addEventListener('click',function(){dialog.close();});
+dialog.addEventListener('click',function(e){
+  var r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){dialog.close();}
+});
+dialog.addEventListener('close',function(){if(lastFocus)lastFocus.focus();});
+/* filter + search */
+var activeFilter='all', query='';
+function apply(){
+  var visible=0;
+  document.querySelectorAll('.team-block').forEach(function(block){
+    var teamOk = activeFilter==='all'||block.getAttribute('data-team')===activeFilter;
+    var any=false;
+    block.querySelectorAll('.card').forEach(function(card){
+      var ok=teamOk&&(!query||card.getAttribute('data-search').indexOf(query)>-1);
+      card.style.display=ok?'':'none';
+      if(ok){any=true;visible++;}
+    });
+    block.style.display=any?'':'none';
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
+  document.getElementById('count').textContent=visible+'名を表示中';
+}
+document.querySelectorAll('.filter').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    activeFilter=btn.getAttribute('data-filter');
+    apply();
+  });
+});
+document.getElementById('q').addEventListener('input',function(e){
+  query=e.target.value.trim().toLowerCase(); apply();
+});
+apply();
+</script>
+</body>
+</html>
