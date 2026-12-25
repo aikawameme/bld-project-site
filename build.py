@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""data/characters.toml、scripts/ の台本、template.html から index.html を生成する。
+"""data/characters.toml、scripts/ の台本、content/ の文章、template.html から index.html を生成する。
 
 使い方:
     python3 build.py          # index.html を再生成
@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "characters.toml"
 SCRIPTS_DIR = ROOT / "scripts"
+GUIDELINES_PATH = ROOT / "content" / "fan-guidelines.md"
 TEMPLATE_PATH = ROOT / "template.html"
 OUTPUT_PATH = ROOT / "index.html"
 
@@ -322,9 +323,90 @@ def render_scripts(episodes, colors):
     )
 
 
+def md_inline(text):
+    """Markdownの太字・リンク・コードだけをHTMLに変換する（他はエスケープ）。"""
+    out = esc(text)
+    out = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+        r'<a href="\2" rel="noopener">\1</a>',
+        out,
+    )
+    out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+    return out
+
+
+def render_markdown(text):
+    """content/*.md の簡易MarkdownをHTMLにする。
+
+    対応: # / ## / ### 見出し、- 箇条書き、> 引用、--- 区切り線、段落、
+    **太字**、[文字](URL)、`コード`、<!-- コメント -->（非表示）。
+    """
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    blocks, paragraph, items, quote = [], [], [], []
+
+    def flush():
+        if paragraph:
+            blocks.append("<p>" + "<br>".join(md_inline(x) for x in paragraph) + "</p>")
+            paragraph.clear()
+        if items:
+            blocks.append(
+                "<ul>" + "".join(f"<li>{md_inline(x)}</li>" for x in items) + "</ul>"
+            )
+            items.clear()
+        if quote:
+            blocks.append(
+                "<blockquote>"
+                + "<br>".join(md_inline(x) for x in quote)
+                + "</blockquote>"
+            )
+            quote.clear()
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            flush()
+            continue
+        m = re.match(r"^(#{1,3})\s+(.*)$", line)
+        if m:
+            flush()
+            level = len(m.group(1)) + 2  # # は h3、## は h4、### は h5
+            blocks.append(f"<h{level}>{md_inline(m.group(2))}</h{level}>")
+            continue
+        if line == "---":
+            flush()
+            blocks.append("<hr>")
+            continue
+        if line.startswith("- "):
+            if paragraph or quote:
+                flush()
+            items.append(line[2:].strip())
+            continue
+        if line.startswith(">"):
+            if paragraph or items:
+                flush()
+            quote.append(line.lstrip(">").strip())
+            continue
+        if items or quote:
+            flush()
+        paragraph.append(line)
+    flush()
+    return "\n".join(blocks)
+
+
+def load_guidelines():
+    if not GUIDELINES_PATH.is_file():
+        raise ValueError("content/fan-guidelines.md がありません")
+    text = GUIDELINES_PATH.read_text(encoding="utf-8")
+    if not text.strip():
+        raise ValueError("content/fan-guidelines.md が空です")
+    return render_markdown(text)
+
+
 def build():
     teams, chars = load_data()
     episodes, drafts = load_scripts()
+    guidelines_html = load_guidelines()
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     data_json = json.dumps(
@@ -347,6 +429,7 @@ def build():
         template.replace("<!-- FILTERS -->", render_filters(teams, len(chars)))
         .replace("<!-- TEAM_BLOCKS -->", render_team_blocks(teams, chars))
         .replace("<!-- SCRIPT -->", render_scripts(episodes, speaker_colors(teams, chars)))
+        .replace("<!-- GUIDELINES -->", guidelines_html)
         .replace("__TOTAL_CHARS__", str(len(chars)))
         .replace("__DATA_JSON__", data_json)
     )
@@ -354,6 +437,7 @@ def build():
         "<!-- FILTERS -->",
         "<!-- TEAM_BLOCKS -->",
         "<!-- SCRIPT -->",
+        "<!-- GUIDELINES -->",
         "__DATA_JSON__",
         "__TOTAL_CHARS__",
     ]:
