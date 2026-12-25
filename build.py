@@ -245,8 +245,8 @@ def profile_value(key, value):
     return value
 
 
-def render_backbone(text):
-    """バックボーンをDiscord式スポイラーで描画する。
+def render_masked(text):
+    """Discord式スポイラーで描画する（バックボーン・参戦理由共通）。
 
     ||...|| で囲んだ部分だけを黒塗りにする。囲みが無い場合は、
     段落の冒頭の文だけを見せて残りを自動で隠す。
@@ -284,6 +284,16 @@ def render_backbone(text):
     return "".join(out)
 
 
+def spoiler_box(text):
+    """黒塗りを含む文章を「全て見る」ボタン付きの枠で描画する。"""
+    return (
+        '<div class="backbone" data-spoiler>'
+        + render_masked(text)
+        + '<p class="backbone-actions">'
+        '<button type="button" class="reveal-btn" data-reveal>全て見る</button></p></div>'
+    )
+
+
 def render_character_page(index, char, team, teams, chars):
     """キャラクター1人分の独立ページ本文を生成する。"""
     f = char["fields"]
@@ -309,7 +319,7 @@ def render_character_page(index, char, team, teams, chars):
         for key in APPEARANCE_ORDER
         if f.get(key)
     )
-    backbone = render_backbone(f.get("バックボーン", ""))
+    backbone = spoiler_box(f.get("バックボーン", ""))
 
     teammates = "".join(
         f'<a href="{esc(c["slug"])}.html"'
@@ -326,11 +336,15 @@ def render_character_page(index, char, team, teams, chars):
     nickname = (
         f'<p class="nickname">あだ名：{esc(f["あだ名"])}</p>' if f.get("あだ名") else ""
     )
-    reason = (
-        f"<h2>REASON<small>参戦理由</small></h2><p>{esc(f['参戦理由'])}</p>"
-        if f.get("参戦理由")
-        else ""
-    )
+    if f.get("参戦理由"):
+        reason_body = (
+            spoiler_box(f["参戦理由"])
+            if "||" in f["参戦理由"]
+            else f"<p>{esc(f['参戦理由'])}</p>"
+        )
+        reason = f"<h2>REASON<small>参戦理由（ネタバレ注意）</small></h2>{reason_body}"
+    else:
+        reason = ""
     appearance_html = (
         f'<h2>APPEARANCE<small>外見・服装</small></h2><ul class="appearance">{appearance}</ul>'
         if appearance
@@ -355,10 +369,7 @@ def render_character_page(index, char, team, teams, chars):
     {appearance_html}
     {reason}
     <h2>BACKBONE<small>バックボーン（ネタバレ注意）</small></h2>
-    <div class="backbone" data-backbone>
-      {backbone}
-      <p class="backbone-actions"><button type="button" class="reveal-btn" data-reveal>全て見る</button></p>
-    </div>
+    {backbone}
     <dialog class="warn-dialog" data-warn aria-labelledby="warn-title">
       <p class="warn-mark" aria-hidden="true">⚠</p>
       <h3 id="warn-title">ネタバレ警告</h3>
