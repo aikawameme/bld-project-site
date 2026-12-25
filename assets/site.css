@@ -262,8 +262,8 @@ footer .f-brand{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--silver)
 .char-body h2{font-family:Cinzel,serif;letter-spacing:.3em;font-size:14px;color:var(--gold);margin:34px 0 14px}
 .char-body h2 small{font-family:"Zen Kaku Gothic New";color:var(--muted);letter-spacing:.14em;margin-left:12px}
 .char-body p{color:#d3d8e0;line-height:1.95;font-size:15.5px}
-.char-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:48px}
-.char-nav a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--panel);color:#e8ecf2;font-weight:700}
+.char-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;max-width:680px;margin:40px auto 0}
+.char-nav a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:10px 16px;background:var(--panel);color:#e8ecf2;font-weight:700;font-size:14px;line-height:1.5}
 .char-nav a:hover{border-color:var(--gold)}
 .char-nav small{display:block;color:var(--muted);font-size:11px;letter-spacing:.24em;margin-bottom:4px}
 .char-nav .next{text-align:right}
@@ -271,7 +271,7 @@ footer .f-brand{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--silver)
 .teammates{display:flex;flex-wrap:wrap;gap:10px}
 .teammates a{text-decoration:none;border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:999px;padding:8px 16px;color:#e8ecf2;background:rgba(255,255,255,.03);font-size:14px}
 .teammates a[aria-current]{background:#ece9e2;color:#111;font-weight:900}
-@media(max-width:820px){.char-hero{grid-template-columns:1fr}.char-art{min-height:340px}.char-art .monogram{font-size:120px}.char-nav{grid-template-columns:1fr}.char-nav .next{text-align:left}}
+@media(max-width:820px){.char-hero{grid-template-columns:1fr}.char-art{min-height:340px}.char-art .monogram{font-size:120px}.char-nav{grid-template-columns:1fr auto 1fr;gap:8px}.char-nav a{padding:8px 10px;font-size:12.5px}.char-nav .next{text-align:right}}
 
 
 /* occupation / multi-value bullet list */
