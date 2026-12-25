@@ -374,3 +374,12 @@ a.ep-tag:hover{filter:brightness(1.15)}
   .episode-card .ep-summary{font-size:13px}
   .ep-tag{font-size:10.5px;padding:2px 9px}
 }
+/* my role highlight */
+.cast-mine{grid-column:1/-1;justify-self:start;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 14px;min-height:34px;font-size:12px;font-weight:700;margin-top:6px}
+.cast-mine:hover{color:#fff;border-color:var(--gold)}
+.cast-mine.active{background:linear-gradient(160deg,#f2d67c,var(--gold));color:#111;border-color:transparent}
+.cast-list li.mine{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.script-line.my-line{background:rgba(212,175,55,.14);border-radius:10px;box-shadow:inset 3px 0 0 var(--gold)}
+.script-narration.my-line{background:rgba(212,175,55,.14);border-radius:10px;padding-left:10px;padding-right:10px}
+body.has-my-role .script-line:not(.my-line){opacity:.55}
+body.has-my-role .script-narration:not(.my-line){opacity:.55}

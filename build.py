@@ -515,7 +515,7 @@ def render_script_block(block, colors):
         return '<p class="script-stage">' + esc(block["text"]).replace("\n", "<br>") + "</p>"
     if kind == "narration":
         return (
-            '<p class="script-narration">'
+            '<p class="script-narration" data-speaker="ナレーション">'
             + esc(block["text"]).replace("\n", "<br>")
             + "</p>"
         )
@@ -527,7 +527,8 @@ def render_script_block(block, colors):
         else ""
     )
     return (
-        f'<div class="script-line" style="--tc:{esc(color)}">'
+        f'<div class="script-line" data-speaker="{esc(block["speaker"])}" '
+        f'style="--tc:{esc(color)}">'
         f'<p class="script-speaker">{esc(block["speaker"])}{acting}</p>'
         f'<p class="script-text">「{esc(block["text"]).replace(chr(10), "<br>")}」</p>'
         "</div>"
@@ -738,17 +739,20 @@ def render_episode(ep, colors, profiles):
             name_html = f'<span class="cast-name">{esc(name)}</span>'
             full_html = ""
         cast_items.append(
-            f'<li style="--tc:{esc(color)}">{name_html}'
+            f'<li data-cast="{esc(name)}" style="--tc:{esc(color)}">{name_html}'
             f'<span class="cast-amount"><b>{entry["lines"]}</b>件'
             f'<small>{entry["chars"]:,}字</small></span>'
             f"{full_html}"
+            f'<button type="button" class="cast-mine" data-my-role="{esc(name)}" '
+            f'aria-pressed="false">自分の役にする</button>'
             f'<span class="cast-bar"><i style="width:{bar}%"></i></span></li>'
         )
     cast_rows = "".join(cast_items)
     cast_html = (
         '<div class="cast-box"><h4>登場人物と分量</h4>'
         f'<p class="cast-note">{esc(stats_line(stats))}'
-        f'（所要時間は1分{CHARS_PER_MINUTE}字の目安）</p>'
+        f'（所要時間は1分{CHARS_PER_MINUTE}字の目安）'
+        f'<br>「自分の役にする」を押すと、その役のセリフがハイライトされます。</p>'
         f'<ul class="cast-list">{cast_rows}</ul></div>'
     )
     return (
