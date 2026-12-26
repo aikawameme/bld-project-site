@@ -407,3 +407,13 @@ body.has-my-role .script-narration:not(.my-line){opacity:.55}
 .diag-name{font-size:1.2em;font-weight:700;margin:0}
 .diag-meta,.diag-mbti{color:var(--muted,#9aa);font-size:.9em;margin:4px 0}
 .diag-note{font-size:.92em;margin:10px 0 0}
+
+.nav-toggle{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:9px 10px;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:#fff;margin:4px 0}
+@media(max-width:720px){
+ .nav-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 14px 14px;background:rgba(7,8,10,.97);border-bottom:1px solid rgba(255,255,255,.12)}
+ nav.nav-open .nav-links{display:flex}
+ .nav-links a{font-size:14px;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+ .nav-links a:last-child{border-bottom:none}
+}
