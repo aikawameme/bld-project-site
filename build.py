@@ -943,6 +943,7 @@ def build():
         {
             "<!-- TEAM_CARDS -->": render_team_cards(teams, chars),
             "<!-- GUIDELINES -->": guidelines_html,
+            "__DIAGNOSIS_DATA__": render_diagnosis_data(teams, chars),
             "__TOTAL_CHARS__": str(len(chars)),
         },
         "template.html",
