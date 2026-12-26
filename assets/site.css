@@ -389,3 +389,21 @@ body.has-my-role .script-narration:not(.my-line){opacity:.55}
 .item-list{margin:4px 0 0;padding-left:1.2em}
 .item-list li{margin:2px 0}
 .item-list b{margin-right:.5em}
+
+.diag-progress{color:var(--muted,#9aa);font-size:.9em;margin-top:24px}
+.diag-bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin:8px 0 24px}
+.diag-bar span{display:block;height:100%;background:#c9a227;border-radius:3px;transition:width .3s}
+.diag-q{font-size:1.25em;font-weight:700;margin:0 0 16px}
+.diag-choices{display:grid;gap:10px}
+.diag-choice{text-align:left;padding:14px 16px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}
+.diag-choice:hover{border-color:#c9a227;background:rgba(201,162,39,.12)}
+.diag-back{margin-top:20px}
+.diag-back-btn,.diag-restart{background:none;border:1px solid rgba(255,255,255,.3);border-radius:8px;color:inherit;font:inherit;padding:8px 16px;cursor:pointer}
+.diag-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.diag-card{border:1px solid rgba(255,255,255,.2);border-top:4px solid var(--tc,#c9a227);border-radius:10px;padding:18px}
+.diag-label{color:var(--muted,#9aa);font-size:.85em;margin:0}
+.diag-percent{font-size:2.4em;font-weight:900;margin:6px 0}
+.diag-percent small{font-size:.45em}
+.diag-name{font-size:1.2em;font-weight:700;margin:0}
+.diag-meta,.diag-mbti{color:var(--muted,#9aa);font-size:.9em;margin:4px 0}
+.diag-note{font-size:.92em;margin:10px 0 0}

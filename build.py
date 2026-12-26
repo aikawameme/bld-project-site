@@ -26,6 +26,7 @@ CHARACTERS_TEMPLATE_PATH = ROOT / "template_characters.html"
 CHARACTER_TEMPLATE_PATH = ROOT / "template_character.html"
 SCRIPT_TEMPLATE_PATH = ROOT / "template_script.html"
 EPISODE_TEMPLATE_PATH = ROOT / "template_episode.html"
+DIAGNOSIS_TEMPLATE_PATH = ROOT / "template_diagnosis.html"
 CHARACTERS_PAGE_PATH = ROOT / "characters.html"
 CHARACTER_PAGES_DIR = ROOT / "characters"
 
@@ -223,7 +224,7 @@ def render_team_cards(teams, chars):
 PROFILE_ORDER = [
     "ポジション", "二つ名", "あだ名", "年齢", "身長", "職業", "好きなもの",
     "嫌いなもの", "趣味", "特技", "人種", "国籍", "使用言語", "最終学歴",
-    "部活", "酒", "タバコ",
+    "部活", "酒", "タバコ", "予測MBTI",
 ]
 APPEARANCE_ORDER = [
     "髪型", "顔", "身体的特徴", "服装", "アクセサリー", "ピアス", "タトゥー",
@@ -899,6 +900,36 @@ def fill(template, replacements, name):
     return output
 
 
+def render_diagnosis_data(teams, chars):
+    """診断ページ用のキャラクターデータ（JSON文字列）を生成する。"""
+    import json
+
+    scores_path = ROOT / "data" / "diagnosis.toml"
+    scores = {}
+    if scores_path.exists():
+        with open(scores_path, "rb") as f:
+            scores = tomllib.load(f).get("scores", {})
+    team_by_id = {t["id"]: t for t in teams}
+    characters = []
+    for char in chars:
+        slug = char["slug"]
+        if slug not in scores:
+            continue
+        team = team_by_id[char["team"]]
+        characters.append(
+            {
+                "slug": slug,
+                "name_ja": char["name_ja"],
+                "team": team["name"],
+                "color": team["color"],
+                "epithet": char["fields"].get("二つ名", ""),
+                "mbti": char["fields"].get("予測MBTI", "不明"),
+                "scores": [float(v) for v in scores[slug]],
+            }
+        )
+    return json.dumps({"characters": characters}, ensure_ascii=False)
+
+
 def build():
     """生成する全ページを {相対パス: HTML} で返す。"""
     teams, chars = load_data()
@@ -985,6 +1016,18 @@ def build():
             },
             "template_episode.html",
         )
+
+    outputs["diagnosis.html"] = fill(
+        DIAGNOSIS_TEMPLATE_PATH.read_text(encoding="utf-8"),
+        {
+            "__TITLE__": "キャラクター診断 | BLD Project 公式サイト",
+            "__DESCRIPTION__": "12の質問で、あなたと似ているキャラクター、反対のキャラクター、お似合いのキャラクターが分かる診断ページ。",
+            "__CSS_HREF__": "assets/site.css",
+            "__ROOT__": "",
+            "__DIAGNOSIS_DATA__": render_diagnosis_data(teams, chars),
+        },
+        "template_diagnosis.html",
+    )
 
     return outputs, len(teams), len(chars), len(episodes), drafts
 
