@@ -37,6 +37,7 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+
 def field_list(value):
     """配列で書かれた項目をリストに、文字列を1件のリストにする。"""
     if isinstance(value, list):
@@ -162,8 +163,9 @@ def render_card(index, char, team):
     if nickname:
         jp += f"<small>{esc(nickname)}</small>"
     motto = f.get("座右の銘", "")
+    art_inner = f'<span class="monogram" aria-hidden="true">{esc(initials(char["name"]))}</span>'
     return f"""        <a class="card" href="characters/{esc(char['slug'])}.html" data-open="{index}" data-search="{esc(search)}" data-age="{esc(age or 0)}" data-height="{esc(height_num or 0)}" data-name="{esc(char['name'])}" style="--tc:{esc(team['color'])}" aria-label="{esc(char['name_ja'])}のページを開く">
-          <span class="card-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span><span class="monogram" aria-hidden="true">{esc(initials(char['name']))}</span><span class="card-pos">{esc(position)}</span></span>
+          <span class="card-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span>{art_inner}<span class="card-pos">{esc(position)}</span></span>
           <span class="card-main">
             <span class="card-title">{esc(f.get('二つ名', ''))}</span>
             <span class="card-jp">{jp}</span>
@@ -304,10 +306,21 @@ def render_character_page(index, char, team, teams, chars):
             rows.append(f"<div><dt>{esc(key)}</dt><dd>{profile_dd(key, value)}</dd></div>")
     profile = '<dl class="profile-grid">' + "".join(rows) + "</dl>"
 
+    def appearance_item(key):
+        value = f[key]
+        if isinstance(value, list):
+            lis = ""
+            for item in value:
+                name, sep, detail = item.partition(": ")
+                if sep:
+                    lis += f"<li><b>{esc(name)}</b>{esc(detail)}</li>"
+                else:
+                    lis += f"<li>{esc(item)}</li>"
+            return f'<li><b>{esc(key)}</b><ul class="item-list">{lis}</ul></li>'
+        return f"<li><b>{esc(key)}</b>{esc(value.lstrip('* '))}</li>"
+
     appearance = "".join(
-        f"<li><b>{esc(key)}</b>{esc(f[key].lstrip('* '))}</li>"
-        for key in APPEARANCE_ORDER
-        if f.get(key)
+        appearance_item(key) for key in APPEARANCE_ORDER if f.get(key)
     )
     backbone_text = f.get("バックボーン", "")
     backbone = spoiler_box(backbone_text)
@@ -342,8 +355,9 @@ def render_character_page(index, char, team, teams, chars):
         if appearance
         else ""
     )
+    art_inner = f'<span class="monogram" aria-hidden="true">{esc(initials(char["name"]))}</span>'
     return f"""  <div class="char-hero" style="--tc:{esc(team['color'])}">
-    <div class="char-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span><span class="monogram" aria-hidden="true">{esc(initials(char['name']))}</span><span class="card-pos">{esc(position)}</span></div>
+    <div class="char-art"><span class="card-no">No.{index + 1:02d}</span><span class="card-code">{esc(team['code'])}</span>{art_inner}<span class="card-pos">{esc(position)}</span></div>
     <div class="char-info">
       <span class="card-title">{esc(f.get('二つ名', ''))}</span>
       <h1>{esc(char['name_ja'])}</h1>
