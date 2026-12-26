@@ -238,7 +238,7 @@ footer .f-brand{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--silver)
 @media(max-width:900px){.team-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.team-cards{grid-template-columns:1fr}}
 /* character detail page */
-.page-head{padding:128px 0 10px}
+.page-head{padding:128px clamp(26px,6vw,72px) 10px}
 .breadcrumb{color:var(--muted);font-size:13px;letter-spacing:.08em;margin:0 0 22px}
 .breadcrumb a{color:var(--gold);text-decoration:none;font-weight:700}
 .char-hero{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:clamp(22px,4vw,48px);align-items:stretch;margin-bottom:44px}
